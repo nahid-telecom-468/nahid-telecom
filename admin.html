@@ -1,46 +1,28 @@
-<!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>অ্যাডমিন প্যানেল - নাহিদ টেলিকম</title>
-<style>body{font-family:sans-serif;background:#f2f2f2;margin:0;padding:15px}.h{background:#111;color:white;padding:18px;text-align:center;border-radius:12px}.box{background:white;padding:16px;border-radius:12px;margin-top:12px}input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}button{width:100%;padding:12px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold;margin-top:6px}.item{background:#f9f9f9;padding:10px;border-radius:8px;margin-top:8px;font-size:14px}.red{background:#d32f2f}.blue{background:#1976d2}</style>
-</head><body>
-<div class="h"><h2 style="margin:0">🔐 নাহিদ টেলিকম - অ্যাডমিন</h2><p style="margin:5px 0 0">শুধু আপনি চালাবেন</p></div>
-<div id="login" class="box">
-<h3>অ্যাডমিন লগইন</h3>
-<input id="pass" type="password" placeholder="পাসওয়ার্ড দিন">
-<button onclick="login()">লগইন করুন</button>
-<p style="font-size:12px;color:#666">প্রথম পাসওয়ার্ড: <b>468468</b></p>
-</div>
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin - নাহিদ টেলিকম</title>
+<style>*{box-sizing:border-box}body{font-family:sans-serif;background:#eef2f7;margin:0;padding:12px}.top{background:linear-gradient(135deg,#0a7a42,#00b894);color:#fff;padding:20px;border-radius:16px;text-align:center}.top h2{margin:0}.top p{margin:5px 0 0;opacity:.9;font-size:13px}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}.card{background:#fff;padding:14px;border-radius:14px;text-align:center;box-shadow:0 2px 8px #0001}.card b{font-size:20px;display:block;color:#0a7a42}.card span{font-size:12px;color:#666}.tabs{display:flex;gap:8px;margin:12px 0}.tab{flex:1;padding:12px;background:#fff;border-radius:10px;text-align:center;font-weight:bold;cursor:pointer;border:2px solid transparent}.tab.on{border-color:#0a7a42;color:#0a7a42}.box{background:#fff;padding:14px;border-radius:14px;margin-top:10px;box-shadow:0 2px 8px #0001}input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button{width:100%;padding:12px;background:#0a7a42;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:6px}.small{width:auto;padding:7px 12px;font-size:12px;margin:2px}.red{background:#e74c3c}.blue{background:#1976d2}.gray{background:#95a5a6}.item{border:1px solid #eee;padding:11px;border-radius:10px;margin-top:8px;font-size:14px}.badge{background:#ffeaa7;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:bold}</style></head><body>
+<div class="top"><h2>🔐 নাহিদ টেলিকম - অ্যাডমিন</h2><p>আপনার পুরা ব্যবসা এখান থেকে কন্ট্রোল করুন</p></div>
+<div id="login" class="box"><h3 style="margin:0">লগইন করুন</h3><input id="pass" type="password" placeholder="পাসওয়ার্ড দিন"><button onclick="login()">লগইন</button><p style="font-size:12px;color:#888">পাসওয়ার্ড: <b>468468</b></p></div>
 <div id="panel" style="display:none">
-<div class="box"><h3>💰 আজকের হিসাব</h3>
-<p>মোট অর্ডার: <b id="totalOrder">০</b> টা</p>
-<button class="blue" onclick="showOrders()">📋 সব অর্ডার দেখুন</button>
-<div id="orders"></div></div>
-<div class="box"><h3>💸 কাস্টমারকে ব্যালেন্স দিন</h3>
-<input id="custNum" placeholder="কাস্টমারের নম্বর - ০১XXXXXXXXX">
-<input id="addAmt" type="number" placeholder="কত টাকা যোগ করবেন? - যেমন ৫০০">
-<button onclick="addBalance()">✅ ব্যালেন্স যোগ করুন</button>
-<p id="addMsg" style="color:green;font-size:13px"></p></div>
-<div class="box"><h3>📦 নতুন প্যাকেজ যোগ করুন</h3>
-<input id="pkgName" placeholder="প্যাকেজের নাম - যেমন ১০ জিবি ৩০ দিন">
-<input id="pkgPrice" type="number" placeholder="দাম - যেমন ১৮৯">
-<button onclick="addPkg()">প্যাকেজ যোগ করুন</button>
-<div id="pkgList"></div></div>
-<div class="box"><h3>⚙️ বিকাশ নম্বর চেঞ্জ</h3>
-<input id="bkash" placeholder="নতুন বিকাশ নম্বর">
-<button class="blue" onclick="saveBkash()">সেভ করুন</button>
-<p id="bkashMsg" style="color:green;font-size:13px"></p></div>
-<button class="red" onclick="logout()">লগআউট</button>
-<a href="index.html" style="display:block;text-align:center;margin-top:10px">← সাইটে ফিরে যান</a>
+<div class="cards"><div class="card"><b id="c1">০</b><span>আজকের অর্ডার</span></div><div class="card"><b id="c2">৳০</b><span>আজকের বিক্রি</span></div><div class="card"><b id="c3">০</b><span>মোট কাস্টমার</span></div></div>
+<div class="tabs"><div class="tab on" id="t1" onclick="tab(1)">📋 অর্ডার</div><div class="tab" id="t2" onclick="tab(2)">💰 ডিপোজিট</div><div class="tab" id="t3" onclick="tab(3)">👥 কাস্টমার</div><div class="tab" id="t4" onclick="tab(4)">📦 প্যাকেজ</div></div>
+<div id="p1" class="box"><h3 style="margin:0">📋 নতুন অর্ডার</h3><div id="orders"></div><button class="blue" onclick="testOrder()">+ টেস্ট অর্ডার যোগ করুন</button></div>
+<div id="p2" class="box" style="display:none"><h3 style="margin:0">💰 ডিপোজিট রিকোয়েস্ট</h3><div id="deps"></div><input id="dNum" placeholder="কাস্টমার নম্বর - ০১XXXXXXXXX"><input id="dAmt" type="number" placeholder="টাকার পরিমাণ - ৫০০"><button onclick="approveDep()">✅ ডিপোজিট Approve করে ব্যালেন্স দিন</button><p id="dMsg" style="color:green;font-size:13px"></p></div>
+<div id="p3" class="box" style="display:none"><h3 style="margin:0">👥 কাস্টমার</h3><div id="custs"></div><input id="cNum" placeholder="নতুন কাস্টমার নম্বর"><input id="cBal" type="number" placeholder="শুরুর ব্যালেন্স - ০"><button onclick="addCust()">+ কাস্টমার যোগ করুন</button></div>
+<div id="p4" class="box" style="display:none"><h3 style="margin:0">📦 প্যাকেজ ম্যানেজ</h3><div id="pkgs"></div><input id="pName" placeholder="প্যাকেজের নাম - ১০ জিবি ৩০ দিন"><input id="pPrice" type="number" placeholder="দাম - ১৮৯"><button onclick="addPkg()">+ নতুন প্যাকেজ</button></div>
+<div class="box"><h3 style="margin:0">⚙️ সেটিংস</h3><input id="bk" placeholder="আপনার বিকাশ নম্বর"><button class="blue" onclick="saveBk()">বিকাশ নম্বর সেভ করুন</button><p id="bkMsg" style="color:green;font-size:13px"></p><button class="gray" onclick="location.href='index.html'">← সাইটে ফিরে যান</button><button class="red" onclick="location.reload()">লগআউট</button></div>
 </div>
 <script>
-function login(){ if(document.getElementById('pass').value=='468468'){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; loadData(); } else { alert('ভুল পাসওয়ার্ড!'); } }
-function logout(){location.reload();}
-let orders = JSON.parse(localStorage.getItem('nahid_orders')||'[]');
-let pkgs = JSON.parse(localStorage.getItem('nahid_pkgs')||'["১০ জিবি - ৩০ দিন - ৳১৮৯","২০ জিবি - ৩০ দিন - ৳২১৯","৩০০ মিনিট - ৩০ দিন - ৳১৯৯"]');
-function loadData(){ document.getElementById('totalOrder').innerText = orders.length; document.getElementById('pkgList').innerHTML = pkgs.map(p=>'<div class="item">'+p+'</div>').join(''); showOrders(); }
-function showOrders(){ if(orders.length==0){document.getElementById('orders').innerHTML='<p>এখনো কোনো অর্ডার নাই।</p>';return;} document.getElementById('orders').innerHTML = orders.map((o,i)=>'<div class="item">'+o+' <button style="width:auto;padding:5px 10px;background:#0a7a42" onclick="approve('+i+')">Approve</button></div>').join(''); }
-function approve(i){ alert('অর্ডার '+(i+1)+' Approve হয়ে গেছে! এখন আপনি আপনার রিচার্জ অ্যাপ দিয়ে পাঠিয়ে দিন।'); }
-function addBalance(){ let n=document.getElementById('custNum').value; let a=document.getElementById('addAmt').value; if(!n||!a){alert('নম্বর আর টাকা দিন');return;} document.getElementById('addMsg').innerText='✅ '+n+' নম্বরে ৳'+a+' যোগ হয়ে গেছে!'; }
-function addPkg(){ let n=document.getElementById('pkgName').value; let p=document.getElementById('pkgPrice').value; if(!n||!p){alert('নাম আর দাম দিন');return;} pkgs.push(n+' - ৳'+p); localStorage.setItem('nahid_pkgs',JSON.stringify(pkgs)); loadData(); alert('প্যাকেজ যোগ হয়ে গেছে!'); }
-function saveBkash(){ let b=document.getElementById('bkash').value; if(!b){alert('নম্বর দিন');return;} localStorage.setItem('bkash',b); document.getElementById('bkashMsg').innerText='✅ বিকাশ নম্বর সেভ হয়ে গেছে: '+b; }
+let orders=JSON.parse(localStorage.getItem('nt_orders')||'[]');let custs=JSON.parse(localStorage.getItem('nt_custs')||'[]');let pkgs=JSON.parse(localStorage.getItem('nt_pkgs')||'[{"n":"১০ জিবি - ৩০ দিন","p":189},{"n":"২০ জিবি - ৩০ দিন","p":219},{"n":"৩০০ মিনিট - ৩০ দিন","p":199},{"n":"৫০০ মিনিট - ৩০ দিন","p":299}]');
+function login(){if(document.getElementById('pass').value=='468468'){document.getElementById('login').style.display='none';document.getElementById('panel').style.display='block';render();}else alert('ভুল পাসওয়ার্ড!')}
+function tab(n){[1,2,3,4].forEach(i=>{document.getElementById('p'+i).style.display=i==n?'block':'none';document.getElementById('t'+i).classList.toggle('on',i==n)})}
+function render(){document.getElementById('c1').innerText=orders.length;document.getElementById('c2').innerText='৳'+orders.reduce((a,o)=>a+o.p,0);document.getElementById('c3').innerText=custs.length;document.getElementById('orders').innerHTML=orders.length?orders.map((o,i)=>'<div class="item"><b>'+o.n+'</b> - '+o.num+'<br>৳'+o.p+' <span class="badge">'+o.s+'</span><br><button class="small" onclick="setOrder('+i+',\'Approve\')">✅ Approve</button><button class="small red" onclick="delOrder('+i+')">❌ ডিলিট</button></div>').join(''):'<p>এখনো কোনো অর্ডার নাই</p>';document.getElementById('deps').innerHTML='<p>কেউ ডিপোজিট করলে এখানে দেখা যাবে। নিচে ম্যানুয়ালি Approve করতে পারবেন।</p>';document.getElementById('custs').innerHTML=custs.length?custs.map((c,i)=>'<div class="item">📱 '+c.num+' - ব্যালেন্স: <b>৳'+c.b+'</b> <button class="small red" onclick="delCust('+i+')">ডিলিট</button></div>').join(''):'<p>এখনো কোনো কাস্টমার নাই</p>';document.getElementById('pkgs').innerHTML=pkgs.map((p,i)=>'<div class="item">'+p.n+' - <b>৳'+p.p+'</b> <button class="small red" onclick="delPkg('+i+')">ডিলিট</button></div>').join('');localStorage.setItem('nt_orders',JSON.stringify(orders));localStorage.setItem('nt_custs',JSON.stringify(custs));localStorage.setItem('nt_pkgs',JSON.stringify(pkgs));}
+function testOrder(){orders.unshift({n:'১০ জিবি - ৩০ দিন',num:'০১৭১২-৩৪৫৬৭৮',p:189,s:'Pending'});render();alert('টেস্ট অর্ডার যোগ হইছে!')}
+function setOrder(i,s){orders[i].s=s;render();alert('অর্ডার '+s+' হয়ে গেছে!')}
+function delOrder(i){orders.splice(i,1);render()}
+function approveDep(){let n=document.getElementById('dNum').value,a=document.getElementById('dAmt').value;if(!n||!a)return alert('নম্বর আর টাকা দিন');let c=custs.find(x=>x.num==n);if(c)c.b=parseInt(c.b)+parseInt(a);else custs.push({num:n,b:a});render();document.getElementById('dMsg').innerText='✅ '+n+' কে ৳'+a+' দেওয়া হইছে!'}
+function addCust(){let n=document.getElementById('cNum').value,b=document.getElementById('cBal').value||0;if(!n)return alert('নম্বর দিন');custs.push({num:n,b:b});render()}
+function delCust(i){custs.splice(i,1);render()}
+function addPkg(){let n=document.getElementById('pName').value,p=document.getElementById('pPrice').value;if(!n||!p)return alert('নাম আর দাম দিন');pkgs.push({n:n,p:p});render()}
+function delPkg(i){pkgs.splice(i,1);render()}
+function saveBk(){let b=document.getElementById('bk').value;if(!b)return alert('নম্বর দিন');localStorage.setItem('bkash',b);document.getElementById('bkMsg').innerText='✅ বিকাশ নম্বর সেভ: '+b}
 </script></body></html>
