@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>নাহিদ টেলিকম</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{font-family:sans-serif;background:#f2f2f2;margin:0}
+.header{background:#0a7a42;color:white;padding:18px;text-align:center}
+.header h1{margin:0;font-size:26px}
+.balance{background:white;margin:15px;border-radius:12px;padding:16px;text-align:center}
+.balance b{font-size:28px;color:#0a7a42}
+.box{background:white;margin:15px;border-radius:12px;padding:16px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;box-sizing:border-box}
+button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold}
+.note{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;margin:15px}
+.item{background:#f9f9f9;padding:10px;border-radius:8px;margin-top:8px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="header"><h1>নাহিদ টেলিকম</h1><p>দ্রুত রিচার্জ • এমবি • মিনিট • অফার</p></div>
+<div class="balance"><p>আপনার ব্যালেন্স</p><b id="bal">৳ ০.০০</b></div>
+
+<div class="box"><h3>📱 মোবাইল রিচার্জ</h3>
+<select id="op"><option>গ্রামীণফোন</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select>
+<input id="num" placeholder="মোবাইল নম্বর দিন - ০১XXXXXXXXX">
+<input id="amt" type="number" placeholder="টাকার পরিমাণ দিন - যেমন ১০০">
+<button onclick="recharge()">রিচার্জ করুন</button></div>
+
+<div class="box"><h3>🌐 এমবি / মিনিট / অফার প্যাকেজ</h3>
+<select id="op2"><option>গ্রামীণফোন</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select>
+<input id="num2" placeholder="মোবাইল নম্বর দিন">
+<select id="pack">
+<option>১০ জিবি - ৩০ দিন - ৳১৮৯</option>
+<option>২০ জিবি - ৩০ দিন - ৳২১৯</option>
+<option>৩০০ মিনিট - ৩০ দিন - ৳১৯৯</option>
+<option>৫০০ মিনিট - ৩০ দিন - ৳২৩৯</option>
+<option>১৫ জিবি + ৩০০ মিনিট - ৩০ দিন - ৳২৯৯</option>
+<option>৩০ জিবি + ৫০০ মিনিট - ৩০ দিন - ৳৩৪৯</option>
+</select>
+<button onclick="buyPack()">প্যাকেজ কিনুন</button></div>
+
+<div class="box"><h3>💰 টাকা জমা দিন</h3>
+<p style="font-size:13px">আমাদের বিকাশে টাকা পাঠান:<br><b style="font-size:18px;color:#e2136e">০১XXXXXXXXX</b></p>
+<input id="trx" placeholder="বিকাশ ট্রানজেকশন আইডি দিন">
+<input id="depAmt" type="number" placeholder="কত টাকা পাঠিয়েছেন?">
+<button onclick="deposit()">ডিপোজিট রিকোয়েস্ট পাঠান</button></div>
+
+<div class="note">⚠️ ডিপোজিট রিকোয়েস্ট পাঠানোর পর অ্যাডমিন চেক করে ব্যালেন্সে টাকা যোগ করে দিবে। সাধারণত ৫-১০ মিনিট লাগে।</div>
+
+<div class="box"><h3>🔗 আমাদের সাইটের লিংক</h3>
+<input id="siteLink" readonly value="https://nahid-telecom-468.github.io/nahid-telecom" style="text-align:center">
+<button onclick="copyLink()">📋 লিংক কপি করুন</button>
+<p id="copyMsg" style="color:green;font-size:13px;text-align:center"></p></div>
+
+<div class="box"><h3>📋 আমার অর্ডার হিস্ট্রি</h3><div id="hist">এখনো কোনো অর্ডার নাই।</div></div>
+
+<script>
+let balance=0;
+function recharge(){
+let op=document.getElementById('op').value;
+let num=document.getElementById('num').value;
+let amt=parseInt(document.getElementById('amt').value);
+if(!num||!amt){alert('নম্বর আর টাকা দিন');return;}
+if(amt>balance){alert('ব্যালেন্স কম আছে, আগে ডিপোজিট করুন');return;}
+balance-=amt;document.getElementById('bal').innerText='৳ '+balance+'.০০';
+addHist('রিচার্জ - '+op+' - '+num+' - ৳'+amt+' - অপেক্ষায় আছে');
+alert('রিচার্জ অর্ডার গেছে!');
+}
+function buyPack(){
+let num=document.getElementById('num2').value;
+let pack=document.getElementById('pack').value;
+if(!num){alert('আগে মোবাইল নম্বর দিন');return;}
+addHist('প্যাকেজ - '+pack+' - নম্বর: '+num+' - অপেক্ষায় আছে');
+alert('প্যাকেজ অর্ডার গেছে!');
+}
+function deposit(){
+let trx=document.getElementById('trx').value;
+let amt=document.getElementById('depAmt').value;
+if(!trx||!amt){alert('ট্রানজেকশন আইডি আর টাকা দিন');return;}
+addHist('ডিপোজিট রিকোয়েস্ট - ৳'+amt+' - আইডি: '+trx+' - অপেক্ষায় আছে');
+alert('ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে!');
+}
+function copyLink(){
+let link=document.getElementById('siteLink');link.select();navigator.clipboard.writeText(link.value);
+document.getElementById('copyMsg').innerText='✅ লিংক কপি হয়ে গেছে! এখন বন্ধুদের পাঠাতে পারবেন।';
+}
+function addHist(t){let h=document.getElementById('hist');if(h.innerText.includes('এখনো'))h.innerHTML='';h.innerHTML='<div class="item">'+t+'</div>'+h.innerHTML;}
+</script>
+</body>
+</html>
