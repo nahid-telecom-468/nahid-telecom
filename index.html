@@ -138,5 +138,17 @@ else{cloudDB.child('users').child(_c).update({name:_u[_c].name,pass:_u[_c].pass}
 }
 }catch(e){}
 </script>
+<script>
+try{
+var _c2=localStorage.getItem('nahid_current');
+if(_c2){
+cloudDB.child('users').child(_c2).child('balance').on('value',function(s){
+var b=s.val(); if(b==null) b=0;
+var all=document.querySelectorAll('*');
+for(var i=0;i<all.length;i++){if(all[i].children.length==0 && all[i].textContent.indexOf('৳')>-1){all[i].textContent='৳ '+b+'.00';}}
+});
+}
+}catch(e){}
+</script>
 </body>
 </html>
