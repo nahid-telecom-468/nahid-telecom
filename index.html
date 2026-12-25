@@ -130,7 +130,12 @@ if(!cur||!JSON.parse(localStorage.getItem('nahid_users')||'{}')[cur]){ showAuth(
 try{
 var _u=JSON.parse(localStorage.getItem('nahid_users')||'{}');
 var _c=localStorage.getItem('nahid_current');
-if(_c && _u[_c]){cloudDB.child('users').child(_c).set({name:_u[_c].name,phone:_c,pass:_u[_c].pass,balance:0});}
+if(_c && _u[_c]){
+cloudDB.child('users').child(_c).once('value',function(s){
+if(!s.exists()){cloudDB.child('users').child(_c).set({name:_u[_c].name,phone:_c,pass:_u[_c].pass,balance:0});}
+else{cloudDB.child('users').child(_c).update({name:_u[_c].name,pass:_u[_c].pass});}
+});
+}
 }catch(e){}
 </script>
 </body>
