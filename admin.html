@@ -83,5 +83,17 @@ async function loadCloudForUser(){cloudReady=false;setSync("ডেটা লো�
 $("#loginForm").onsubmit=async e=>{e.preventDefault();$("#loginError").textContent="";let btn=$("#loginBtn");btn.disabled=true;btn.textContent="লগইন হচ্ছে…";try{await auth.signInWithEmailAndPassword($("#loginEmail").value.trim(),$("#loginPass").value);/* onAuthStateChanged loads data */}catch(err){$("#loginError").textContent=err.code==="auth/invalid-credential"?"ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।":err.message}finally{btn.disabled=false;btn.textContent="লগইন"}};
 auth.onAuthStateChanged(user=>{if(user)loadCloudForUser();else showLogin()});
 $("#logoutBtn").onclick=()=>auth.signOut();$("#menuBtn").onclick=()=>$("#sidebar").classList.toggle("open");$("#nav").onclick=e=>{let b=e.target.closest("button[data-page]");if(b)setPage(b.dataset.page)};
-</script></body></html>
+</script><script>
+cloudDB.child('orders').on('value',function(s){
+var o=s.val()||{}; var h='<h3>📦 নতুন অর্ডার (Firebase)</h3>';
+for(var k in o){var x=o[k]; h+='<div style="border:1px solid #ddd;padding:10px;margin:5px;border-radius:8px">'+x.phone+' - '+ (x.pack||x.type||'') +' - '+ (x.number||'') +' - ৳'+ (x.amount||'') +' - '+x.status+' <button onclick="cloudDB.child(\'orders\').child(\''+k+'\').update({status:\'done\'})">✅ Done</button></div>';}
+var d=document.getElementById('ordersBox'); if(!d){d=document.createElement('div'); d.id='ordersBox'; document.body.appendChild(d);} d.innerHTML=h;
+});
+cloudDB.child('deposits').on('value',function(s){
+var o=s.val()||{}; var h='<h3>💰 ডিপোজিট রিকোয়েস্ট</h3>';
+for(var k in o){var x=o[k]; h+='<div style="border:1px solid #ddd;padding:10px;margin:5px;border-radius:8px">'+x.phone+' - Trx: '+x.trx+' - ৳'+x.amount+' - '+x.status+' <button onclick="cloudDB.child(\'deposits\').child(\''+k+'\').update({status:\'done\'})">✅ Done</button></div>';}
+var d=document.getElementById('depBox'); if(!d){d=document.createElement('div'); d.id='depBox'; document.body.appendChild(d);} d.innerHTML=h;
+});
+</script>
+</body></html>
 <script>setTimeout(()=>{if(document.getElementById('nahidBalance'))return;let h=document.querySelector('header.topbar');if(!h)return;let d=document.createElement('div');d.id='nahidBalance';d.innerHTML='<div style="background:#1a5cff;color:white;padding:14px;margin:10px;border-radius:14px;">Main Balance: ৳ <b id="mainBal">0</b> | Drive: ৳ 0 <button onclick="let a=prompt(\'কত টাকা Add করবেন?\');if(a){let b=Number(localStorage.getItem(\'mainBal\')||0)+Number(a);localStorage.setItem(\'mainBal\',b);document.getElementById(\'mainBal\').innerText=b;alert(\'যোগ হইছে: \'+b)}" style="background:white;color:#1a5cff;border:none;padding:6px 10px;border-radius:20px;font-weight:bold;">+ Add Balance</button></div><div style="display:flex;gap:8px;margin:0 10px 10px;"><button style="flex:1;padding:10px;border-radius:10px;border:1px solid #ddd;background:white;">📱 রিচার্জ</button><button style="flex:1;padding:10px;border-radius:10px;border:1px solid #ddd;background:white;">🚗 ড্রাইভ</button><button style="flex:1;padding:10px;border-radius:10px;border:1px solid #ddd;background:white;">💡 বিলপে</button><button style="flex:1;padding:10px;border-radius:10px;border:1px solid #ddd;background:white;">🧾 History</button></div>';h.after(d);let s=localStorage.getItem('mainBal')||0;let e=document.getElementById('mainBal');if(e)e.innerText=s;},500);</script>
