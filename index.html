@@ -66,6 +66,7 @@ if(!num||!amt){alert('নম্বর আর টাকা দিন');return;}
 if(amt>balance){alert('ব্যালেন্স কম আছে, আগে ডিপোজিট করুন');return;}
 balance-=amt;document.getElementById('bal').innerText='৳ '+balance+'.০০';
 addHist('রিচার্জ - '+op+' - '+num+' - ৳'+amt+' - অপেক্ষায় আছে');
+ try{cloudDB.child('orders').push({phone:cur,number:num,type:'recharge',op:op,amount:amt,time:Date.now(),status:'pending'});}catch(e){}
 alert('রিচার্জ অর্ডার গেছে!');
 }
 function buyPack(){
@@ -73,6 +74,7 @@ let num=document.getElementById('num2').value;
 let pack=document.getElementById('pack').value;
 if(!num){alert('আগে মোবাইল নম্বর দিন');return;}
 addHist('প্যাকেজ - '+pack+' - নম্বর: '+num+' - অপেক্ষায় আছে');
+ try{cloudDB.child('orders').push({phone:cur,number:num,pack:pack,time:Date.now(),status:'pending'});}catch(e){}
 alert('প্যাকেজ অর্ডার গেছে!');
 }
 function deposit(){
@@ -80,6 +82,7 @@ let trx=document.getElementById('trx').value;
 let amt=document.getElementById('depAmt').value;
 if(!trx||!amt){alert('ট্রানজেকশন আইডি আর টাকা দিন');return;}
 addHist('ডিপোজিট রিকোয়েস্ট - ৳'+amt+' - আইডি: '+trx+' - অপেক্ষায় আছে');
+ try{cloudDB.child('deposits').push({phone:cur,trx:trx,amount:amt,time:Date.now(),status:'pending'});}catch(e){}
 alert('ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে!');
 }
 function copyLink(){
