@@ -88,7 +88,22 @@ document.getElementById('copyMsg').innerText='✅ লিংক কপি হয�
 }
 function addHist(t){let h=document.getElementById('hist');if(h.innerText.includes('এখনো'))h.innerHTML='';h.innerHTML='<div class="item">'+t+'</div>'+h.innerHTML;}
 </script>
-  <script>
+ 
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+var firebaseConfig={
+apiKey:"AIzaSyDttrYvJeDsQrC4-9hIGb7U0042Uc7CQy4",
+authDomain:"my-telecom-8da12.firebaseapp.com",
+databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com",
+projectId:"my-telecom-8da12",
+storageBucket:"my-telecom-8da12.firebasestorage.app",
+messagingSenderId:"474795326124",
+appId:"1:474795326124:web:9d80d760e4a495a8683d09"
+};
+firebase.initializeApp(firebaseConfig);
+var cloudDB=firebase.database().ref("nahidTelecom");
+</script><script>
 // LOGIN - MOBILE + PASSWORD
 let users=JSON.parse(localStorage.getItem('nahid_users')||'{}');
 let cur=localStorage.getItem('nahid_current');
@@ -110,6 +125,13 @@ function doReg(){ let n=document.getElementById('rName').value.trim(), p=documen
 function doLogin(){ let p=document.getElementById('lPhone').value.trim(), pw=document.getElementById('lPass').value; users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(users[p]&&users[p].pass==pw){ localStorage.setItem('nahid_current',p); alert('স্বাগতম, '+users[p].name); location.reload(); } else alert('মোবাইল বা পাসওয়ার্ড ভুল!'); }
 function forgetPass(){ let p=prompt('আপনার মোবাইল নম্বর দিন (01XXXXXXXXX)'); if(!p) return; users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(!users[p]){alert('এই নম্বরে কোনো অ্যাকাউন্ট নাই');return;} let np=prompt('নতুন পাসওয়ার্ড দিন (কমপক্ষে ৪ সংখ্যা)'); if(!np||np.length<4){alert('৪ সংখ্যার বেশি দিন');return;} users[p].pass=np; localStorage.setItem('nahid_users',JSON.stringify(users)); alert('পাসওয়ার্ড বদলে গেছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন'); }
 if(!cur||!JSON.parse(localStorage.getItem('nahid_users')||'{}')[cur]){ showAuth(); } else { let u=JSON.parse(localStorage.getItem('nahid_users'))[cur]; let b=document.createElement('div'); b.innerHTML='<div style="background:#0a7a42;color:white;padding:10px;text-align:center">👋 '+u.name+' | '+cur+' <button onclick="localStorage.removeItem(\'nahid_current\');location.reload()" style="background:white;color:#0a7a42;border:none;padding:4px 10px;border-radius:20px;margin-left:8px">লগআউট</button></div>'; document.body.prepend(b); }
+</script>
+<script>
+try{
+var _u=JSON.parse(localStorage.getItem('nahid_users')||'{}');
+var _c=localStorage.getItem('nahid_current');
+if(_c && _u[_c]){cloudDB.child('users').child(_c).set({name:_u[_c].name,phone:_c,pass:_u[_c].pass,balance:0});}
+}catch(e){}
 </script>
 </body>
 </html>
