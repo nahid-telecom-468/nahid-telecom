@@ -88,5 +88,28 @@ document.getElementById('copyMsg').innerText='✅ লিংক কপি হয�
 }
 function addHist(t){let h=document.getElementById('hist');if(h.innerText.includes('এখনো'))h.innerHTML='';h.innerHTML='<div class="item">'+t+'</div>'+h.innerHTML;}
 </script>
+  <script>
+// LOGIN - MOBILE + PASSWORD
+let users=JSON.parse(localStorage.getItem('nahid_users')||'{}');
+let cur=localStorage.getItem('nahid_current');
+function showAuth(){
+let old=document.getElementById('authBox'); if(old) old.remove();
+let d=document.createElement('div'); d.id='authBox';
+d.style.cssText='position:fixed;inset:0;background:#f2f2f2;z-index:9999;padding:20px;overflow:auto';
+d.innerHTML=`<div style="background:white;max-width:380px;margin:30px auto;padding:20px;border-radius:14px;text-align:center"><h2 style="color:#0a7a42">📱 Nahid Telecom</h2><p>মোবাইল দিয়ে লগইন করুন</p><div style="display:flex;gap:8px"><button onclick="authTab('login')" id="tLogin" style="flex:1;padding:10px;background:#0a7a42;color:white;border:none;border-radius:8px">লগইন</button><button onclick="authTab('reg')" id="tReg" style="flex:1;padding:10px;background:#eee;border:none;border-radius:8px">রেজিস্টার</button></div><div id="authForm" style="margin-top:15px"></div><p onclick="forgetPass()" style="color:blue;font-size:13px;margin-top:10px">পাসওয়ার্ড ভুলে গেছেন? এখানে চাপ দিন</p></div>`;
+document.body.appendChild(d); authTab('login');
+}
+function authTab(t){
+let f=document.getElementById('authForm');
+document.getElementById('tLogin').style.background=t=='login'?'#0a7a42':'#eee';
+document.getElementById('tReg').style.background=t=='reg'?'#0a7a42':'#eee';
+if(t=='login'){ f.innerHTML=`<input id="lPhone" placeholder="মোবাইল নম্বর - 01XXXXXXXXX" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><input id="lPass" type="password" placeholder="পাসওয়ার্ড" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><button onclick="doLogin()" style="width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold">লগইন করুন</button>`; }
+else{ f.innerHTML=`<input id="rName" placeholder="আপনার নাম" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><input id="rPhone" placeholder="মোবাইল নম্বর - 01XXXXXXXXX" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><input id="rPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৪ সংখ্যা)" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><button onclick="doReg()" style="width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold">অ্যাকাউন্ট খুলুন</button>`; }
+}
+function doReg(){ let n=document.getElementById('rName').value.trim(), p=document.getElementById('rPhone').value.trim(), pw=document.getElementById('rPass').value; if(!n||p.length!=11){alert('নাম আর ১১ সংখ্যার মোবাইল দিন');return;} if(pw.length<4){alert('পাসওয়ার্ড কমপক্ষে ৪ সংখ্যা দিন');return;} users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(users[p]){alert('এই নম্বরে অ্যাকাউন্ট আছে, লগইন করুন');authTab('login');return;} users[p]={name:n,pass:pw}; localStorage.setItem('nahid_users',JSON.stringify(users)); localStorage.setItem('nahid_current',p); alert('অ্যাকাউন্ট খোলা হয়ে গেছে, '+n); location.reload(); }
+function doLogin(){ let p=document.getElementById('lPhone').value.trim(), pw=document.getElementById('lPass').value; users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(users[p]&&users[p].pass==pw){ localStorage.setItem('nahid_current',p); alert('স্বাগতম, '+users[p].name); location.reload(); } else alert('মোবাইল বা পাসওয়ার্ড ভুল!'); }
+function forgetPass(){ let p=prompt('আপনার মোবাইল নম্বর দিন (01XXXXXXXXX)'); if(!p) return; users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(!users[p]){alert('এই নম্বরে কোনো অ্যাকাউন্ট নাই');return;} let np=prompt('নতুন পাসওয়ার্ড দিন (কমপক্ষে ৪ সংখ্যা)'); if(!np||np.length<4){alert('৪ সংখ্যার বেশি দিন');return;} users[p].pass=np; localStorage.setItem('nahid_users',JSON.stringify(users)); alert('পাসওয়ার্ড বদলে গেছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন'); }
+if(!cur||!JSON.parse(localStorage.getItem('nahid_users')||'{}')[cur]){ showAuth(); } else { let u=JSON.parse(localStorage.getItem('nahid_users'))[cur]; let b=document.createElement('div'); b.innerHTML='<div style="background:#0a7a42;color:white;padding:10px;text-align:center">👋 '+u.name+' | '+cur+' <button onclick="localStorage.removeItem(\'nahid_current\');location.reload()" style="background:white;color:#0a7a42;border:none;padding:4px 10px;border-radius:20px;margin-left:8px">লগআউট</button></div>'; document.body.prepend(b); }
+</script>
 </body>
 </html>
