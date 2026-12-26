@@ -20,7 +20,6 @@
 .mini{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;display:flex;gap:8px;align-items:center}.mini b{font-size:16px}.mini small{color:#666}
 .opGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .op{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 4px;text-align:center;font-size:12px;font-weight:700;cursor:pointer}
-.op .logoSvg{width:56px;height:56px;margin:0 auto 4px}
 .pack{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pack b{font-size:15px}.buy{background:#fff;border:1.5px solid #16a34a;color:#16a34a;padding:9px 12px;border-radius:10px;font-weight:800}
 input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
@@ -45,8 +44,8 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 .topupCard{background:#fff;margin:12px;border-radius:18px;padding:16px;box-shadow:0 2px 12px #0001}
 .topupLabel{text-align:center;font-weight:700;color:#1e2a5a;margin:4px 0 8px}
 .topupRow{display:flex;gap:8px;align-items:center}
-.logoBox{width:56px;height:56px;min-width:56px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
-.logoBox svg{width:52px;height:52px}
+.logoBox{width:56px;height:56px;min-width:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden;border:3px solid #0098DA}
+.logoBox .lgTxt{font-size:13px;font-weight:800;text-align:center;line-height:1.1}
 .topupRow input{margin:0;font-size:20px}
 .contactBtn{font-size:28px;color:#16a34a;background:none;border:0;padding:0 2px}
 .amtRow{display:flex;gap:8px;margin-top:12px;align-items:center}
@@ -58,8 +57,9 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 .nextBar{background:#2fae2e;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-top:14px}
 .opSel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
 .opSel div{border:2px solid #eee;border-radius:12px;padding:8px 2px;text-align:center;cursor:pointer;background:#fff}
-.opSel div.on{border-color:#16a34a;background:#f0fdf4;box-shadow:0 0 0 2px #16a34a33}
-.opSel svg{width:52px;height:52px;display:block;margin:0 auto}.opSel small{font-size:11px;font-weight:700}
+.opSel div.on{border-color:#16a34a;background:#f0fdf4}
+.opSel .logoC{width:52px;height:52px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:3px solid #ccc;font-size:11px;font-weight:800;line-height:1.1;text-align:center}
+.opSel small{font-size:11px;font-weight:700}
 .opName{text-align:center;font-weight:700;color:#15803d;margin:6px 0}
 .ppRow{display:flex;gap:8px;margin:10px 0}
 .ppBtn{flex:1;padding:11px;border:2px solid #ddd;background:#fff;border-radius:12px;font-weight:800;font-size:15px}
@@ -126,14 +126,14 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 <div class="topupTitle">Topup</div>
 <div class="ppRow"><button class="ppBtn on" id="pp-pre" onclick="setPP('Prepaid')">Prepaid</button><button class="ppBtn" id="pp-post" onclick="setPP('Postpaid')">Postpaid</button></div>
 <div class="topupCard">
-<div class="topupLabel">Mobile number &nbsp; <span style="float:right;color:#16a34a;font-size:22px;line-height:1">+</span></div>
+<div class="topupLabel">Mobile number</div>
 <div class="topupRow">
-<div class="logoBox" id="topLogoBox"></div>
+<div class="logoBox" id="topLogoBox"><div class="lgTxt" style="color:#0098DA">GP</div></div>
 <input id="rPhone" placeholder="01XXXXXXXXX" maxlength="11" inputmode="numeric" oninput="autoOp()">
 <button class="contactBtn">👤</button>
 </div>
-<div class="opName" id="opName">📱 নাম্বার দিলেই অরিজিনাল লোগো অটো আসবে</div>
-<div id="gpSubBox" class="gpSub hidden">GP নাম্বার - <b>GP</b> নাকি <b>Skitto</b>? নিচে লোগোতে চাপ দেন 👇</div>
+<div class="opName" id="opName">নাম্বার দিলেই লোগো অটো আসবে</div>
+<div id="gpSubBox" class="gpSub hidden">GP নাম্বার - <b>GP</b> নাকি <b>Skitto</b>? নিচে লোগোতে চাপ দেন</div>
 <div class="amtRow">
 <input id="rAmount" type="number" placeholder="20">
 <button class="amtChip" onclick="setAmt(20,this)">20</button>
@@ -144,14 +144,14 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 </div>
 <div class="nextRow"><button class="nextBtn" onclick="goConfirm()">Next</button></div>
 <div class="opSel">
-<div id="logo-গ্রামীণফোন" onclick="setOpMan('গ্রামীণফোন')"><span id="sel-gp"></span><small>GP</small></div>
-<div id="logo-স্কিটো" onclick="setOpMan('স্কিটো')"><span id="sel-skitto"></span><small>Skitto</small></div>
-<div id="logo-রবি" onclick="setOpMan('রবি')"><span id="sel-robi"></span><small>Robi</small></div>
-<div id="logo-এয়ারটেল" onclick="setOpMan('এয়ারটেল')"><span id="sel-airtel"></span><small>Airtel</small></div>
-<div id="logo-বাংলালিংক" onclick="setOpMan('বাংলালিংক')"><span id="sel-bl"></span><small>BL</small></div>
-<div id="logo-টেলিটক" onclick="setOpMan('টেলিটক')"><span id="sel-tt"></span><small>Teletalk</small></div>
+<div id="logo-গ্রামীণফোন" onclick="setOpMan('গ্রামীণফোন')"><div class="logoC" style="border-color:#0098DA;color:#0098DA">GP</div><small>GP</small></div>
+<div id="logo-স্কিটো" onclick="setOpMan('স্কিটো')"><div class="logoC" style="border-color:#7B2CBF;color:#7B2CBF">skitto</div><small>Skitto</small></div>
+<div id="logo-রবি" onclick="setOpMan('রবি')"><div class="logoC" style="border-color:#E4002B;color:#E4002B">রবি</div><small>Robi</small></div>
+<div id="logo-এয়ারটেল" onclick="setOpMan('এয়ারটেল')"><div class="logoC" style="border-color:#E40000;color:#E40000">airtel</div><small>Airtel</small></div>
+<div id="logo-বাংলালিংক" onclick="setOpMan('বাংলালিংক')"><div class="logoC" style="border-color:#FF6A00;color:#FF6A00">BL</div><small>BL</small></div>
+<div id="logo-টেলিটক" onclick="setOpMan('টেলিটক')"><div class="logoC" style="border-color:#7CB342;color:#1B5E20">টেলিটক</div><small>Teletalk</small></div>
 </div>
-<select id="rOp" class="hidden"><option>গ্রামীণফোন</option><option>স্কিটো</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select>
+<select id="rOp"><option>গ্রামীণফোন</option><option>স্কিটো</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select>
 <div class="nextBar" onclick="goConfirm()"><span>Next</span><span>➤</span></div>
 <div class="card"><h3>আমার রিচার্জ</h3><div id="myRech"></div></div>
 </div>
@@ -160,11 +160,11 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 <div class="confirmTitle">Confirm</div>
 <div id="balBanner" class="insuff">Insufficient balance, now balance: 0.00</div>
 <div class="confRow">
-<div class="logoBox" id="confLogoBox"></div>
+<div class="logoBox" id="confLogoBox"><div class="lgTxt" style="color:#0098DA">GP</div></div>
 <input id="confPhone" readonly>
 <div class="confAmt" id="confAmt">৳ 20</div>
 </div>
-<div style="text-align:center;font-weight:700;color:#666;margin:6px" id="confMeta">GP • Prepaid</div>
+<div style="text-align:center;font-weight:700;color:#666;margin:6px" id="confMeta">GP - Prepaid</div>
 <div class="confTable">
 <div class="r"><span class="b">Comission</span><span class="g">→</span><span class="g">৳ 0</span></div>
 <div class="r"><span class="b">Coin</span><span class="g">→</span><span class="red">0</span></div>
@@ -177,50 +177,24 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-r
 </div>
 
 <div id="page-offer" class="hidden">
-<div class="noticeTop">অপারেটর অফার - ড্রাইভ ও গিফট প্যাক</div>
-<div class="card"><h3>📱 Operator</h3><div class="opGrid">
-<div class="op" onclick="filterOp('GP')"><span class="logoSvg" id="off-gp"></span>GP Offer</div>
-<div class="op" onclick="filterOp('Skitto')"><span class="logoSvg" id="off-skitto"></span>Skitto Offer</div>
-<div class="op" onclick="filterOp('Robi')"><span class="logoSvg" id="off-robi"></span>Robi Offer</div>
-<div class="op" onclick="filterOp('Airtel')"><span class="logoSvg" id="off-airtel"></span>Airtel Offer</div>
-<div class="op" onclick="filterOp('BL')"><span class="logoSvg" id="off-bl"></span>Banglalink Offer</div>
-<div class="op" onclick="filterOp('Robi')"><span class="logoSvg" id="off-robi2"></span>Robi & Airtel Family</div>
-<div class="op" onclick="filterOp('GP')"><span class="logoSvg" id="off-gp2"></span>GP Gift Pack</div>
-<div class="op" onclick="filterOp('Robi')"><span class="logoSvg" id="off-robi3"></span>Robi Gift Pack</div>
-<div class="op" onclick="filterOp('Airtel')"><span class="logoSvg" id="off-airtel2"></span>Airtel Gift Pack</div>
+<div class="noticeTop">অপারেটর অফার</div>
+<div class="card"><h3>Operator</h3><div class="opGrid">
+<div class="op" onclick="filterOp('GP')"><div class="logoC" style="border-color:#0098DA;color:#0098DA;width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border-width:3px">GP</div>GP Offer</div>
+<div class="op" onclick="filterOp('Skitto')"><div class="logoC" style="border-color:#7B2CBF;color:#7B2CBF;width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border-width:3px">skitto</div>Skitto Offer</div>
+<div class="op" onclick="filterOp('Robi')"><div class="logoC" style="border-color:#E4002B;color:#E4002B;width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border-width:3px">রবি</div>Robi Offer</div>
+<div class="op" onclick="filterOp('Airtel')"><div class="logoC" style="border-color:#E40000;color:#E40000;width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border-width:3px">airtel</div>Airtel Offer</div>
+<div class="op" onclick="filterOp('BL')"><div class="logoC" style="border-color:#FF6A00;color:#FF6A00;width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border-width:3px">BL</div>BL Offer</div>
+<div class="op" onclick="filterOp('Robi')"><div class="logoC" style="border-color:#E4002B;color:#E4002B;width:56px;height:56px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;border-width:3px">রবি</div>Robi Gift</div>
 </div></div>
-<div class="card"><h3 id="offerTitle">🔥 Banglalink অফার</h3><div class="tabs2"><button class="on">🌐 Internet (10)</button><button>📦 Bundle (6)</button><button>📞 Minute</button><button>💬 SMS</button></div><div id="offerList"></div></div>
+<div class="card"><h3 id="offerTitle">Banglalink অফার</h3><div id="offerList"></div></div>
 </div>
 
 <div id="page-addmoney" class="hidden">
 <div class="noticeTop">ব্যালেন্স অ্যাড - বিকাশ, নগদ, রকেট</div>
-<div class="darkCard"><h3 style="margin:0">🧾 ব্যালেন্স যোগ</h3><p style="margin:6px 0 0;opacity:.8">যে ব্যালেন্সে যোগ হবে</p><div class="pill" id="srcLabel">মেইন ব্যালেন্স</div></div>
-<div class="card"><h3>Add Balance - Select Balance Source</h3>
+<div class="darkCard"><h3 style="margin:0">ব্যালেন্স যোগ</h3><div class="pill" id="srcLabel">মেইন ব্যালেন্স</div></div>
+<div class="card"><h3>Add Balance</h3>
 <div class="srcBox on" id="src-main" onclick="setSrc('main','মেইন ব্যালেন্স')">Main</div>
 <div class="srcBox" id="src-drive" onclick="setSrc('drive','ড্রাইভ ব্যালেন্স')">Drive</div>
-<input id="dName2" placeholder="আপনার নাম"><input id="dPhone2" placeholder="আপনার মোবাইল নাম্বার"><input id="dAmount2" type="number" placeholder="কত টাকা পাঠাইছেন?"><input id="dTrx2" placeholder="TrxID / Transaction ID"><input id="dSender2" placeholder="যে নাম্বার থেকে পাঠাইছেন"><button class="btnG" onclick="sendDeposit2()">✅ VERIFY / রিকোয়েস্ট পাঠান</button></div>
-<div class="card"><h3>অনলাইন পেমেন্ট</h3><div class="pay"><div><b style="color:#15803d">পেমেন্ট গেটওয়ে</b><br><button class="btnG" style="width:auto;padding:9px 16px;margin-top:8px">শুরু করুন ›</button></div><div style="font-size:36px">💳</div></div></div>
+<input id="dName2" placeholder="আপনার নাম"><input id="dPhone2" placeholder="আপনার মোবাইল নাম্বার"><input id="dAmount2" type="number" placeholder="কত টাকা পাঠাইছেন?"><input id="dTrx2" placeholder="TrxID"><input id="dSender2" placeholder="যে নাম্বার থেকে পাঠাইছেন"><button class="btnG" onclick="sendDeposit2()">VERIFY / রিকোয়েস্ট পাঠান</button></div>
 <div class="card"><h3>মোবাইল ওয়ালেট</h3><div id="walletList"></div></div>
-<div class="card"><h3>💳 পেমেন্ট অপশন - অ্যাডমিন থেকে</h3><div id="payList"></div></div>
-</div>
-
-<div id="page-bill" class="hidden">
-<div class="noticeTop">বিদ্যুৎ বিল - পল্লী বিদ্যুৎ / DPDC / DESCO</div>
-<div class="card"><h3>💡 বিদ্যুৎ বিল দিন</h3><input id="bName" placeholder="আপনার নাম"><input id="bPhone" placeholder="মোবাইল"><input id="bMeter" placeholder="মিটার / অ্যাকাউন্ট নাম্বার"><select id="bBoard"><option>পল্লী বিদ্যুৎ</option><option>DPDC</option><option>DESCO</option><option>BPDB</option><option>WZPDCL</option></select><input id="bAmount" type="number" placeholder="বিলের টাকা"><button class="btnB" onclick="sendBill()">💡 বিল রিকোয়েস্ট পাঠান</button></div>
-</div>
-
-<div id="page-my" class="hidden"><div class="card"><h3>📋 আমার রিকোয়েস্ট</h3><h4>💰 ডিপোজিট</h4><div id="myDep"></div><h4>📱 রিচার্জ</h4><div id="myRech2"></div><h4>💡 বিল</h4><div id="myBill"></div></div></div>
-<div id="page-tally" class="hidden"><div class="card"><h3>📖 Tallykhata</h3><div class="grid2"><div class="mini">📥 &nbsp;<div><b>৳ <span id="tRec2">0</span></b><br><small>Total Received</small></div></div><div class="mini">🛒 &nbsp;<div><b>৳ <span id="tSale2">0</span></b><br><small>Today's Sales</small></div></div></div><div style="margin-top:12px" id="myAll"></div></div></div>
-
-<div class="bottom"><button class="on" onclick="goPage('home',this)"><span class="ic">🏠</span>Home</button><button onclick="goPage('recharge',this)"><span class="ic">📱</span>Recharge</button><button onclick="goPage('offer',this)"><span class="ic">🛒</span>Shop</button><button onclick="goPage('tally',this)"><span class="ic">📖</span>Tallykhata</button></div>
-
-<script>
-var OFFERS=[{op:'BL',title:'25/40 GB',price:548,days:'30 Days',type:'Internet'},{op:'BL',title:'30/50 GB',price:249,days:'7 Days',type:'Internet'},{op:'BL',title:'50/70 GB',price:279,days:'7 Days',type:'Internet'},{op:'BL',title:'15/25 GB',price:149,days:'7 Days',type:'Internet'},{op:'GP',title:'20 GB + 200 Min',price:298,days:'30 Days',type:'Bundle'},{op:'GP',title:'40 GB',price:499,days:'30 Days',type:'Internet'},{op:'Robi',title:'30 GB + 300 Min',price:348,days:'30 Days',type:'Bundle'},{op:'Robi',title:'15 GB',price:198,days:'30 Days',type:'Internet'},{op:'Airtel',title:'25 GB + 200 Min',price:278,days:'30 Days',type:'Bundle'},{op:'Skitto',title:'10 GB',price:109,days:'30 Days',type:'Internet'},{op:'Ryze',title:'12 GB',price:129,days:'30 Days',type:'Internet'}];
-var curSrc='main';var myMain=0;var myDrive=0;var pendingRecharge=null;var curPP='Prepaid';
-function logoSVG(op){
-if(op==='গ্রামীণফোন')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#0098DA" stroke-width="4"/><path d="M50 14 C68 28 76 44 50 62 C24 44 32 28 50 14Z" fill="#0098DA"/><path d="M50 62 C62 74 72 78 82 76 C72 88 28 88 18 76 C28 78 38 74 50 62Z" fill="#0098DA"/><text x="50" y="94" text-anchor="middle" font-size="9" font-weight="800" fill="#222">গ্রামীণফোন</text></svg>';
-if(op==='স্কিটো')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#7B2CBF" stroke-width="4"/><circle cx="38" cy="38" r="11" fill="#7B2CBF"/><circle cx="62" cy="38" r="11" fill="#7B2CBF"/><circle cx="40" cy="38" r="4" fill="#fff"/><circle cx="64" cy="38" r="4" fill="#fff"/><path d="M30 60 Q50 72 70 60" stroke="#7B2CBF" stroke-width="4" fill="none"/><text x="50" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#7B2CBF">skitto</text></svg>';
-if(op==='রবি')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#E4002B" stroke-width="4"/><path d="M68 22 L84 38 L68 54 L58 38 Z" fill="#FF6A00"/><path d="M68 22 L84 38 L68 54 L58 38 Z" fill="#7B2CBF" opacity="0.5"/><text x="50" y="68" text-anchor="middle" font-size="26" font-weight="800" fill="#E4002B">রবি</text></svg>';
-if(op==='এয়ারটেল')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#E40000" stroke-width="4"/><path d="M22 52 Q50 18 78 52 Q50 38 22 52Z" fill="#E40000"/><text x="50" y="82" text-anchor="middle" font-size="17" font-weight="800" fill="#E40000">airtel</text></svg>';
-if(op==='বাংলালিংক')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#FF6A00" stroke-width="4"/><rect x="28" y="18" width="44" height="44" rx="4" fill="#FF6A00"/><path d="M32 28 L48 28 L36 62 L32 62 Z" fill="#222"/><path d="M50 28 L66 28 L54 62 L50 62 Z" fill="#222"/><path d="M66 28 L72 28 L60 62 L56 62 Z" fill="#222"/><text x="50" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#FF6A00">banglalink</text></svg>';
-if(op==='টেলিটক')return '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#7CB342" stroke-width="4"/><path d="M22 44 Q50 18 78 44 L68
+<div class="card"><h3>পেম
