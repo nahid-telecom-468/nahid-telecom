@@ -3,22 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>নাহিদ টেলিকম - অ্যাডমিন প্যানেল</title>
+<title>নাহিদ টেলিকম - অ্যাডমিন</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f6fb;color:#172033;font-family:sans-serif}
-.topbar{height:60px;background:#101827;color:white;display:flex;align-items:center;padding:0 15px;justify-content:space-between}
-.login{max-width:400px;margin:50px auto;background:white;padding:25px;border-radius:15px}
-.login input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-.login button{width:100%;padding:13px;background:#0b6cff;color:white;border:0;border-radius:8px;font-size:17px}
-.card{background:white;padding:15px;border-radius:12px;margin:12px}
-table{width:100%;border-collapse:collapse}
-th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:14px}
-.btn{padding:8px 12px;border:0;border-radius:8px;background:#0b6cff;color:white}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;font-family:sans-serif;color:#172033}
+.topbar{background:#101827;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;position:sticky;top:0;z-index:10}
+.topbar .logo{font-weight:800;font-size:19px;line-height:1.1}
+.topbar small{font-size:11px;opacity:.8}
+.balance{background:#0b6cff;color:#fff;margin:12px;border-radius:15px;padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.balance button{background:#fff;color:#0b6cff;border:0;padding:9px 14px;border-radius:20px;font-weight:700}
+.cats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;padding:0 12px}
+.cat{background:#fff;border-radius:12px;padding:16px 5px;text-align:center;font-size:26px}
+.card{background:#fff;border-radius:15px;margin:12px;padding:16px}
+.btn{background:#0b6cff;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:700}
 .btn2{padding:8px 12px;border:0;border-radius:8px;background:#eee}
-.hidden{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#fff;border:1px solid #eee;border-radius:12px;padding:14px}
+.stat b{font-size:26px}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:14px}
+.hidden{display:none}.login{max-width:400px;margin:50px auto;background:#fff;padding:25px;border-radius:15px}
+.menu{background:#fff;margin:12px;border-radius:12px;padding:10px;display:flex;gap:8px;overflow:auto;flex-wrap:wrap}
+.menu button{padding:9px 14px;border:1px solid #ddd;border-radius:20px;background:#f1f1f1;white-space:nowrap}
+.menu button.on{background:#0b6cff;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:15px}
+.modal>div{background:#fff;width:100%;max-width:400px;padding:20px;border-radius:15px}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
@@ -26,175 +35,99 @@ th,td{border-bottom:1px solid #eee;padding:8px;text-align:left;font-size:14px}
 </head>
 <body>
 
-<div id="loginBox">
-<div class="login">
-<h2 style="text-align:center">📱 নাহিদ টেলিকম</h2>
-<p style="text-align:center">অ্যাডমিন প্যানেলে প্রবেশ করুন</p>
-<label>অ্যাডমিন ইমেইল</label>
-<input id="loginEmail" type="email" value="nahidmdhasanaz@gmail.com">
-<label>অ্যাডমিন পাসওয়ার্ড</label>
-<input id="loginPass" type="password" placeholder="পাসওয়ার্ড লিখুন">
-<button id="loginBtn">লগইন</button>
-<p id="loginError" style="color:red"></p>
-<p style="font-size:12px;color:#888;text-align:center">Firebase Authentication - Email / Password</p>
-</div>
-</div>
+<div id="loginBox"><div class="login"><h2 style="text-align:center">📱 নাহিদ টেলিকম</h2><p style="text-align:center">অ্যাডমিন প্যানেলে প্রবেশ করুন</p><label>ইমেইল</label><input id="loginEmail" value="nahidmdhasanaz@gmail.com"><label>পাসওয়ার্ড</label><input id="loginPass" type="password" placeholder="পাসওয়ার্ড"><button id="loginBtn" class="btn" style="width:100%">লগইন</button><p id="loginError" style="color:red"></p></div></div>
 
 <div id="app" class="hidden">
 <div class="topbar">
-<b>নাহিদ টেলিকম - অ্যাডমিন</b>
-<button id="logoutBtn" style="padding:8px 12px;border:0;border-radius:8px">লগআউট</button>
+<div style="display:flex;gap:10px;align-items:center"><button onclick="toggleMenu()" style="background:#ffffff22;color:#fff;border:0;padding:10px 12px;border-radius:10px;font-size:18px">☰</button><div class="logo">📱 নাহিদ<br>টেলিকম</div></div>
+<div><small>ক্লাউড সংযুক্ত ✓</small><br><span id="todayDate"></span></div>
+<button id="logoutBtn" style="background:#1f2a3a;color:#fff;border:0;padding:10px 14px;border-radius:10px">লগআউট</button>
 </div>
 
-<div class="card">
-<h3>ড্যাশবোর্ড</h3>
-<div class="grid">
-<div>মোট অর্ডার: <b id="totalOrder">0</b></div>
-<div>মোট আয়: <b id="totalIncome">0 ৳</b></div>
-<div>মোট কাস্টমার: <b id="totalCustomer">0</b></div>
-<div>আজকের অর্ডার: <b id="todayOrder">0</b></div>
-</div>
-</div>
-
-<div class="card">
-<h3>নতুন অর্ডার যোগ করুন</h3>
-<input id="oName" placeholder="কাস্টমার নাম" style="width:100%;padding:10px;margin:5px 0">
-<input id="oPhone" placeholder="মোবাইল নাম্বার" style="width:100%;padding:10px;margin:5px 0">
-<input id="oItem" placeholder="প্যাকেজ / প্রোডাক্ট (যেমন: 1000 মিনিট)" style="width:100%;padding:10px;margin:5px 0">
-<input id="oAmount" type="number" placeholder="টাকা" style="width:100%;padding:10px;margin:5px 0">
-<button class="btn" onclick="addOrder()">অর্ডার যোগ করুন</button>
+<div id="sideMenu" class="menu hidden">
+<button onclick="showTab('dash')">📊 ড্যাশবোর্ড</button>
+<button onclick="showTab('order')">🛒 অর্ডার</button>
+<button onclick="showTab('cust')">👥 কাস্টমার</button>
+<button onclick="showTab('prod')">📦 প্যাকেজ</button>
+<button onclick="showTab('baki')">📒 বাকি খাতা</button>
+<button onclick="showTab('tran')">💰 লেনদেন</button>
 </div>
 
-<div class="card">
-<h3>অর্ডার লিস্ট</h3>
-<table>
-<thead><tr><th>নাম</th><th>নাম্বার</th><th>আইটেম</th><th>টাকা</th><th>তারিখ</th><th></th></tr></thead>
-<tbody id="orderTable"></tbody>
-</table>
-<p id="emptyMsg">এখনো কোনো অর্ডার নেই।</p>
+<div class="balance"><div><b>Main Balance: ৳ <span id="mainBal">0</span> | Drive: ৳ <span id="driveBal">0</span></b></div><button onclick="openBal()">+ Add Balance</button></div>
+
+<div class="cats">
+<div class="cat" onclick="filterCat('মোবাইল')">📱<div style="font-size:12px;color:#333">মোবাইল</div></div>
+<div class="cat" onclick="filterCat('গাড়ি')">🚗<div style="font-size:12px;color:#333">গাড়ি</div></div>
+<div class="cat" onclick="filterCat('বিদ্যুৎ')">💡<div style="font-size:12px;color:#333">বিদ্যুৎ</div></div>
+<div class="cat" onclick="filterCat('বিল')">🧾<div style="font-size:12px;color:#333">বিল</div></div>
 </div>
 
-<div class="card">
-<h3>কাস্টমার লিস্ট</h3>
-<div id="customerList">এখনো কোনো কাস্টমার যোগ করা হয়নি।</div>
+<div id="tab-dash">
+<div class="card"><h2 style="margin:0">ড্যাশবোর্ড</h2><p style="color:#666;margin:5px 0">আপনার ব্যবসার সারসংক্ষেপ</p><button class="btn" onclick="showTab('order')">+ নতুন অর্ডার</button>
+<div class="grid2" style="margin-top:14px">
+<div class="stat">মোট অর্ডার<br><b id="totalOrder">0</b></div>
+<div class="stat">অপেক্ষমাণ অর্ডার<br><b id="pendingOrder">0</b></div>
+<div class="stat">মোট কাস্টমার<br><b id="totalCustomer">0</b></div>
+<div class="stat">আজকের অর্ডার<br><b id="todayOrder">0</b></div>
+</div></div>
+<div class="card"><h3>💰 হিসাবের সারাংশ</h3><div class="row"><span>মোট আয়</span><b style="color:green">৳ <span id="totalIncome">0</span></b></div><div class="row"><span>মোট ব্যয়</span><b style="color:red">৳ <span id="totalExpense">0</span></b></div><div class="row"><span>নিট ব্যালেন্স</span><b>৳ <span id="netBal">0</span></b></div></div>
+<div class="card"><h3>সাম্প্রতিক অর্ডার</h3><div id="recentOrders">কোনো অর্ডার নেই</div></div>
 </div>
+
+<div id="tab-order" class="hidden">
+<div class="card"><h3>নতুন অর্ডার</h3><input id="oName" placeholder="কাস্টমার নাম"><input id="oPhone" placeholder="মোবাইল নাম্বার"><input id="oItem" placeholder="প্যাকেজ / প্রোডাক্ট"><input id="oAmount" type="number" placeholder="টাকা"><select id="oCat"><option>মোবাইল</option><option>গাড়ি</option><option>বিদ্যুৎ</option><option>বিল</option><option>অন্যান্য</option></select><select id="oStatus"><option>সম্পন্ন</option><option>পেন্ডিং</option><option>বাতিল</option></select><button class="btn" onclick="addOrder()">অর্ডার যোগ করুন</button></div>
+<div class="card"><h3>অর্ডার লিস্ট</h3><input id="searchOrder" placeholder="খুঁজুন..." oninput="render()"><table><thead><tr><th>নাম</th><th>আইটেম</th><th>টাকা</th><th>স্ট্যাটাস</th><th>তারিখ</th><th></th></tr></thead><tbody id="orderTable"></tbody></table></div>
 </div>
+
+<div id="tab-cust" class="hidden"><div class="card"><h3>কাস্টমার লিস্ট</h3><div id="customerList"></div></div></div>
+
+<div id="tab-prod" class="hidden"><div class="card"><h3>নতুন প্যাকেজ</h3><input id="pName" placeholder="প্যাকেজ নাম"><input id="pPrice" type="number" placeholder="দাম"><button class="btn" onclick="addProduct()">প্যাকেজ যোগ করুন</button></div><div class="card"><h3>প্যাকেজ লিস্ট</h3><div id="productList"></div></div></div>
+
+<div id="tab-baki" class="hidden"><div class="card"><h3>বাকি খাতা</h3><input id="bName" placeholder="নাম"><input id="bPhone" placeholder="মোবাইল"><input id="bAmount" type="number" placeholder="বাকি টাকা"><button class="btn" onclick="addBaki()">বাকি যোগ করুন</button></div><div class="card"><div id="bakiList"></div></div></div>
+
+<div id="tab-tran" class="hidden"><div class="card"><h3>নতুন লেনদেন</h3><input id="tName" placeholder="নাম"><input id="tAmount" type="number" placeholder="টাকা"><select id="tType"><option value="in">আয় - টাকা নিলাম</option><option value="out">ব্যয় - টাকা দিলাম</option></select><button class="btn" onclick="addTran()">লেনদেন যোগ করুন</button></div><div class="card"><div id="tranList"></div></div></div>
+</div>
+
+<div id="balModal" class="modal hidden"><div><h3>Add Balance</h3><select id="balType"><option value="main">Main Balance</option><option value="drive">Drive Balance</option></select><input id="balAmount" type="number" placeholder="টাকার পরিমাণ"><button class="btn" style="width:100%" onclick="addBalance()">যোগ করুন</button><button class="btn2" style="width:100%;margin-top:8px" onclick="closeBal()">বন্ধ করুন</button></div></div>
 
 <script>
-var firebaseConfig = {
-apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4",
-authDomain: "my-telecom-8da12.firebaseapp.com",
-databaseURL: "https://my-telecom-8da12-default-rtdb.firebaseio.com",
-projectId: "my-telecom-8da12",
-storageBucket: "my-telecom-8da12.firebasestorage.app",
-messagingSenderId: "474795326124",
-appId: "1:474795326124:web:9d80d760e4a495a8683d09",
-measurementId: "G-GR3TFN1B99"
-};
-firebase.initializeApp(firebaseConfig);
-var auth = firebase.auth();
-var cloudDB = firebase.database().ref("nahidTelecom");
-var KEY = "nt_admin_v2_data";
-var db = {orders:[], customers:[], transactions:[]};
-
-function loadLocal(){
-try{
-var x = JSON.parse(localStorage.getItem(KEY));
-if(x && Array.isArray(x.orders)){ db = x; }
-}catch(e){}
-}
-function saveLocal(){
-localStorage.setItem(KEY, JSON.stringify(db));
-if(auth.currentUser){
-cloudDB.set(db);
-}
-}
+var cfg={apiKey:"AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4",authDomain:"my-telecom-8da12.firebaseapp.com",databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com",projectId:"my-telecom-8da12",storageBucket:"my-telecom-8da12.firebasestorage.app",messagingSenderId:"474795326124",appId:"1:474795326124:web:9d80d760e4a495a8683d09"};
+firebase.initializeApp(cfg);var auth=firebase.auth();var cloud=firebase.database().ref("nahidTelecomOld");
+var KEY="nt_old_v1";var db={orders:[],customers:[],products:[],baki:[],trans:[],main:0,drive:0};
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.orders)db=x;}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));if(auth.currentUser)cloud.set(db);}
+function toggleMenu(){document.getElementById("sideMenu").classList.toggle("hidden");}
+function showTab(id){document.querySelectorAll('[id^="tab-"]').forEach(function(e){e.classList.add("hidden")});document.getElementById("tab-"+id).classList.remove("hidden");}
+function filterCat(c){showTab('order');document.getElementById("oCat").value=c;document.getElementById("searchOrder").value=c;render();}
+function openBal(){document.getElementById("balModal").classList.remove("hidden");}
+function closeBal(){document.getElementById("balModal").classList.add("hidden");}
+function addBalance(){var am=Number(document.getElementById("balAmount").value);var ty=document.getElementById("balType").value;if(!am)return alert("টাকা দেন");if(ty==="main")db.main+=am;else db.drive+=am;document.getElementById("balAmount").value="";closeBal();save();render();}
+function addOrder(){var n=document.getElementById("oName").value.trim(),p=document.getElementById("oPhone").value.trim(),it=document.getElementById("oItem").value.trim(),am=document.getElementById("oAmount").value.trim(),st=document.getElementById("oStatus").value,cat=document.getElementById("oCat").value;if(!n||!p||!it||!am)return alert("সব ঘর পূরণ করেন");db.orders.unshift({name:n,phone:p,item:it,amount:Number(am),status:st,cat:cat,date:new Date().toISOString().slice(0,10)});if(!db.customers.some(function(c){return c.phone===p}))db.customers.push({name:n,phone:p});["oName","oPhone","oItem","oAmount"].forEach(function(id){document.getElementById(id).value=""});save();render();showTab('dash');alert("অর্ডার যোগ হয়ে গেছে!");}
+function addProduct(){var n=document.getElementById("pName").value.trim(),pr=document.getElementById("pPrice").value.trim();if(!n||!pr)return alert("নাম ও দাম দেন");db.products.push({name:n,price:pr});save();render();}
+function addBaki(){var n=document.getElementById("bName").value.trim(),p=document.getElementById("bPhone").value.trim(),am=Number(document.getElementById("bAmount").value);if(!n||!am)return alert("নাম ও টাকা দেন");db.baki.push({name:n,phone:p,amount:am,date:new Date().toISOString().slice(0,10)});save();render();}
+function addTran(){var n=document.getElementById("tName").value.trim(),am=Number(document.getElementById("tAmount").value),ty=document.getElementById("tType").value;if(!n||!am)return alert("নাম ও টাকা দেন");db.trans.unshift({name:n,amount:am,type:ty,date:new Date().toISOString().slice(0,10)});save();render();}
+function delOrder(i){if(confirm("ডিলিট করবেন?")){db.orders.splice(i,1);save();render();}}
 function render(){
-var t = document.getElementById("orderTable");
-if(!t) return;
-t.innerHTML = "";
-db.orders.forEach(function(o, i){
-var tr = document.createElement("tr");
-tr.innerHTML = "<td>"+o.name+"</td><td>"+o.phone+"</td><td>"+o.item+"</td><td>"+o.amount+" ৳</td><td>"+o.date+"</td><td><button class='btn2' onclick='delOrder("+i+")'>ডিলিট</button></td>";
-t.appendChild(tr);
-});
-document.getElementById("emptyMsg").style.display = db.orders.length ? "none" : "block";
-var income = 0;
-db.orders.forEach(function(o){ income += Number(o.amount||0); });
-document.getElementById("totalOrder").innerText = db.orders.length;
-document.getElementById("totalIncome").innerText = income + " ৳";
-document.getElementById("totalCustomer").innerText = db.customers.length;
-var today = new Date().toISOString().slice(0,10);
-var tod = db.orders.filter(function(o){ return o.date === today; }).length;
-document.getElementById("todayOrder").innerText = tod;
-var cDiv = document.getElementById("customerList");
-if(db.customers.length){
-cDiv.innerHTML = db.customers.map(function(c){ return "<div>"+c.name+" - "+c.phone+"</div>"; }).join("");
+var q=(document.getElementById("searchOrder")?.value||"").toLowerCase();
+var tb=document.getElementById("orderTable");tb.innerHTML="";
+db.orders.forEach(function(o,i){if(q&&!((o.name+" "+o.item+" "+(o.cat||"")).toLowerCase().includes(q)))return;var tr=document.createElement("tr");tr.innerHTML="<td>"+o.name+"<br><small>"+o.phone+"</small></td><td>"+o.item+"<br><small>"+(o.cat||"")+"</small></td><td>"+o.amount+" ৳</td><td>"+o.status+"</td><td>"+o.date+"</td><td><button class='btn2' onclick='delOrder("+i+")'>X</button></td>";tb.appendChild(tr);});
+var inc=0,exp=0,today=new Date().toISOString().slice(0,10),tod=0,pend=0;
+db.orders.forEach(function(o){if(o.status!=="বাতিল")inc+=Number(o.amount||0);if(o.status==="পেন্ডিং")pend++;if(o.date===today)tod++;});
+db.trans.forEach(function(t){if(t.type==="out")exp+=Number(t.amount||0);else inc+=0;});
+document.getElementById("mainBal").innerText=db.main||0;document.getElementById("driveBal").innerText=db.drive||0;
+document.getElementById("totalOrder").innerText=db.orders.length;document.getElementById("pendingOrder").innerText=pend;document.getElementById("totalCustomer").innerText=db.customers.length;document.getElementById("todayOrder").innerText=tod;
+document.getElementById("totalIncome").innerText=inc;document.getElementById("totalExpense").innerText=exp;document.getElementById("netBal").innerText=inc-exp;
+document.getElementById("recentOrders").innerHTML=db.orders.slice(0,5).map(function(o){return "<div class='row'><span>"+o.name+" - "+o.item+"</span><b>"+o.amount+" ৳</b></div>"}).join("")||"কোনো অর্ডার নেই";
+document.getElementById("customerList").innerHTML=db.customers.map(function(c){return "<div class='row'><span>"+c.name+"</span><span>"+c.phone+"</span></div>"}).join("")||"কাস্টমার নেই";
+document.getElementById("productList").innerHTML=db.products.map(function(p){return "<div class='row'><span>"+p.name+"</span><b>"+p.price+" ৳</b></div>"}).join("")||"প্যাকেজ নেই";
+document.getElementById("bakiList").innerHTML=db.baki.map(function(b){return "<div class='row'><span>"+b.name+" - "+b.phone+"</span><b>"+b.amount+" ৳</b></div>"}).join("")||"বাকি নেই";
+document.getElementById("tranList").innerHTML=db.trans.map(function(t){return "<div class='row'><span>"+(t.type==="in"?"🟢":"🔴")+" "+t.name+"</span><b>"+t.amount+" ৳</b></div>"}).join("")||"লেনদেন নেই";
 }
-}
-function addOrder(){
-var n = document.getElementById("oName").value.trim();
-var ph = document.getElementById("oPhone").value.trim();
-var it = document.getElementById("oItem").value.trim();
-var am = document.getElementById("oAmount").value.trim();
-if(!n || !ph || !it || !am){ alert("সব ঘর পূরণ করেন"); return; }
-db.orders.unshift({name:n, phone:ph, item:it, amount:am, date:new Date().toISOString().slice(0,10)});
-var exists = db.customers.some(function(c){ return c.phone === ph; });
-if(!exists){ db.customers.push({name:n, phone:ph}); }
-document.getElementById("oName").value = "";
-document.getElementById("oPhone").value = "";
-document.getElementById("oItem").value = "";
-document.getElementById("oAmount").value = "";
-saveLocal();
-render();
-alert("অর্ডার যোগ হয়ে গেছে!");
-}
-function delOrder(i){
-if(!confirm("ডিলিট করবেন?")) return;
-db.orders.splice(i,1);
-saveLocal();
-render();
-}
-function showLogin(){
-document.getElementById("app").classList.add("hidden");
-document.getElementById("loginBox").classList.remove("hidden");
-}
-function showApp(){
-document.getElementById("loginBox").classList.add("hidden");
-document.getElementById("app").classList.remove("hidden");
-}
-document.getElementById("loginBtn").onclick = async function(){
-var e = document.getElementById("loginEmail").value.trim();
-var p = document.getElementById("loginPass").value;
-var err = document.getElementById("loginError");
-err.innerText = "";
-var btn = document.getElementById("loginBtn");
-btn.disabled = true;
-btn.innerText = "লগইন হচ্ছে...";
-try{
-await auth.signInWithEmailAndPassword(e,p);
-}catch(er){
-err.innerText = "ভুল হয়েছে: " + er.code + " - " + er.message;
-btn.disabled = false;
-btn.innerText = "লগইন";
-}
-};
-document.getElementById("logoutBtn").onclick = function(){ auth.signOut(); };
-auth.onAuthStateChanged(function(user){
-if(user){
-showApp();
-loadLocal();
-cloudDB.once("value").then(function(snap){
-if(snap.val()){ db = snap.val(); if(!db.orders) db.orders=[]; if(!db.customers) db.customers=[]; saveLocal(); }
-render();
-});
-render();
-}else{
-showLogin();
-}
-});
-loadLocal();
-render();
+document.getElementById("todayDate").innerText=new Date().toLocaleDateString("bn-BD");
+document.getElementById("loginBtn").onclick=async function(){var e=document.getElementById("loginEmail").value.trim(),p=document.getElementById("loginPass").value;var b=this;b.disabled=true;b.innerText="লগইন হচ্ছে...";try{await auth.signInWithEmailAndPassword(e,p);}catch(er){document.getElementById("loginError").innerText=er.code+" - "+er.message;b.disabled=false;b.innerText="লগইন";}};
+document.getElementById("logoutBtn").onclick=function(){auth.signOut();};
+auth.onAuthStateChanged(function(u){if(u){document.getElementById("loginBox").classList.add("hidden");document.getElementById("app").classList.remove("hidden");load();cloud.once("value").then(function(s){if(s.val()){db=s.val();if(!db.orders)db.orders=[];if(!db.customers)db.customers=[];if(!db.products)db.products=[];if(!db.baki)db.baki=[];if(!db.trans)db.trans=[];save();}render();});render();}else{document.getElementById("app").classList.add("hidden");document.getElementById("loginBox").classList.remove("hidden");}});
+load();render();
 </script>
 </body>
 </html>
