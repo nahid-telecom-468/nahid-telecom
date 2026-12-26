@@ -131,13 +131,7 @@ document.getElementById('tranList').innerHTML=db.trans.map(function(t){return '<
 document.getElementById('todayDate').innerText=new Date().toLocaleDateString("bn-BD");
 }
 // === Firebase থেকে আসা Deposit - ডুপ্লিকেট আটকানো ===
-try{
-if(typeof firebase!=="undefined" && !firebase.apps.length){
-var cfg={apiKey:"AIzaSyDUMMY"...
-}
-// আপনার আগের Firebase config এখানে বসাবেন...
-}
-}catch(e){}
+
 // === Safe Clear Link: ?clear=1 দিলে শুধু অর্ডার মুছবে, PIN মুছবে না ===
 if(location.search.indexOf('clear=1')>=0){db.orders=[];save();alert("সব মুছে গেছে! PIN ঠিক আছে।");location.href='admin.html';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBal();});
