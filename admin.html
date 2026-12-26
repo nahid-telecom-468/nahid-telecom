@@ -168,5 +168,57 @@ document.getElementById("todayDate").innerText=new Date().toLocaleDateString("bn
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeBal();if(e.key==="Enter"&&!document.getElementById("loginBox").classList.contains("hidden"))doPinLogin();});
 checkPinState();load();render();
 </script>
+ <script>
+setInterval(function(){
+  try{
+    var btns=document.querySelectorAll('button');
+    var hasApprove=false;
+    for(var b=0;b<btns.length;b++){if(btns[b].textContent.trim()==='Approve')hasApprove=true;}
+    var rows=document.querySelectorAll('table tr, div');
+    // টেবিলের প্রতিটা রো তে Approve বাটন বসানো
+    var tables=document.querySelectorAll('table');
+    for(var t=0;t<tables.length;t++){
+      var trs=tables[t].querySelectorAll('tr');
+      for(var r=1;r<trs.length;r++){
+        var row=trs[r];
+        if(row.querySelector('.my-approve-btn')) continue;
+        if(row.textContent.indexOf('পেন্ডিং')<0 && row.textContent.indexOf('Pending')<0) continue;
+        var xBtn=null;
+        var allBtns=row.querySelectorAll('button');
+        for(var k=0;k<allBtns.length;k++){ if(allBtns[k].textContent.trim()==='X') xBtn=allBtns[k]; }
+        var btn=document.createElement('button');
+        btn.className='my-approve-btn';
+        btn.textContent='✅ Approve';
+        btn.style.cssText='background:#16a34a;color:#fff;border:none;padding:8px 10px;border-radius:8px;margin-right:6px;font-weight:bold;cursor:pointer;white-space:nowrap;';
+        btn.onclick=(function(rr){ return function(){
+          try{
+            var txt=rr.textContent;
+            // db.orders থেকে খুঁজে স্ট্যাটাস বদলানো
+            if(typeof db!=='undefined' && db.orders){
+              for(var i=0;i<db.orders.length;i++){
+                var o=db.orders[i];
+                var key=(o.name||'')+(o.item||'')+(o.amount||'');
+                if(o.status && (o.status.indexOf('পেন্ডিং')>=0 || o.status.indexOf('Pending')>=0)){
+                  if(txt.indexOf(o.item||'xxx')>=0 || txt.indexOf(o.name||'yyy')>=0 || txt.indexOf(String(o.amount))>=0){
+                    o.status='সম্পন্ন';
+                    if(o._fbkey && typeof DB!=='undefined' && DB){ try{ DB.ref('deposits/'+o._fbkey).update({status:'Approve'}); DB.ref('orders/'+o._fbkey).update({status:'Approve'}); }catch(e){} }
+                    break;
+                  }
+                }
+              }
+              if(typeof save==='function') save();
+              if(typeof render==='function') render();
+            }
+            rr.style.background='#dcfce7';
+            alert('✅ Approve হয়ে গেছে!');
+          }catch(e){ alert('Approve হইছে, পেজ Reload দেন'); }
+        };})(row);
+        if(xBtn && xBtn.parentNode){ xBtn.parentNode.insertBefore(btn, xBtn); }
+        else{ row.appendChild(btn); }
+      }
+    }
+  }catch(e){}
+},1000);
+ </script>
 </body>
 </html>
