@@ -190,8 +190,8 @@ renderOffers();
 render();
   </script>
   <script>
-var _oldSend=sendDeposit;
-sendDeposit=function(){
+var _oldSend=sendDeposit2;
+sendDeposit2=function(){
 _oldSend();
 var d=get('nt_deposits',[]);
 var o=d[d.length-1];
