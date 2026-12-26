@@ -221,5 +221,8 @@ setInterval(function(){
   }catch(e){}
 },1000);
  </script>
+ <script>
+if(location.search.indexOf('clear=1')>=0){ localStorage.clear(); alert('সব মুছে গেছে!'); location.href='admin.html'; }
+ </script>
 </body>
 </html>
