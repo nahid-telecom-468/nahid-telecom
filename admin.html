@@ -241,5 +241,4 @@ if(typeof save==='function') save();
 };
  </script>
 </body>
- <button onclick="localStorage.clear();location.reload()" style="background:red;color:white;padding:12px;border:none;border-radius:10px;width:100%;font-size:16px;font-weight:bold;">🗑️ সব মুছে ফেলুন - Clear</button>
-</html>
+ <button onclick="Object.keys(localStorage).forEach(function(k){if(k.toLowerCase().includes('order')||k.toLowerCase().includes('telecom')||k.toLowerCase().includes('db')) localStorage.removeItem(k)});location.reload()" style="background:red;color:white;padding:12px;border:none;border-radius:10px;width:100%;font-size:16px;font-weight:bold;">🗑️ সব মুছে ফেলুন - Clear</button>
