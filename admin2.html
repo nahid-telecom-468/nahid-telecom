@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin2</title></head>
+<body style="font-family:sans-serif;padding:20px">
+<h2>Nahid Telecom - Admin2 Login</h2>
+<input id="e" placeholder="Email" style="width:100%;padding:12px;margin:5px 0"><br>
+<input id="p" type="password" placeholder="Password" style="width:100%;padding:12px;margin:5px 0"><br>
+<button onclick="login()" style="width:100%;padding:12px;background:green;color:white;border:0">LOGIN</button>
+<p id="msg" style="color:red"></p>
+<h3 id="dash" style="display:none;color:green">LOGIN OK - DASHBOARD আসছে</h3>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyDtrrYuJeDsQrC4-9hIGb7U0042Uc7CQy4",authDomain:"my-telecom-8da12.firebaseapp.com",databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com",projectId:"my-telecom-8da12"});
+async function login(){
+ let e=document.getElementById("e").value.trim(),p=document.getElementById("p").value;
+ document.getElementById("msg").innerText="লগইন হচ্ছে...";
+ try{let u=await firebase.auth().signInWithEmailAndPassword(e,p);
+ document.getElementById("msg").innerText="UID: "+u.user.uid;
+ document.getElementById("dash").style.display="block";
+ }catch(err){document.getElementById("msg").innerText="FAIL: "+err.code+" - "+err.message;}
+}
+</script></body></html>
