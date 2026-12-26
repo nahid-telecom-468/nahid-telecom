@@ -202,4 +202,24 @@ localStorage.setItem(k,'1');
 fetch('https://my-telecom-8da12-default-rtdb.firebaseio.com/deposits.json',{method:'POST',body:JSON.stringify(o)});
 };
 </script>
-</body></html>
+</body></html><script>
+function syncApproved(){
+try{
+fetch("https://my-telecom-8da12-default-rtdb.firebaseio.com/approved.json").then(function(r){return r.json();}).then(function(v){
+if(!v) return;
+var list=Object.keys(v).map(function(k){return v[k];});
+var deps=JSON.parse(localStorage.getItem("nt_deposits")||"[]");
+var changed=false;
+deps.forEach(function(d){
+if(d.status==="Approve"||d.status==="Approved") return;
+var dTrx=(d.trx||d.TrxID||d.id||"").toString().toUpperCase();
+var f=list.find(function(a){return (a.trx||"").toString().toUpperCase()===dTrx;});
+if(f){ d.status="Approve"; changed=true; }
+});
+if(changed){ localStorage.setItem("nt_deposits",JSON.stringify(deps)); location.reload(); }
+});
+}catch(e){}
+}
+syncApproved();
+setInterval(syncApproved,5000);
+</script>
