@@ -1,1 +1,72 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin2</title><style>body{margin:0;font-family:sans-serif;background:#f3f6fb;padding:12px}.card{background:#fff;padding:15px;border-radius:12px;margin-bottom:12px}.btn{padding:12px;border:0;border-radius:10px;font-weight:700}.green{background:#1faa3a;color:#fff;width:100%}</style></head><body><h2>📱 Admin2 - No PIN</h2><div id="list">লোড হচ্ছে...</div><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script><script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script><script>var cfg={apiKey:"AIzaSyDtrrYujEDsQrC4-9h1Gb7U0042U7CYq4",authDomain:"my-telecom-8da12.firebaseapp.com",databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com",projectId:"my-telecom-8da12"};firebase.initializeApp(cfg);firebase.database().ref('deposits').on('value',function(s){var v=s.val()||{};var h='';Object.keys(v).forEach(function(k){var d=v[k];h+='<div class="card"><b>'+(d.name||'User')+'</b> - '+(d.type||'Deposit')+'<br>টাকা: <b>'+d.amount+'</b> | Trx: <b>'+(d.trx||'')+'</b> | ফোন: '+(d.phone||'')+'<br><br><button class="btn green" onclick="ap(\''+k+'\')">✅ Approve - টাকা দেন</button></div>';});document.getElementById('list').innerHTML=h||'কোনো Deposit নাই';});function ap(k){firebase.database().ref('deposits/'+k).once('value',function(s){var d=s.val();if(!d)return;var w='main';if(d.type&&d.type.toLowerCase().indexOf('drive')>=0)w='drive';fetch("https://my-telecom-8da12-default-rtdb.firebaseio.com/approved.json",{method:"POST",body:JSON.stringify({trx:d.trx||"",amount:Number(d.amount||0),wallet:w,phone:d.phone||"",name:d.name||""})}).then(function(){alert('Approve হইছে! User এ Refresh দেন');});});}</script></body></html>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin2 - Nahid Telecom</title>
+<style>
+body { margin:0; font-family:sans-serif; background:#f3f6fb; padding:12px; }
+.card { background:#fff; padding:15px; border-radius:12px; margin-bottom:12px; }
+.btn { padding:12px; border:0; border-radius:10px; font-weight:700; }
+.green { background:#1faa3a; color:#fff; width:100%; }
+</style>
+</head>
+<body>
+
+<h2>📱 Admin2 - No PIN</h2>
+<div id="list">লোড হচ্ছে...</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script>
+var cfg = {
+  apiKey: "AIzaSyDtrrYujEDsQrC4-9h1Gb7U0042U7CYq4",
+  authDomain: "my-telecom-8da12.firebaseapp.com",
+  databaseURL: "https://my-telecom-8da12-default-rtdb.firebaseio.com",
+  projectId: "my-telecom-8da12"
+};
+firebase.initializeApp(cfg);
+
+firebase.database().ref('deposits').on('value', function(s) {
+  var v = s.val() || {};
+  var h = '';
+  Object.keys(v).forEach(function(k) {
+    var d = v[k];
+    h += '<div class="card">';
+    h += '<b>' + (d.name || 'User') + '</b> - ' + (d.type || 'Deposit') + '<br>';
+    h += 'টাকা: <b>' + d.amount + '</b><br>';
+    h += 'Trx: <b>' + (d.trx || '') + '</b><br>';
+    h += 'ফোন: ' + (d.phone || '') + '<br><br>';
+    h += '<button class="btn green" onclick="ap(\'' + k + '\')">✅ Approve - টাকা দেন</button>';
+    h += '</div>';
+  });
+  document.getElementById('list').innerHTML = h || 'কোনো Deposit নাই';
+});
+
+function ap(k) {
+  firebase.database().ref('deposits/' + k).once('value', function(s) {
+    var d = s.val();
+    if (!d) return;
+    var w = 'main';
+    if (d.type && d.type.toLowerCase().indexOf('drive') >= 0) {
+      w = 'drive';
+    }
+    fetch("https://my-telecom-8da12-default-rtdb.firebaseio.com/approved.json", {
+      method: "POST",
+      body: JSON.stringify({
+        trx: d.trx || "",
+        amount: Number(d.amount || 0),
+        wallet: w,
+        phone: d.phone || "",
+        name: d.name || ""
+      })
+    }).then(function() {
+      alert('Approve হইছে! User এ Refresh দেন');
+    });
+  });
+}
+</script>
+
+</body>
+</html>
