@@ -74,14 +74,12 @@ input, select { width:100%; padding:12px; margin:6px 0; border:1px solid #e2e8f0
     <div class="loginLogo">📱</div>
     <h2 style="margin:0">নাহিদ টেলিকম</h2>
     <p style="color:#64748b">PRO Admin Panel</p>
-    <p id="loginTitle" style="font-weight:700">PIN দিয়ে প্রবেশ করুন</p>
-    <input id="loginPin" type="password" placeholder="••••" style="text-align:center;font-size:24px;letter-spacing:8px">
+    <p id="loginTitle" style="font-weight:700">PIN / Master Code দিয়ে খুলুন</p>
+    <input id="loginPin" type="text" placeholder="PIN (৪ সংখ্যা) অথবা Master Code" style="text-align:center;font-size:18px">
     <p id="loginError" style="color:red"></p>
     <button class="btn blue" onclick="doPinLogin()" style="width:100%;padding:14px;font-size:16px">🔓 খুলুন</button>
-    <br><br>
-    <button onclick="forgetPin()" style="background:none;border:0;color:#0b6cff;text-decoration:underline">PIN ভুলে গেছেন?</button>
-    <br><br>
-    <button onclick="masterOpen()" style="background:none;border:0;color:#94a3b8;font-size:12px">Master Code দিয়ে খুলুন</button>
+    <p style="font-size:12px;color:#64748b">PIN মনে না থাকলে Master Code দেন: Nahid2026</p>
+    <button onclick="forgetPin()" style="background:none;border:0;color:#0b6cff;text-decoration:underline">PIN ভুলে গেছেন? নতুন PIN বসান</button>
   </div>
 </div>
 
@@ -167,7 +165,6 @@ input, select { width:100%; padding:12px; margin:6px 0; border:1px solid #e2e8f0
     </div>
   </div>
 
-  <!-- BANNER TAB - নতুন -->
   <div id="tab-banner" class="hidden">
     <div class="card">
       <h3 style="margin:0">🎨 ব্যানার চেঞ্জ করেন</h3>
@@ -230,178 +227,19 @@ var PAYKEY = 'nt_pay_v1';
 var PRIVKEY = 'nt_priv_v1';
 var allDeposits = {};
 var curFilter = 'all';
+
+// ===== FIX: PIN ঘরেই PIN + MASTER ২টাই চলবে =====
 function doPinLogin() {
   var pin = document.getElementById('loginPin').value.trim();
   var saved = localStorage.getItem(PINKEY);
   var err = document.getElementById('loginError');
+  if (pin === MASTER) { openApp(); return; }
   if (!saved) {
     if (pin.length < 4) { err.innerText = "কমপক্ষে ৪ সংখ্যার PIN দেন"; return; }
     localStorage.setItem(PINKEY, pin); alert("PIN সেট হইছে"); openApp(); return;
   }
   if (pin === saved) { openApp(); }
-  else { err.innerText = "ভুল PIN!"; document.getElementById('loginPin').value = ""; }
+  else { err.innerText = "ভুল PIN! Master Code দেন: Nahid2026"; document.getElementById('loginPin').value = ""; }
 }
 function forgetPin() {
-  var c = prompt("গোপন কোড দেন:");
-  if (c === MASTER) { localStorage.removeItem(PINKEY); document.getElementById('loginTitle').innerText = "নতুন PIN বসান"; alert("PIN মুছে গেছে"); } else alert("ভুল কোড");
-}
-function masterOpen() {
-  var c = prompt("Master Code দেন:");
-  if (c === MASTER) openApp(); else alert("ভুল কোড");
-}
-function openApp() {
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
-  loadPay(); loadPrivacy(); renderPay();
-}
-function doLock() {
-  document.getElementById('app').classList.add('hidden');
-  document.getElementById('loginBox').classList.remove('hidden');
-}
-function changePin() {
-  var np = document.getElementById('newPin').value.trim();
-  if (np.length < 4) { alert("৪ সংখ্যা দেন"); return; }
-  localStorage.setItem(PINKEY, np); alert("PIN বদলে গেছে");
-}
-function toggleDrawer() {
-  document.getElementById('drawer').classList.toggle('open');
-  document.getElementById('overlay').classList.toggle('show');
-}
-function goTab(id) {
-  document.querySelectorAll('[id^="tab-"]').forEach(function(e){ e.classList.add('hidden'); });
-  document.getElementById('tab-' + id).classList.remove('hidden');
-  document.querySelectorAll('.drawer button').forEach(function(b){ b.classList.remove('on'); });
-  var m = document.getElementById('m-' + id); if (m) m.classList.add('on');
-  var d = document.getElementById('drawer');
-  if (d.classList.contains('open')) toggleDrawer();
-  if (id === 'pay') renderPay();
-}
-function setFilter(f, btn) {
-  curFilter = f;
-  document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on'); });
-  if (btn) btn.classList.add('on');
-  renderOrders();
-}
-function loadPrivacy() {
-  try { var p = JSON.parse(localStorage.getItem(PRIVKEY) || '{}'); document.getElementById('hidePhone').checked = !!p.hidePhone; document.getElementById('hideAmount').checked = !!p.hideAmount; } catch(e) {}
-}
-function savePrivacy() {
-  var p = { hidePhone: document.getElementById('hidePhone').checked, hideAmount: document.getElementById('hideAmount').checked };
-  localStorage.setItem(PRIVKEY, JSON.stringify(p)); alert("Privacy সেভ হইছে"); renderOrders();
-}
-function getPriv() { try { return JSON.parse(localStorage.getItem(PRIVKEY) || '{}'); } catch(e) { return {}; } }
-var pays = [];
-function loadPay() { try { pays = JSON.parse(localStorage.getItem(PAYKEY) || '[]'); } catch(e) { pays = []; } }
-function savePay() { localStorage.setItem(PAYKEY, JSON.stringify(pays)); }
-function syncPayToUser() { try { firebase.database().ref('payments').set(pays); alert('✅ User অ্যাপে পাঠানো হইছে!'); } catch(e) { alert('আগে Reload দেন'); } }
-function addPay() {
-  var t = document.getElementById('payType').value;
-  var n = document.getElementById('payName').value.trim();
-  var num = document.getElementById('payNumber').value.trim();
-  var bk = document.getElementById('payBank').value.trim();
-  if (!n || !num) { alert("নাম + নাম্বার দেন"); return; }
-  pays.push({ type:t, name:n, number:num, bank:bk, active:true });
-  savePay(); renderPay();
-  document.getElementById('payName').value = ""; document.getElementById('payNumber').value = "";
-  alert("পেমেন্ট যোগ হইছে");
-}
-function delPay(i) { if (!confirm("ডিলিট করবেন?")) return; pays.splice(i,1); savePay(); renderPay(); }
-function togglePay(i) { pays[i].active = !pays[i].active; savePay(); renderPay(); }
-function deleteAllPay() { if (!confirm("সব পেমেন্ট ডিলিট?")) return; pays = []; savePay(); renderPay(); }
-function payLabel(t) { if (t === 'bkash') return 'বিকাশ'; if (t === 'nagad') return 'নগদ'; if (t === 'rocket') return 'রকেট'; return 'ব্যাংক'; }
-function renderPay() {
-  var priv = getPriv();
-  var h = pays.map(function(p,i){
-    var num = priv.hidePhone ? '****' + p.number.slice(-4) : p.number;
-    return '<div class="row"><div style="display:flex;gap:10px;align-items:center"><div class="payicon ' + p.type + '">' + payLabel(p.type).charAt(0) + '</div><div><b>' + payLabel(p.type) + ' - ' + p.name + '</b><br>' + num + (p.bank ? ' | ' + p.bank : '') + '<br><small>' + (p.active ? '✅ চালু' : '❌ বন্ধ') + '</small></div></div><div><button onclick="togglePay(' + i + ')">⏯️</button> <button onclick="delPay(' + i + ')">🗑️</button></div></div>';
-  }).join('');
-  var el = document.getElementById('payList'); if (el) el.innerHTML = h || 'নাই';
-  var pv = document.getElementById('payPreview'); if (pv) pv.innerHTML = h || 'নাই';
-  var pc = document.getElementById('payCount'); if (pc) pc.innerText = pays.length;
-}
-
-// ===== BANNER - Admin থেকে User অ্যাপে =====
-function addBanner() {
-  var t = document.getElementById('bTitle').value.trim();
-  if (!t) { alert('বড় লেখা দেন'); return; }
-  try {
-    firebase.database().ref('banners').push({
-      title: t,
-      sub: document.getElementById('bSub').value.trim(),
-      btn: document.getElementById('bBtn').value.trim() || 'অফার দেখুন →',
-      img: document.getElementById('bImg').value.trim()
-    }).then(function(){ alert('✅ ব্যানার যোগ হইছে! User অ্যাপে দেখাবে'); });
-  } catch(e) { alert('আগে Reload দেন'); }
-}
-function delBanner(k) {
-  if (!confirm('এই ব্যানার ডিলিট করবেন?')) return;
-  try { firebase.database().ref('banners/' + k).remove(); } catch(e) {}
-}
-function resetBanner() {
-  if (!confirm('ডিফল্ট ৩টা ব্যানার ফিরাবেন? আগেরগুলা মুছে যাবে')) return;
-  try {
-    firebase.database().ref('banners').set([
-      { title:'🔥 500 ৳ Deposit এ 20 ৳ বোনাস', sub:'আজকেই Deposit করেন, বোনাস সাথে সাথে', btn:'Deposit করেন →', img:'' },
-      { title:'🚀 Drive Offer - সবচেয়ে কম দাম', sub:'ড্রাইভ প্যাকেজে স্পেশাল ডিসকাউন্ট চলতেছে', btn:'অফার দেখুন →', img:'' },
-      { title:'💳 বিকাশ / নগদ / রকেট', sub:'যেকোনো নাম্বারে টাকা পাঠিয়ে TrxID দেন', btn:'টাকা পাঠান →', img:'' }
-    ]).then(function(){ alert('ডিফল্ট ব্যানার ফিরে আসছে'); });
-  } catch(e) {}
-}
-
-function cleanMaster() {
-  var seen = {}; pays = pays.filter(function(p){ var k = p.type + '|' + p.number; if (seen[k]) return false; seen[k]=1; return true; });
-  savePay(); renderPay(); alert("🧹 Clean হইছে"); var d = document.getElementById('drawer'); if (d.classList.contains('open')) toggleDrawer();
-}
-function deleteAllOrders() {
-  if (!confirm("সব অর্ডার ডিলিট?")) return;
-  if (!confirm("সত্যি? Firebase থেকেও মুছবে")) return;
-  try { firebase.database().ref('deposits').remove(); } catch(e) {} alert("সব মুছে গেছে");
-}
-function factoryReset() {
-  var c = prompt("Master Code দেন:"); if (c !== MASTER) { alert("ভুল কোড"); return; }
-  if (!confirm("সত্যি সব মুছবেন?")) return; localStorage.clear(); location.reload();
-}
-function exportBackup() {
-  var blob = new Blob([JSON.stringify({ pays:pays, deposits:allDeposits })], {type:'application/json'});
-  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'nahid-pro-backup.json'; a.click();
-}
-function approveOne(k, d) {
-  var w = 'main'; if (d.type && d.type.toLowerCase().indexOf('drive') >= 0) w = 'drive';
-  fetch("https://my-telecom-8da12-default-rtdb.firebaseio.com/approved.json", { method:"POST", body: JSON.stringify({ trx:d.trx||"", amount:Number(d.amount||0), wallet:w, phone:d.phone||"", name:d.name||"" }) }).then(function(){ alert('✅ Approve হইছে!'); });
-}
-function rejectOne(k) {
-  if (!confirm("Reject করবেন?")) return;
-  try {
-    firebase.database().ref('deposits/' + k).once('value', function(s){
-      var d = s.val() || {};
-      fetch("https://my-telecom-8da12-default-rtdb.firebaseio.com/rejected.json", { method:"POST", body: JSON.stringify({ trx:d.trx||"", amount:Number(d.amount||0), phone:d.phone||"", name:d.name||"", reason:"Rejected" }) });
-      firebase.database().ref('deposits/' + k).remove(); alert('❌ Reject হইছে');
-    });
-  } catch(e) {}
-}
-function deleteOne(k) { if (!confirm("ডিলিট করবেন?")) return; try { firebase.database().ref('deposits/' + k).remove(); } catch(e) {} }
-function renderOrders() {
-  var priv = getPriv();
-  var q = (document.getElementById('searchBox') ? document.getElementById('searchBox').value.toLowerCase() : '');
-  var h = ''; var cust = {}; var totalAmt = 0;
-  Object.keys(allDeposits).forEach(function(k){
-    var d = allDeposits[k];
-    if (d.phone) cust[d.phone] = d.name;
-    if (curFilter !== 'all' && (d.type||'').toLowerCase().indexOf(curFilter.toLowerCase()) < 0) return;
-    if (q && ((d.name||'').toLowerCase().indexOf(q) < 0 && (d.phone||'').indexOf(q) < 0 && (d.trx||'').toLowerCase().indexOf(q) < 0)) return;
-    totalAmt += Number(d.amount || 0);
-    var phone = priv.hidePhone ? '****' + (d.phone||'').slice(-4) : (d.phone||'');
-    var amt = priv.hideAmount ? '****' : d.amount;
-    h += '<div class="card" style="margin:0 0 10px">';
-    h += '<b>' + (d.name||'User') + '</b> - ' + (d.type||'Deposit') + ' <span class="badge pending">Pending</span><br>';
-    h += 'টাকা: <b>৳ ' + amt + '</b> | Trx: ' + (d.trx||'') + ' | ফোন: ' + phone + '<br><br>';
-    h += '<button class="btn green" onclick="approveOne(\'' + k + '\', {trx:\'' + (d.trx||'') + '\', amount:' + d.amount + ', type:\'' + (d.type||'') + '\', phone:\'' + (d.phone||'') + '\', name:\'' + (d.name||'') + '\'})">✅ Approve</button> ';
-    h += '<button class="btn red" onclick="rejectOne(\'' + k + '\')">❌ Reject</button> ';
-    h += '<button class="btn gray" onclick="deleteOne(\'' + k + '\')">🗑️</button>';
-    h += '</div>';
-  });
-  var el = document.getElementById('orderTable'); if (el) el.innerHTML = h || 'কোনো Deposit নাই 🎉';
-  var rec = document.getElementById('recentOrders'); if (rec) rec.innerHTML = h || 'আজ কোনো নতুন Deposit নাই 🎉';
-  var keys = Object.keys(allDeposits);
-  var to = document.getElementById('totalOrder'); if (to) to.innerText = keys.length;
-  var po = document.getElementById('pendingOrder'); if (
+  var c = prompt("গোপন কোড দেন - Nah
