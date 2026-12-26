@@ -1,157 +1,146 @@
+
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>নাহিদ টেলিকম</title>
-<link rel="manifest" href="manifest.json">
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>নাহিদ টেলিকম</title>
 <style>
-body{font-family:sans-serif;background:#f2f2f2;margin:0}
-.header{background:#0a7a42;color:white;padding:18px;text-align:center}
-.header h1{margin:0;font-size:26px}
-.balance{background:white;margin:15px;border-radius:12px;padding:16px;text-align:center}
-.balance b{font-size:28px;color:#0a7a42}
-.box{background:white;margin:15px;border-radius:12px;padding:16px}
-input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px;box-sizing:border-box}
-button{width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold}
-.note{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px;margin:15px}
-.item{background:#f9f9f9;padding:10px;border-radius:8px;margin-top:8px;font-size:14px}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#e8f5e9;font-family:sans-serif;color:#172033;padding-bottom:80px}
+.top{background:#15803d;color:#fff;padding:14px 14px 10px;position:sticky;top:0;z-index:10}
+.top .row1{display:flex;justify-content:space-between;align-items:center}
+.top .logo{font-weight:800;font-size:20px}.top small{opacity:.9}
+.bell{font-size:22px;background:#ffffff22;padding:6px 10px;border-radius:50%}
+.notice{background:#fff;margin:12px;border-radius:12px;overflow:hidden;border:1px solid #eee}
+.notice img{width:100%;display:block}
+.notice .txt{padding:10px;font-size:13px;line-height:1.6}
+.notice .txt b{color:#dc2626}
+.card{background:#fff;margin:12px;border-radius:15px;padding:14px}
+.card h3{margin:0 0 10px;font-size:16px}
+.balTop{text-align:center;background:#fff;margin:12px;border-radius:20px;padding:8px 12px;font-weight:700;border:1px solid #eee}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}
+.mini .ic{font-size:24px}.mini b{font-size:16px}.mini small{color:#666}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
+.q{background:#f8fafc;border-radius:12px;padding:12px 4px;font-size:12px;cursor:pointer}
+.q .ic{font-size:26px;display:block;margin-bottom:5px}
+.opGrid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.op{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px 4px;text-align:center;font-size:12px;font-weight:700;cursor:pointer}
+.op .logo{font-size:26px;display:block}
+.pack{background:#fff;border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pack b{font-size:15px}.pack small{color:#f97316;font-weight:700}
+.buy{background:#fff;border:1.5px solid #16a34a;color:#16a34a;padding:9px 12px;border-radius:10px;font-weight:800}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:9px}
+.btnG{background:#16a34a;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:800;width:100%}
+.btnB{background:#0b6cff;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:800;width:100%}
+.pay{border:1px dashed #16a34a;background:#f0fdf4;padding:12px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pay b{font-size:18px}.copy{background:#ec4899;color:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700}
+.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;gap:8px;align-items:center}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#15803d;color:#fff;display:flex;z-index:20}
+.bottom button{flex:1;background:none;border:0;color:#fff;padding:10px 2px;font-size:12px}.bottom button.on{background:#14532d}.bottom .ic{font-size:20px;display:block}
+.hidden{display:none!important}
+.badgeP{background:#fef3c7;color:#92400e;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.badgeA{background:#dcfce7;color:#166534;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.badgeR{background:#fee2e2;color:#991b1b;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.tabs2{display:flex;gap:6px;overflow-x:auto}.tabs2 button{flex-shrink:0;padding:9px 14px;border-radius:20px;border:1px solid #ddd;background:#fff}.tabs2 button.on{background:#15803d;color:#fff}
+</style></head>
 <body>
-<div class="header"><h1>নাহিদ টেলিকম</h1><p>দ্রুত রিচার্জ • এমবি • মিনিট • অফার</p></div>
-<div class="balance"><p>আপনার ব্যালেন্স</p><b id="bal">৳ ০.০০</b></div>
+<div class="top"><div class="row1"><div>☰</div><div class="logo">নাহিদ টেলিকম</div><div class="bell">🔔</div></div></div>
 
-<div class="box"><h3>📱 মোবাইল রিচার্জ</h3>
-<select id="op"><option>গ্রামীণফোন</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select>
-<input id="num" placeholder="মোবাইল নম্বর দিন - ০১XXXXXXXXX">
-<input id="amt" type="number" placeholder="টাকার পরিমাণ দিন - যেমন ১০০">
-<button onclick="recharge()">রিচার্জ করুন</button></div>
 
-<div class="box"><h3>🌐 এমবি / মিনিট / অফার প্যাকেজ</h3>
-<select id="op2"><option>গ্রামীণফোন</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select>
-<input id="num2" placeholder="মোবাইল নম্বর দিন">
-<select id="pack">
-<option>১০ জিবি - ৩০ দিন - ৳১৮৯</option>
-<option>২০ জিবি - ৩০ দিন - ৳২১৯</option>
-<option>৩০০ মিনিট - ৩০ দিন - ৳১৯৯</option>
-<option>৫০০ মিনিট - ৩০ দিন - ৳২৩৯</option>
-<option>১৫ জিবি + ৩০০ মিনিট - ৩০ দিন - ৳২৯৯</option>
-<option>৩০ জিবি + ৫০০ মিনিট - ৩০ দিন - ৳৩৪৯</option>
-</select>
-<button onclick="buyPack()">প্যাকেজ কিনুন</button></div>
+<div id="page-home">
+<div class="balTop">Account Balance &nbsp; ৳ <span id="myBal">0.00</span></div>
+<div class="notice"><div style="background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;padding:12px;text-align:center;font-weight:800">🔔 Notice - প্যাকেজ দেওয়ার আগে খুন পরিশোধ করে প্যাকেজ নিবেন</div><div class="txt">এখন থেকে প্যাকেজ দেওয়ার আগে <b>ভালো করে চেক করে</b> প্যাকেজ নিবেন। কোনো সমস্যা হলে রাত ১২টার আগে জানাতে হবে।</div></div>
 
-<div class="box"><h3>💰 টাকা জমা দিন</h3>
-<p style="font-size:13px">আমাদের বিকাশে টাকা পাঠান:<br><b style="font-size:18px;color:#e2136e">০১XXXXXXXXX</b></p>
-<input id="trx" placeholder="বিকাশ ট্রানজেকশন আইডি দিন">
-<input id="depAmt" type="number" placeholder="কত টাকা পাঠিয়েছেন?">
-<button onclick="deposit()">ডিপোজিট রিকোয়েস্ট পাঠান</button></div>
 
-<div class="note">⚠️ ডিপোজিট রিকোয়েস্ট পাঠানোর পর অ্যাডমিন চেক করে ব্যালেন্সে টাকা যোগ করে দিবে। সাধারণত ৫-১০ মিনিট লাগে।</div>
+<div class="card"><h3>Recharge and Service</h3><div class="grid4">
+<div class="q" onclick="goPage('recharge')"><span class="ic">🕐</span>History</div>
+<div class="q" onclick="goPage('addmoney')"><span class="ic">🏦</span>Mobile Banking</div>
+<div class="q" onclick="goPage('bill')"><span class="ic">💡</span>Bill Pay</div>
+<div class="q" onclick="goPage('recharge')"><span class="ic">📱</span>Flexiload</div>
+<div class="q" onclick="goPage('offer')"><span class="ic">💯</span>Regular Pack</div>
+<div class="q" onclick="goPage('offer')"><span class="ic">🎁</span>Drive Offer</div>
+<div class="q" onclick="goPage('recharge')"><span class="ic">🧾</span>Other History</div>
+<div class="q" onclick="goPage('addmoney')"><span class="ic">🌐</span>Online Banking</div>
+</div></div>
 
-<div class="box"><h3>🔗 আমাদের সাইটের লিংক</h3>
-<input id="siteLink" readonly value="https://nahid-telecom-468.github.io/nahid-telecom" style="text-align:center">
-<button onclick="copyLink()">📋 লিংক কপি করুন</button>
-<p id="copyMsg" style="color:green;font-size:13px;text-align:center"></p></div>
 
-<div class="box"><h3>📋 আমার অর্ডার হিস্ট্রি</h3><div id="hist">এখনো কোনো অর্ডার নাই।</div></div>
+<div class="card"><h3>📊 টালি খাতা - দৈনিক হিসাব</h3><div class="grid2">
+<div class="mini"><span class="ic">📥</span><div><b>৳ <span id="tRec">0</span></b><br><small>Total Received</small></div></div>
+<div class="mini"><span class="ic">🛒</span><div><b>৳ <span id="tSale">0</span></b><br><small>Today's Sales</small></div></div>
+<div class="mini"><span class="ic">💼</span><div><b>৳ <span id="tGive">0</span></b><br><small>I will give</small></div></div>
+<div class="mini"><span class="ic">💰</span><div><b>৳ <span id="tCash">0</span></b><br><small>Total Cash</small></div></div>
+<div class="mini"><span class="ic">🧾</span><div><b>৳ 0</b><br><small>Today's Receipts</small></div></div>
+<div class="mini"><span class="ic">💸</span><div><b>৳ 0</b><br><small>Today's Payments</small></div></div>
+</div></div>
+
+
+<div class="card"><h3>Quick Link</h3><div class="grid4">
+<div class="q" onclick="goPage('recharge')"><span class="ic">📖</span>Tali</div>
+<div class="q" onclick="goPage('addmoney')"><span class="ic">💵</span>Cashbox</div>
+<div class="q" onclick="goPage('addmoney')"><span class="ic">↩️</span>Withdrawal</div>
+<div class="q" onclick="goPage('recharge')"><span class="ic">💼</span>Collection</div>
+<div class="q" onclick="goPage('recharge')"><span class="ic">📅</span>History</div>
+<div class="q" onclick="goPage('offer')"><span class="ic">🛒</span>Buy/Sell</div>
+<div class="q"><span class="ic">💬</span>Send Message</div>
+<div class="q"><span class="ic">➕</span>Buy Message</div>
+</div></div>
+</div>
+
+
+<div id="page-recharge" class="hidden">
+<div class="card"><h3>📱 Recharge - Flexiload</h3><input id="rPhone" placeholder="যে নাম্বারে রিচার্জ দিবেন - 01XXXXXXXXX"><input id="rAmount" type="number" placeholder="টাকা - যেমন 50"><select id="rOp"><option>গ্রামীণফোন</option><option>রবি</option><option>এয়ারটেল</option><option>বাংলালিংক</option><option>টেলিটক</option></select><button class="btnG" onclick="sendRecharge()">📱 রিচার্জ রিকোয়েস্ট পাঠান</button><p style="color:#666;font-size:13px">অ্যাডমিন Approve করলেই রিচার্জ হয়ে যাবে।</p></div>
+<div class="card"><h3>আমার রিচার্জ</h3><div id="myRech"></div></div>
+</div>
+
+
+<div id="page-offer" class="hidden">
+<div class="card"><h3>📱 Operator - অফার প্যাক</h3><div class="opGrid">
+<div class="op" onclick="filterOp('GP')"><span class="logo">📶</span>GP Offer</div>
+<div class="op" onclick="filterOp('Robi')"><span class="logo">🔴</span>Robi Offer</div>
+<div class="op" onclick="filterOp('Airtel')"><span class="logo">🔺</span>Airtel Offer</div>
+<div class="op" onclick="filterOp('BL')"><span class="logo">🟧</span>Banglalink Offer</div>
+<div class="op" onclick="filterOp('Robi')"><span class="logo">🎁</span>Robi & Airtel Family Pack</div>
+<div class="op" onclick="filterOp('GP')"><span class="logo">🎁</span>GP Gift Pack</div>
+<div class="op" onclick="filterOp('Robi')"><span class="logo">🎁</span>Robi Gift Pack</div>
+<div class="op" onclick="filterOp('Airtel')"><span class="logo">🎁</span>Airtel Gift Pack</div>
+<div class="op" onclick="filterOp('Skitto')"><span class="logo">😎</span>Skitto Offer</div>
+<div class="op" onclick="filterOp('GP')"><span class="logo">👨‍👩‍👦</span>GP Family Pack</div>
+<div class="op" onclick="filterOp('Ryze')"><span class="logo">⚡</span>Ryze Offer</div>
+</div></div>
+<div class="card"><h3 id="offerTitle">🔥 Banglalink অফার - সব অপারেটর</h3><div class="tabs2"><button class="on">🌐 Internet (10)</button><button>📦 Bundle (6)</button><button>📞 Minute</button><button>💬 SMS</button></div><div id="offerList"></div></div>
+</div>
+
+
+<div id="page-addmoney" class="hidden">
+<div class="card" style="background:#ec4899;color:#fff"><h3 style="color:#fff;margin:0">💰 অ্যাড ব্যালেন্স - বিকাশ, নগদ, রকেট</h3><p style="margin:5px 0 0;opacity:.95">Send Money করে ব্যালেন্স যোগ করুন</p></div>
+<div class="card"><h3>💳 পেমেন্ট অপশন</h3><div id="payList"></div></div>
+<div class="card"><h3>📤 ডিপোজিট রিকোয়েস্ট</h3><input id="dName" placeholder="আপনার নাম"><input id="dPhone" placeholder="আপনার মোবাইল"><select id="dWallet"><option value="main">Main Balance এ নিবো</option><option value="drive">Drive Balance এ নিবো</option></select><select id="dMethod"><option>নগদ</option><option>বিকাশ</option><option>রকেট</option></select><input id="dAmount" type="number" placeholder="কত টাকা পাঠাইছেন?"><input id="dTrx" placeholder="TrxID / Transaction ID"><input id="dSender" placeholder="যে নাম্বার থেকে পাঠাইছেন"><button class="btnG" onclick="sendDeposit()">✅ VERIFY / রিকোয়েস্ট পাঠান</button><p style="color:#666;font-size:13px">⚠️ শুধু Send Money করবেন - Cash Out বা Payment করবেন না।<br>ফিরতি SMS এ পাওয়া TrxID নিচে লিখে VERIFY চাপুন।</p></div>
+</div>
+
+
+<div id="page-bill" class="hidden">
+<div class="card"><h3>💡 বিদ্যুৎ বিল দিন</h3><input id="bName" placeholder="আপনার নাম"><input id="bPhone" placeholder="মোবাইল"><input id="bMeter" placeholder="মিটার / অ্যাকাউন্ট নাম্বার"><select id="bBoard"><option>পল্লী বিদ্যুৎ</option><option>DPDC</option><option>DESCO</option><option>BPDB</option><option>WZPDCL</option></select><input id="bAmount" type="number" placeholder="বিলের টাকা"><button class="btnB" onclick="sendBill()">💡 বিল রিকোয়েস্ট পাঠান</button></div>
+</div>
+
+
+<div id="page-my" class="hidden">
+<div class="card"><h3>📋 আমার রিকোয়েস্ট</h3><h4>💰 ডিপোজিট</h4><div id="myDep"></div><h4>📱 রিচার্জ</h4><div id="myRech2"></div><h4>💡 বিল</h4><div id="myBill"></div></div>
+</div>
+
+
+<div class="bottom"><button class="on" onclick="goPage('home',this)">🏠<span class="ic">🏠</span>Home</button><button onclick="goPage('recharge',this)"><span class="ic">📱</span>Recharge</button><button onclick="goPage('offer',this)"><span class="ic">🛒</span>Shop</button><button onclick="goPage('my',this)"><span class="ic">📖</span>Tallykhata</button></div>
+
 
 <script>
-let balance=0;
-function recharge(){
-let op=document.getElementById('op').value;
-let num=document.getElementById('num').value;
-let amt=parseInt(document.getElementById('amt').value);
-if(!num||!amt){alert('নম্বর আর টাকা দিন');return;}
-if(amt>balance){alert('ব্যালেন্স কম আছে, আগে ডিপোজিট করুন');return;}
-balance-=amt;document.getElementById('bal').innerText='৳ '+balance+'.০০';
-addHist('রিচার্জ - '+op+' - '+num+' - ৳'+amt+' - অপেক্ষায় আছে');
- try{cloudDB.child('orders').push({phone:cur,number:num,type:'recharge',op:op,amount:amt,time:Date.now(),status:'pending'});}catch(e){}
-alert('রিচার্জ অর্ডার গেছে!');
-}
-function buyPack(){
-let num=document.getElementById('num2').value;
-let pack=document.getElementById('pack').value;
-if(!num){alert('আগে মোবাইল নম্বর দিন');return;}
-addHist('প্যাকেজ - '+pack+' - নম্বর: '+num+' - অপেক্ষায় আছে');
- try{cloudDB.child('orders').push({phone:cur,number:num,pack:pack,time:Date.now(),status:'pending'});}catch(e){}
-alert('প্যাকেজ অর্ডার গেছে!');
-}
-function deposit(){
-let trx=document.getElementById('trx').value;
-let amt=document.getElementById('depAmt').value;
-if(!trx||!amt){alert('ট্রানজেকশন আইডি আর টাকা দিন');return;}
-addHist('ডিপোজিট রিকোয়েস্ট - ৳'+amt+' - আইডি: '+trx+' - অপেক্ষায় আছে');
- try{cloudDB.child('deposits').push({phone:cur,trx:trx,amount:amt,time:Date.now(),status:'pending'});}catch(e){}
-alert('ডিপোজিট রিকোয়েস্ট পাঠানো হয়েছে!');
-}
-function copyLink(){
-let link=document.getElementById('siteLink');link.select();navigator.clipboard.writeText(link.value);
-document.getElementById('copyMsg').innerText='✅ লিংক কপি হয়ে গেছে! এখন বন্ধুদের পাঠাতে পারবেন।';
-}
-function addHist(t){let h=document.getElementById('hist');if(h.innerText.includes('এখনো'))h.innerHTML='';h.innerHTML='<div class="item">'+t+'</div>'+h.innerHTML;}
-</script>
- 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-<script>
-var firebaseConfig={
-apiKey:"AIzaSyDttrYvJeDsQrC4-9hIGb7U0042Uc7CQy4",
-authDomain:"my-telecom-8da12.firebaseapp.com",
-databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com",
-projectId:"my-telecom-8da12",
-storageBucket:"my-telecom-8da12.firebasestorage.app",
-messagingSenderId:"474795326124",
-appId:"1:474795326124:web:9d80d760e4a495a8683d09"
-};
-firebase.initializeApp(firebaseConfig);
-var cloudDB=firebase.database().ref("nahidTelecom");
-</script><script>
-// LOGIN - MOBILE + PASSWORD
-let users=JSON.parse(localStorage.getItem('nahid_users')||'{}');
-let cur=localStorage.getItem('nahid_current');
-function showAuth(){
-let old=document.getElementById('authBox'); if(old) old.remove();
-let d=document.createElement('div'); d.id='authBox';
-d.style.cssText='position:fixed;inset:0;background:#f2f2f2;z-index:9999;padding:20px;overflow:auto';
-d.innerHTML=`<div style="background:white;max-width:380px;margin:30px auto;padding:20px;border-radius:14px;text-align:center"><h2 style="color:#0a7a42">📱 Nahid Telecom</h2><p>মোবাইল দিয়ে লগইন করুন</p><div style="display:flex;gap:8px"><button onclick="authTab('login')" id="tLogin" style="flex:1;padding:10px;background:#0a7a42;color:white;border:none;border-radius:8px">লগইন</button><button onclick="authTab('reg')" id="tReg" style="flex:1;padding:10px;background:#eee;border:none;border-radius:8px">রেজিস্টার</button></div><div id="authForm" style="margin-top:15px"></div><p onclick="forgetPass()" style="color:blue;font-size:13px;margin-top:10px">পাসওয়ার্ড ভুলে গেছেন? এখানে চাপ দিন</p></div>`;
-document.body.appendChild(d); authTab('login');
-}
-function authTab(t){
-let f=document.getElementById('authForm');
-document.getElementById('tLogin').style.background=t=='login'?'#0a7a42':'#eee';
-document.getElementById('tReg').style.background=t=='reg'?'#0a7a42':'#eee';
-if(t=='login'){ f.innerHTML=`<input id="lPhone" placeholder="মোবাইল নম্বর - 01XXXXXXXXX" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><input id="lPass" type="password" placeholder="পাসওয়ার্ড" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><button onclick="doLogin()" style="width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold">লগইন করুন</button>`; }
-else{ f.innerHTML=`<input id="rName" placeholder="আপনার নাম" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><input id="rPhone" placeholder="মোবাইল নম্বর - 01XXXXXXXXX" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><input id="rPass" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৪ সংখ্যা)" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px"><button onclick="doReg()" style="width:100%;padding:13px;background:#0a7a42;color:white;border:none;border-radius:8px;font-weight:bold">অ্যাকাউন্ট খুলুন</button>`; }
-}
-function doReg(){ let n=document.getElementById('rName').value.trim(), p=document.getElementById('rPhone').value.trim(), pw=document.getElementById('rPass').value; if(!n||p.length!=11){alert('নাম আর ১১ সংখ্যার মোবাইল দিন');return;} if(pw.length<4){alert('পাসওয়ার্ড কমপক্ষে ৪ সংখ্যা দিন');return;} users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(users[p]){alert('এই নম্বরে অ্যাকাউন্ট আছে, লগইন করুন');authTab('login');return;} users[p]={name:n,pass:pw}; localStorage.setItem('nahid_users',JSON.stringify(users)); localStorage.setItem('nahid_current',p); alert('অ্যাকাউন্ট খোলা হয়ে গেছে, '+n); location.reload(); }
-function doLogin(){ let p=document.getElementById('lPhone').value.trim(), pw=document.getElementById('lPass').value; users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(users[p]&&users[p].pass==pw){ localStorage.setItem('nahid_current',p); alert('স্বাগতম, '+users[p].name); location.reload(); } else alert('মোবাইল বা পাসওয়ার্ড ভুল!'); }
-function forgetPass(){ let p=prompt('আপনার মোবাইল নম্বর দিন (01XXXXXXXXX)'); if(!p) return; users=JSON.parse(localStorage.getItem('nahid_users')||'{}'); if(!users[p]){alert('এই নম্বরে কোনো অ্যাকাউন্ট নাই');return;} let np=prompt('নতুন পাসওয়ার্ড দিন (কমপক্ষে ৪ সংখ্যা)'); if(!np||np.length<4){alert('৪ সংখ্যার বেশি দিন');return;} users[p].pass=np; localStorage.setItem('nahid_users',JSON.stringify(users)); alert('পাসওয়ার্ড বদলে গেছে! এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন'); }
-if(!cur||!JSON.parse(localStorage.getItem('nahid_users')||'{}')[cur]){ showAuth(); } else { let u=JSON.parse(localStorage.getItem('nahid_users'))[cur]; let b=document.createElement('div'); b.innerHTML='<div style="background:#0a7a42;color:white;padding:10px;text-align:center">👋 '+u.name+' | '+cur+' <button onclick="localStorage.removeItem(\'nahid_current\');location.reload()" style="background:white;color:#0a7a42;border:none;padding:4px 10px;border-radius:20px;margin-left:8px">লগআউট</button></div>'; document.body.prepend(b); }
-</script>
-<script>
-try{
-var _u=JSON.parse(localStorage.getItem('nahid_users')||'{}');
-var _c=localStorage.getItem('nahid_current');
-if(_c && _u[_c]){
-cloudDB.child('users').child(_c).once('value',function(s){
-if(!s.exists()){cloudDB.child('users').child(_c).set({name:_u[_c].name,phone:_c,pass:_u[_c].pass,balance:0});}
-else{cloudDB.child('users').child(_c).update({name:_u[_c].name,pass:_u[_c].pass});}
-});
-}
-}catch(e){}
-</script>
-<script>
-try{
-var _c2=localStorage.getItem('nahid_current');
-if(_c2){
-cloudDB.child('users').child(_c2).child('balance').on('value',function(s){
-var b=s.val(); if(b==null) b=0;
-var all=document.querySelectorAll('*');
-for(var i=0;i<all.length;i++){if(all[i].children.length==0 && all[i].textContent.indexOf('৳')>-1){all[i].textContent='৳ '+b+'.00';}}
-});
-}
-}catch(e){}
-</script>
-</body>
-</html>
+var OFFERS=[{op:'BL',title:'25/40 GB',price:548,days:'30 Days',type:'Internet'},{op:'BL',title:'30/50 GB',price:249,days:'7 Days',type:'Internet'},{op:'BL',title:'50/70 GB',price:279,days:'7 Days',type:'Internet'},{op:'BL',title:'15/25 GB',price:149,days:'7 Days',type:'Internet'},{op:'GP',title:'20 GB + 200 Min',price:298,days:'30 Days',type:'Bundle'},{op:'GP',title:'40 GB',price:499,days:'30 Days',type:'Internet'},{op:'Robi',title:'30 GB + 300 Min',price:348,days:'30 Days',type:'Bundle'},{op:'Robi',title:'15 GB',price:198,days:'30 Days',type:'Internet'},{op:'Airtel',title:'25 GB + 200 Min',price:278,days:'30 Days',type:'Bundle'},{op:'Skitto',title:'10 GB',price:109,days:'30 Days',type:'Internet'}];
+function get(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function goPage(p,btn){['home','recharge','offer','addmoney','bill','my'].forEach(function(x){var e=document.getElementById('page-'+x);if(e)e.classList.add('hidden')});var pg=p==='home'?'home':p;document.getElementById('page-'+pg).classList.remove('hidden');if(btn){document.querySelectorAll('.bottom button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');}window.scrollTo(0,0);render();}
+function filterOp(op){goPage('offer');document.getElementById('offerTitle').innerText='🔥 '+op+' অফার';renderOffers(op);}
+function renderOffers(filter){var list=filter?OFFERS.filter(function(o){return o.op===filter}):OFFERS;document.getElementById('offerList').innerHTML=list.map(function(o){return '<div class="pack"><div><b>'+o.title+'</b><br><small>price: '+o.price+'</small><br><span style="background:#6366f1;color:#fff;padding:3px 10px;border-radius:8px;font-size:12px">'+o.type+'</span> ⭐<br><small style="color:#333">🕐 '+o.days+'</small></div><button class="buy" onclick="buyOffer(\''+o.title+'\','+o.price+')">buy ৳ '+o.price+'</button></div>'}).join('');}
+function buyOffer(t,p){var ph=prompt('কোন নাম্বারে এই প্যাকেজটা নিবেন?');if(!ph)return;var arr=get('nt_orders',[]);arr.unshift({name:'কাস্টমার',phone:ph,item:t+' - '+p+' ৳',amount:p,status:'পেন্ডিং',date:new Date().toLocaleString('bn-BD')});set('nt_orders',arr);localStorage.setItem('nt_myphone',ph);alert('✅ '+t+' ('+p+' ৳) অর্ডার পাঠানো হইছে! অ্যাডমিন Approve করলেই পেয়ে যাবেন।');render();}
+function sendDeposit(){var n=document.getElementById('dName').value.trim(),p=document.getElementById('dPhone').value.trim(),w=document.getElementById('dWallet').value,m=document.getElementById('dMethod').value,a=Number(document.getElementById('dAmount').value),t=document.getElementById('dTrx').value.trim(),s=document.getElementById('dSender').value.trim();if(!n||!p||!a||!t)return alert('নাম, নাম্বার, টাকা, TrxID সব দেন');var arr=get('nt_deposits',[]);arr.unshift({name:n,phone:p,wallet:w,method:m,amount:a,trx:t,sender:s,status:'পেন্ডিং',date:new Date().toLocaleString('bn-BD')});set('nt_deposits',arr);localStorage.setItem('nt_myphone',p);alert('✅ ডিপোজিট রিকোয়েস্ট পাঠানো হইছে! অ্যাডমিন Approve করলেই ব্যালেন্স যোগ হবে।');render();}
+function sendRecharge(){var ph=document.getElementById('rPhone').value.trim(),am=Number(document.getElementById('rAmount').value),op=document.getElementById('rOp').value;if(!ph||!am)return alert('নাম্বার ও টাকা দেন');var arr=get('nt_orders',[]);arr.unshift({name:'কাস্টমার',phone:ph,item:'Flexiload '+op+' - '+am+' ৳',amount:am,status:'পেন্ডিং',date:new Date().toLocaleString('bn-BD')});set('nt_orders',arr);localStorage.setItem('nt_myphone',ph);alert('✅ রিচার্জ রিকোয়েস্ট পাঠানো হইছে!');render();}
+function sendBill(){var n=document.getElementById('bName').value.trim(),p=document.getElementById('bPhone').value.trim(),mt=document.getElementById('bMeter').value.trim(),bd=document.getElementById('bBoard').value,a=Number(document.getElementById('bAmount').value);if(!n||!p||!mt||!a)return alert('সব ঘর পূরণ করেন');var arr=get('nt_bills',[]);arr.unshift({name:n,phone:p,meter:mt,board:bd,amount:a,status:'পেন্ডিং',date:new Date().toLocaleString('bn-BD')});set('nt_bills',arr);localStorage.setItem('nt_myphone',p);alert('✅ বিল রিকোয়েস্ট পাঠানো হইছে!');render();}
+function badge(s){if(s==='পেন্ডিং')return '<span class="badgeP">⏳ পেন্ডিং</span>';if(s==='Approve'||s==='সম্পন্ন')return '<span class="badgeA">✅ Approve</span>';return '<span class="badgeR">❌ Reject</span>';}
+function copyNum(n){if(navigator.clipboard)navigator.clipboard.writeText(n);alert('কপি হয়ে গেছে: '+n);}
+function render(){var pays=get('nt_payments',[{method:'নগদ',number:'018XXXXXXXX',note:'নগদে Send Money করেন'},{method:'বিকাশ',number:'017XXXXXXXX',note:'বিকাশে Send Money করেন'},{method:'রকেট',number:'019XXXXXXXX',note:'রকেটে Send Money করেন'}]);document.getElementById('payList').innerHTML=pays.map(function(x){return '<div class="pay"><div><b>'+x.method+'</b><br><b style="font-size:19px;color:#be185d">'+x.number+'</b><br><small>'+(x.note||'')+'</small></div><button class="copy" onclick="copyNum(\''+x.number+'\')">📋 কপি</button></div>'}).join('');var my=localStorage.getItem('nt_myphone')||'';var deps=get('nt_deposits',[]);var myDeps=my?deps.filter(function(d){return d.phone===my}):deps.slice(0,3);var totRec=0;deps.forEach(function(d){if(d.status==='Approve')totRec+=Number(d.amount||0)});document.getElementById('tRec').innerText=totRec;document.getElementById('myBal').innerText=totRec+'.00';document.getElementById('myDep').innerHTML=myDeps.map(function(d){return '<div class="row"><span><b>'+d.amount+' ৳</b> - '+(d.wallet==='main'?'Main':'Drive')+'<br><small>'+d.method+' | Trx: '+d.trx+'</small></span>'+badge(d.status)+'</div>'}).join('')||'এখনো নাই';var ord=get('nt_orders',[]);var myOrd=my?ord.filter(function(o){return o.phone===my}):ord.slice(0,3);var totSale=0;ord.forEach(function(o){if(o.status==='Approve')totSale+=Number(o.amount||0)});document.getElementById('tSale').innerText=totSale;document.getElementById('myRech').innerHTML=myOrd.map(function(o){return '<div class="row"><span>'+o.item+'<br><small>'+o.phone+'</small></span>'+badge(o.status)+'</div>'}).join('')||'এখনো নাই';document.getElementById('myRech2').innerHTML=document.getElementById('myRech').innerHTML;var bills=get('nt_bills',[]);var myBills=my?bills.filter(function(b){return b.phone===my}):bills.slice(0,3);document.getElementById('myBill').innerHTML=myBills.map(function(b){return '<div class="row"><span><b>'+b.amount+' ৳</b> - '+b.board+'<br><small>মিটার: '+b.meter+'</small></span>'+badge(b.status)+'</div>'}).join('')||'এখনো নাই';renderOffers();}
+render();
+</script></body></html>
