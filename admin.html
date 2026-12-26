@@ -133,8 +133,9 @@ document.getElementById('todayDate').innerText=new Date().toLocaleDateString("bn
 // === Firebase থেকে আসা Deposit - ডুপ্লিকেট আটকানো ===
 try{
 if(typeof firebase!=="undefined" && !firebase.apps.length){
-var cfg={apiKey:"AIzaSyDUMMY",authDomain:"dummy.firebaseapp.com",databaseURL:"https://dummy.firebaseio.com",projectId:"dummy"};
-// আপনার আগের Firebase config থাকলে এখানে বসাবেন, না থাকলেও Local অর্ডার চলবে
+var cfg={apiKey:"AIzaSyDUMMY"...
+}
+// আপনার আগের Firebase config এখানে বসাবেন...
 }
 }catch(e){}
 // === Safe Clear Link: ?clear=1 দিলে শুধু অর্ডার মুছবে, PIN মুছবে না ===
@@ -165,4 +166,20 @@ if(xBtn && xBtn.parentNode){xBtn.parentNode.insertBefore(btn,xBtn);}else{row.app
 }catch(e){}
 },1000);
 </script>
-</body></html>
+</body></html><script>
+var firebaseConfig={apiKey:"AIzaSyDtrrYuJeDsQrC4-9h1Gb7U0042Uc7CYq4",authDomain:"my-telecom-8da12.firebaseapp.com",databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com",projectId:"my-telecom-8da12"};
+if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+var _seenFB={};
+firebase.database().ref('deposits').on('value',function(snap){
+var v=snap.val()||{};
+Object.keys(v).forEach(function(k){
+if(_seenFB[k]) return; _seenFB[k]=1;
+var d=v[k];
+var trx=(d.trx||d.TrxID||"").toString().toUpperCase();
+var exists=db.orders.some(function(o){return (o.trx||"").toUpperCase()===trx && trx!==""});
+if(exists) return;
+db.orders.unshift({name:d.name||"User",phone:d.phone||"",item:d.type||"Deposit",amount:Number(d.amount||0),trx:trx,status:"Pending",date:new Date().toISOString().slice(0,10)});
+});
+dedupeOrders();save();render();
+});
+</script>
