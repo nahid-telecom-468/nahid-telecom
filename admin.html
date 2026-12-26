@@ -224,5 +224,20 @@ setInterval(function(){
  <script>
 if(location.search.indexOf('clear=1')>=0){ localStorage.clear(); alert('সব মুছে গেছে!'); location.href='admin.html'; }
  </script>
+ <script>
+var _oldRender=render;
+render=function(){
+if(typeof db!=='undefined' && db.orders){
+var seen={};
+db.orders=db.orders.filter(function(o){
+var k=(o.name||'')+'|'+(o.amount||'')+'|'+(o.item||'')+'|'+(o.trx||'');
+if(seen[k]) return false;
+seen[k]=1; return true;
+});
+}
+_oldRender();
+if(typeof save==='function') save();
+};
+ </script>
 </body>
 </html>
