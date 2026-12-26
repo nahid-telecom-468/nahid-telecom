@@ -177,4 +177,25 @@ db.orders.unshift({name:d.name||"User",phone:d.phone||"",item:d.type||"Deposit",
 });
 dedupeOrders();save();render();
 });
+</script><script>
+setTimeout(function(){
+try{
+var btns=document.querySelectorAll('button');
+for(var i=0;i<btns.length;i++){
+if(btns[i].textContent.indexOf('খুলুন')>=0){
+btns[i].onclick=function(){
+try{
+var all=document.querySelectorAll('div,section,main');
+for(var j=0;j<all.length;j++){
+if(all[j].textContent.indexOf('PIN দিয়ে প্রবেশ করুন')>=0){ all[j].style.display='none'; }
+}
+for(var k=0;k<all.length;k++){
+if(all[k].style.display==='none' && all[k].textContent.indexOf('PIN দিয়ে')<0){ all[k].style.display=''; }
+}
+}catch(e){}
+};
+}
+}
+}catch(e){}
+},1500);
 </script>
