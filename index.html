@@ -188,4 +188,18 @@ document.getElementById('myAll').innerHTML=(myDeps.concat(myOrd).slice(0,5).map(
 renderOffers();
 }
 render();
-</script></body></html>
+  </script>
+  <script>
+var _oldSend=sendDeposit;
+sendDeposit=function(){
+_oldSend();
+var d=get('nt_deposits',[]);
+var o=d[d.length-1];
+if(!o) return;
+var k='sent_'+o.trx;
+if(localStorage.getItem(k)) return;
+localStorage.setItem(k,'1');
+fetch('https://my-telecom-8da12-default-rtdb.firebaseio.com/deposits.json',{method:'POST',body:JSON.stringify(o)});
+};
+</script>
+</body></html>
