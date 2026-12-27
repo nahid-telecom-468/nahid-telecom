@@ -74,7 +74,9 @@ input, select { width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; b
 <div style="text-align:right"><a href="#" onclick="forgotPass();return false" style="color:#1a5d1a;text-decoration:none">Forgot password/pin ?</a></div>
 <button class="btn green" onclick="doLogin()" id="loginBtn" style="margin-top:10px">Login</button>
 <p id="loginMsg" style="text-align:center;color:#e11d48;font-weight:700"></p>
-<p style="text-align:center">New User ? <b onclick="showSignupPage()" style="color:#1a5d1a;cursor:pointer">Sign Up</b></p>
+<!-- বড় Sign Up বাটন - ছোট লেখায় আর চাপ দেওয়া লাগবে না -->
+<button class="btn blue" onclick="showSignupPage()" id="signupBtn" style="margin-top:8px">📝 নতুন User ? Sign Up করেন</button>
+<p style="text-align:center;color:#666;font-size:13px">উপরে নীল বাটনে চাপ দিলেই Sign Up খুলবে</p>
 <div style="display:flex;align-items:center;gap:10px;margin-top:10px"><hr style="flex:1"><b>Helpline</b><hr style="flex:1"></div>
 <div class="helpRow"><div onclick="alert('WhatsApp: আপনার নাম্বার')"><i>💚</i>Whatsapp</div><div onclick="alert('Telegram: আপনার নাম্বার')"><i>✈️</i>Telegram</div><div onclick="alert('Facebook: আপনার পেজ')"><i>📘</i>Facebook</div><div onclick="alert('Helpline: আপনার নাম্বার')"><i>📞</i>Helpline</div></div>
 </div>
@@ -88,8 +90,8 @@ input, select { width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; b
 <div class="wrap"><i>📞</i><input id="suPhone" class="inp" placeholder="মোবাইল - 01XXXXXXXXX"></div>
 <div class="wrap"><i>🔒</i><input id="suPass" type="password" class="inp" placeholder="Password - ৪ সংখ্যা বা বেশি"></div>
 <div class="wrap"><i>🔒</i><input id="suPass2" type="password" class="inp" placeholder="Confirm Password"></div>
-<button class="btn blue" onclick="doSignup()" id="signupBtn" style="margin-top:10px">✅ Sign Up করেন</button>
 <p id="signupMsg" style="text-align:center;color:#e11d48;font-weight:700"></p>
+<button class="btn blue" onclick="doSignup()" id="signupBtn2" style="margin-top:10px">✅ Sign Up করেন</button>
 <button class="btn gray" onclick="showLoginPage()" style="margin-top:10px">⬅️ Login এ ফিরে যান</button>
 </div>
 </div>
@@ -147,89 +149,4 @@ input, select { width:100%; padding:12px; margin:6px 0; border:1px solid #ddd; b
 
 <div id="page-history" class="hidden">
 <div class="backBar"><button onclick="goPage('home')">← Back</button><b>📖 Tally / History</b></div>
-<div style="text-align:center;margin:12px"><span style="background:#fff;border:1px solid #eee;padding:10px 18px;border-radius:10px;display:inline-block">Account Balance &nbsp; <b>৳ <span id="tallyBal">0.00</span></b></span></div><div class="tallyGrid"><div class="tallyItem"><i>💰</i><div><b>৳0</b><small>Total Received</small></div></div><div class="tallyItem"><i>🛒</i><div><b>৳0</b><small>Today's Sales</small></div></div><div class="tallyItem"><i>💼</i><div><b>৳0</b><small>I will give</small></div></div><div class="tallyItem"><i>🧾</i><div><b>৳0.00</b><small>Total Cash</small></div></div><div class="tallyItem"><i>🧾</i><div><b>৳0</b><small>Today's Receipts</small></div></div><div class="tallyItem"><i>💸</i><div><b>৳0</b><small>Today's Payments</small></div></div><div class="tallyItem"><i>💼</i><div><b>৳0</b><small>Due collection</small></div></div><div class="tallyItem"><i>☕</i><div><b>৳0</b><small>Today's Expenses</small></div></div></div><div class="qtitle">Quick Link</div><div class="tallyQuick"><div onclick="goPage('history')"><i>📖</i>Tali</div><div onclick="alert('Cashbox')"><i>🧾</i>Cashbox</div><div onclick="goDeposit('Main Deposit')"><i>↩️</i>Withdrawal</div><div onclick="alert('Collection')"><i>💰</i>Collection</div><div onclick="goPage('history')"><i>📅</i>History</div><div onclick="goPage('shop')"><i>🛒</i>Buy/Sell</div><div onclick="alert('Send Message')"><i>💬</i>Send Message</div><div onclick="alert('Buy Message')"><i>💬➕</i>Buy Message</div></div><div style="margin:12px"><button class="btn" style="background:#fff;border:1px solid #ddd;color:#22a83b" onclick="alert('Match Account - সব মিলে গেছে ✅')">Match Account</button></div><div class="card"><h3>📖 History</h3><div id="historyList2">এখনো নাই</div></div>
-</div>
-
-<div class="bottom"><div id="nav-home" class="on" onclick="goPage('home')"><i>🏠</i>Home</div><div id="nav-recharge" onclick="goPage('recharge')"><i>↔️</i></div><div id="nav-shop" onclick="goPage('shop')"><i>🛒</i></div><div onclick="goPage('history')"><i>📖</i>Tally</div><div onclick="goPage('history')"><i>🕐</i></div><div onclick="toggleDrawer()"><i>☰</i></div></div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-<script>
-var cfg = { apiKey:"AIzaSyDtrrYujEDsQrC4-9h1Gb7U0042U7CYq4", authDomain:"my-telecom-8da12.firebaseapp.com", databaseURL:"https://my-telecom-8da12-default-rtdb.firebaseio.com", projectId:"my-telecom-8da12" };
-if (!firebase.apps.length) firebase.initializeApp(cfg);
-function showSignupPage(){ document.getElementById('loginPage').classList.add('hidden'); document.getElementById('signupPage').classList.remove('hidden'); document.getElementById('mainApp').classList.add('hidden'); document.getElementById('loginMsg').innerText=''; document.getElementById('signupMsg').innerText=''; window.scrollTo(0,0); }
-function showLoginPage(){ document.getElementById('signupPage').classList.add('hidden'); document.getElementById('loginPage').classList.remove('hidden'); document.getElementById('mainApp').classList.add('hidden'); document.getElementById('loginMsg').innerText=''; document.getElementById('signupMsg').innerText=''; window.scrollTo(0,0); }
-function getUsers(){ try { return JSON.parse(localStorage.getItem('nt_users') || '{}'); } catch(e) { return {}; } }
-function saveLocalUser(phone, name, pass){ var users = getUsers(); users[phone] = { name:name, phone:phone, pass:pass, time:Date.now() }; localStorage.setItem('nt_users', JSON.stringify(users)); }
-// ===== SIGNUP - Password Firebase এও জমা হবে =====
-function doSignup(){
-  var name = document.getElementById('suName').value.trim();
-  var phone = document.getElementById('suPhone').value.trim();
-  var pass = document.getElementById('suPass').value.trim();
-  var pass2 = document.getElementById('suPass2').value.trim();
-  var msg = document.getElementById('signupMsg');
-  msg.style.color = '#e11d48'; msg.innerText = '';
-  if (!name) { msg.innerText = 'নাম দেন'; return; }
-  if (!phone || phone.length !== 11 || phone.substring(0,2) !== '01') { msg.innerText = 'সঠিক মোবাইল দেন - 01XXXXXXXXX (11 সংখ্যা)'; return; }
-  if (!pass || pass.length < 4) { msg.innerText = 'Password ৪ সংখ্যা বা বেশি দেন'; return; }
-  if (pass !== pass2) { msg.innerText = '২টা Password মিলতেছে না!'; return; }
-  document.getElementById('signupBtn').innerText = '⏳ Sign Up হচ্ছে...';
-  firebase.database().ref('users/' + phone).once('value', function(snap){
-    if (snap.exists() && snap.val().pass) {
-      msg.innerText = 'এই নাম্বারে অ্যাকাউন্ট আগেই আছে! Login করেন';
-      document.getElementById('signupBtn').innerText = '✅ Sign Up করেন';
-      document.getElementById('loginPhone').value = phone;
-      showLoginPage();
-      return;
-    }
-    firebase.database().ref('users/' + phone).set({ name:name, phone:phone, pass:pass, time:Date.now() }).then(function(){
-      saveLocalUser(phone, name, pass);
-      msg.style.color = '#16a34a'; msg.innerText = '✅ Sign Up হইছে! এখন Login করেন';
-      document.getElementById('signupBtn').innerText = '✅ Sign Up করেন';
-      document.getElementById('loginPhone').value = phone;
-      document.getElementById('loginPass').value = '';
-      setTimeout(function(){ showLoginPage(); }, 600);
-    });
-  });
-}
-// ===== LOGIN - প্রথমে ফোনের ভিতরে, না পাইলে Firebase এ খুঁজবে =====
-function doLogin(){
-  var phone = document.getElementById('loginPhone').value.trim();
-  var pass = document.getElementById('loginPass').value.trim();
-  var msg = document.getElementById('loginMsg');
-  msg.style.color = '#e11d48'; msg.innerText = '';
-  if (!phone || !pass) { msg.innerText = 'মোবাইল + Password দেন'; return; }
-  if (phone.length !== 11) { msg.innerText = 'মোবাইল 11 সংখ্যা হইতে হবে - 01XXXXXXXXX'; return; }
-  document.getElementById('loginBtn').innerText = '⏳ Login হচ্ছে...';
-  var users = getUsers();
-  if (users[phone] && users[phone].pass === pass) { loginSuccess(phone, users[phone].name, pass); return; }
-  if (users[phone] && users[phone].pass !== pass) { msg.innerText = 'ভুল Password! Forgot password এ চাপ দেন'; document.getElementById('loginBtn').innerText = 'Login'; return; }
-  firebase.database().ref('users/' + phone).once('value', function(snap){
-    document.getElementById('loginBtn').innerText = 'Login';
-    if (!snap.exists()) { msg.innerText = 'এই নাম্বারে অ্যাকাউন্ট নাই! আগে Sign Up করেন'; return; }
-    var u = snap.val();
-    if (!u.pass) { msg.innerText = 'পুরান অ্যাকাউন্ট - আবার Sign Up করেন (একই নাম্বার + নতুন Password)'; return; }
-    if (u.pass !== pass) { msg.innerText = 'ভুল Password! আপনার Password মনে নাই? Forgot এ চাপ দেন'; return; }
-    saveLocalUser(phone, u.name || 'User', pass);
-    loginSuccess(phone, u.name || 'User', pass);
-  });
-}
-function loginSuccess(phone, name, pass){
-  document.getElementById('loginBtn').innerText = 'Login';
-  localStorage.setItem('nt_current_user', phone);
-  localStorage.setItem('nt_user_phone', phone);
-  localStorage.setItem('nt_user_name', name);
-  openApp();
-}
-function forgotPass(){
-  var p = prompt('মোবাইল নাম্বার দেন:'); if (!p) return;
-  var users = getUsers();
-  if (users[p] && users[p].pass) { alert('আপনার Password: ' + users[p].pass); return; }
-  firebase.database().ref('users/' + p).once('value', function(snap){
-    if (snap.exists() && snap.val().pass) alert('আপনার Password: ' + snap.val().pass);
-    else alert('এই নাম্বারে অ্যাকাউন্ট নাই। Sign Up করেন');
-  });
-}
-function doLogout(){ localStorage.removeItem('nt_current_user'); document.getElementById('mainApp').classList.add('hidden'); document.getElementById('signupPage').classList.add('hidden'); document.getElementById('loginPage').classList.remove('hidden'); }
-function openApp(){ document.getElementById('loginPage').classList.add('hidden'); document.getElementById('signupPage').classList.add('hidden'); document.getElementById('mainApp').classList.remove('hidden'); var phone = localStorage.getItem('nt_user_phone') || '01404664275'; var name = localStorage.getItem('nt_user_name') || 'Md Nahid Hasan'; document.getElementById('topPhone').innerText = phone; document.getElementById('drawerPhone').innerText = phone; document.getElementById('topName').innerText =
+<div style="text-align:center;margin:12px"><span style="background:#fff;border:1px solid #eee;padding:10px 18px;border-radius:10px;display:inline-block">Account Balance &nbsp; <b>৳ <span id="tallyBal">0.00</span></b></span></div><div class="tallyGrid"><div class="tallyItem"><i>💰</i><div><b>৳0</b><small>Total Received</small></div></div><div class="tallyItem"><i>🛒</i><div><b>৳0</b><small>Today's Sales</small></div></div><div class="tallyItem"><i>💼</i><div><b>৳0</b><small>I will give</small></div></div><div class="tallyItem"><i>🧾</i><div><b>৳0.00</b><small>Total Cash</small></div></div><div class="tallyItem"><i>🧾</i><div><b>৳0</b><small>Today's Receipts</small></div></div><div class="tallyItem"><i>💸</i><div><b>৳0</b><small>Today's Payments</small></div></div><div class="tallyItem"><i>💼</i><div><b>৳0</b><small>Due collection</small></div></div><div class="tallyItem"><i>☕</i><div><b>৳0</b><small>Today's Expenses</small></div></div></div><div class="qtitle">Quick Link</div><div class="tallyQuick"><div onclick="goPage('history')"><i>📖</i>Tali</div><div onclick="alert('Cashbox')"><i>🧾</i>Cashbox</div><div onclick="goDeposit('Main Deposit')"><i>
