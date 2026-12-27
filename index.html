@@ -212,4 +212,30 @@ waitAuth(function(){ firebase.database().ref('deposits').push({name:name,phone:p
 function loadMyDeposits(){ var myPhone=localStorage.getItem('nt_user_phone')||''; firebase.database().ref('deposits').on('value',function(s){ var v=s.val()||{}; var h=''; Object.keys(v).reverse().forEach(function(k){ var d=v[k]; if(myPhone&&d.phone&&d.phone!==myPhone) return; h+='<div class="row"><div><b>'+(d.type||'')+'</b><br>৳ '+(d.amount||0)+' | Trx: '+(d.trx||'')+'</div><span class="badge">Pending</span></div>'; }); var el=document.getElementById('myList'); if(el) el.innerHTML=h||'এখনো নাই'; }); }
 function renderBanners(){ firebase.database().ref('banners').on('value',function(s){ var v=s.val()||null; var list=[]; if(v){ if(Array.isArray(v)) list=v.filter(Boolean); else list=Object.keys(v).map(function(k){ return v[k]; }).filter(Boolean); } if(!list.length) list=[{title:'💰 500 ৳ Deposit এ 20 ৳ বোনাস',sub:'আজকেই Deposit করেন',btn:'আমার দেখুন →'},{title:'🚀 Drive Offer - সবচেয়ে কম দাম',sub:'ড্রাইভ প্যাকেজে স্পেশাল ডিসকাউন্ট',btn:'অফার দেখুন →'},{title:'📱 বিকাশ / নগদ / রকেট',sub:'টাকা পাঠান সহজে',btn:'Deposit করেন →'}]; var h=''; list.forEach(function(b,i){ var cls=i%3===0?'b1':i%3===1?'b2':'b3'; h+='<div class="banner '+cls+'"><b>'+(b.title||'')+'</b><p style="margin:6px 0;opacity:.9">'+(b.sub||'')+'</p><b>'+(b.btn||'')+'</b></div>'; }); document.getElementById('bannerList').innerHTML=h; }); }
 function loadNotice(){ firebase.database().ref('notice').on('value',function(s){ var v=s.val()||{}; noticeData=v; }); }
-function closeNotice(){ document.getElementById('noticeBox').classList.add('hidden
+function closeNotice(){ document.getElementById('noticeBox').classList.add('hidden'); }
+function renderPayments(){}
+function copyNum(n){ alert(n); }
+function listenApproved(){}
+function doSignupFix(){
+var name=document.getElementById('suName').value.trim();
+var phone=document.getElementById('suPhone').value.trim();
+var pass=document.getElementById('suPass').value.trim();
+var pass2=document.getElementById('suPass2').value.trim();
+if(!name){ alert('নাম দেন'); return; }
+if(phone.length!=11){ alert('১১ সংখ্যার মোবাইল দেন'); return; }
+if(!pass){ alert('Password দেন'); return; }
+if(pass!==pass2){ alert('২টা Password মিলে নাই'); return; }
+var users={}; try{ users=JSON.parse(localStorage.getItem('nt_users')||'{}'); }catch(e){}
+users[phone]={name:name,pass:pass};
+localStorage.setItem('nt_users',JSON.stringify(users));
+localStorage.setItem('nt_user_phone',phone);
+localStorage.setItem('nt_user_name',name);
+localStorage.setItem('nt_current_user',phone);
+alert('✅ Sign Up হইছে');
+openApp();
+}
+if(localStorage.getItem('nt_current_user')){ openApp(); }
+renderBanners(); loadNotice(); renderPayments(); loadMyDeposits(); loadMyRecharges(); listenApproved();
+</script>
+</body>
+</html>
