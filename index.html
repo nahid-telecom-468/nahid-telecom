@@ -53,10 +53,10 @@ input,select { width:100%; padding:12px; margin:7px 0; border:1px solid #ddd; bo
  <input id="aPass2" type="password" placeholder="Confirm Password (আবার পাসওয়ার্ড দিন)" style="display:none">
 <p style="text-align:right"><span style="color:#1a6a1a" onclick="alert('Admin কে বলেন: 01327710004')">Forgot password/pin ?</span></p>
 <button id="loginBtn" class="btn" style="background:#1a6a1a;margin-top:10px" onclick="doLogin()">Login</button>
-<p id="newUserTxt" style="text-align:center">New User ? <b style="color:#1a6a1a" onclick="document.getElementById('aName').style.display='block';document.getElementById('signupBtn').style.display='block';document.getElementById('loginBtn').style.display='none';document.getElementById('newUserTxt').style.display='none'">Sign Up</b></p>
+<p id="newUserTxt" style="text-align:center">New User ? <b style="color:#1a6a1a" onclick="document.getElementById('aName').style.display='block';document.getElementById('aPass').placeholder='New Password';document.getElementById('aPass2').style.display='block';document.getElementById('signupBtn').style.display='block';document.getElementById('loginBtn').style.display='none';document.getElementById('newUserTxt').style.display='none'">Sign Up</b></p>
 <div id="signupBtn" style="display:none">
 <button class="btn" style="background:#1e88e5" onclick="doSignup()">Sign Up করুন</button>
-<button class="btn" style="background:#888;margin-top:8px" onclick="document.getElementById('aName').style.display='none';document.getElementById('signupBtn').style.display='none';document.getElementById('loginBtn').style.display='block';document.getElementById('newUserTxt').style.display='block'">Back to Login</button>
+<button class="btn" style="background:#888;margin-top:8px" onclick="document.getElementById('aName').style.display='none';document.getElementById('aPass2').style.display='none';document.getElementById('signupBtn').style.display='none';document.getElementById('loginBtn').style.display='block';document.getElementById('newUserTxt').style.display='block'">Back to Login</button>
 </div>
 <p id="aMsg" style="text-align:center;color:red"></p>
 <div style="display:flex;align-items:center;gap:10px;margin-top:20px"><div style="flex:1;height:1px;background:#ccc"></div><b>Helpline</b><div style="flex:1;height:1px;background:#ccc"></div></div>
