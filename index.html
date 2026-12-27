@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nahid Telecom</title>
@@ -27,10 +28,12 @@ input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-r
 .menuItem{padding:13px;border-bottom:1px solid #eee;cursor:pointer;font-weight:700}
 </style></head><body>
 
+
 <div id="authPage" class="box"><h2 style="text-align:center;color:#0a8a5c">Nahid Telecom</h2><p style="text-align:center">আপনার অ্যাকাউন্টে ঢুকুন</p>
 <input id="aName" placeholder="আপনার নাম (Sign Up এর সময়)"><input id="aNum" placeholder="মোবাইল নাম্বার - 01XXXXXXXXX"><input id="aPass" type="password" placeholder="পাসওয়ার্ড / PIN">
 <button class="btn" onclick="doLogin()">🔓 Login</button><button class="btn" style="background:#1e88e5;margin-top:8px" onclick="doSignup()">📝 Sign Up</button>
 <p id="aMsg" style="text-align:center;color:red"></p></div>
+
 
 <div id="homePage" class="hidden">
 <div class="top"><div style="width:42px;height:42px;background:#000;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">N</div>
@@ -46,6 +49,7 @@ input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-r
 <div class="hist"><b>History</b><span style="float:right;color:#1e88e5;cursor:pointer" onclick="showPage('histPage')">See All</span><div id="histList">লোড হচ্ছে...</div></div>
 </div>
 
+
 <div id="depPage" class="box hidden"><h3>💰 Add Balance - <span id="depType">Main</span></h3><p>টাকা পাঠান এই নাম্বারে</p><h2 id="payNum">লোড হচ্ছে...</h2>
 <input id="dAmt" type="number" placeholder="Amount - যেমন 100"><input id="dTrx" placeholder="TrxID"><select id="dMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
 <button class="btn" onclick="sendDeposit()">Request পাঠান</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">⬅ Back</button>
@@ -55,13 +59,18 @@ input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-r
 <button class="btn" style="background:#8a2be2;margin:4px 0" onclick="setPayMethod('Rocket Personal')">Rocket Personal</button>
 <button class="btn" style="background:#111;margin:4px 0" onclick="setPayMethod('Bank Transfer')">Bank Transfer</button></div>
 
+
 <div id="trPage" class="box hidden"><h3>✈️ Transfer - <span id="trType">Main</span></h3><input id="tTo" placeholder="যাকে পাঠাবেন তার নাম্বার"><input id="tAmt" type="number" placeholder="Amount"><input id="tPin" type="password" placeholder="আপনার PIN / Password"><button class="btn" onclick="sendTransfer()">Transfer করুন</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">⬅ Back</button></div>
+
 
 <div id="rechPage" class="box hidden"><h3>📱 <span id="rechTitle">Recharge</span></h3><input id="rNum" placeholder="মোবাইল নাম্বার"><select id="rOp"><option>Grameenphone</option><option>Robi</option><option>Airtel</option><option>Banglalink</option><option>Teletalk</option></select>
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0"><button onclick="setAmt(20)">20</button><button onclick="setAmt(50)">50</button><button onclick="setAmt(100)">100</button><button onclick="setAmt(150)">150</button><button onclick="setAmt(200)">200</button><button onclick="setAmt(300)">300</button><button onclick="setAmt(500)">500</button><button onclick="setAmt(1000)">1000</button></div>
 <input id="rAmt" type="number" placeholder="Amount"><div id="packList"></div><button class="btn" onclick="goConfirm()">Next ➡️</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">⬅ Back</button></div>
 
+
 <div id="confPage" class="box hidden"><h3>✅ Confirm Recharge</h3><p>Number: <b id="cNum"></b></p><p>Type: <b id="cType"></b></p><p>Amount: <b id="cAmt"></b> টাকা</p><p>Commission: <b id="cComm"></b> টাকা</p><p>Cost: <b id="cCost"></b> টাকা</p><p>আপনার ব্যালেন্স: <b id="cBal"></b> টাকা</p><input id="cPin" type="password" placeholder="Enter pin code"><button class="btn" onclick="confirmRecharge()">✅ Confirm</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('rechPage')">⬅ Back</button></div>
+
 
 <div id="shopPage" class="box hidden"><h3>🛒 Shop <span style="float:right;cursor:pointer" onclick="viewCart()">🛒 Cart (<span id="cartCount">0</span>)</span></h3>
 <div style="display:flex;gap:6px;overflow-x:auto"><button class="catBtn" onclick="filterShop('All')">
+
