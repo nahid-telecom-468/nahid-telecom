@@ -7,11 +7,11 @@
 .logo{font-weight:900;font-size:18px}.logo span{color:#00e676}
 .noti{background:#ff1744;padding:9px 12px;font-size:13px;white-space:nowrap;overflow:hidden}
 .card{background:#1c2230;margin:12px;border-radius:14px;padding:14px}
-h3{margin:0 0 10px}input,textarea,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111827;color:#fff}
+h3{margin:0 0 10px}input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111827;color:#fff}
 button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;cursor:pointer;margin:5px 0}
 .btn-g{background:#00c853}.btn-b{background:#2962ff;color:#fff}.btn-r{background:#ff1744;color:#fff}.btn-y{background:#ffab00}.btn-o{background:#ff6d00;color:#fff}
 .row{display:flex;gap:8px}.row button{flex:1}
-.item{background:#111827;padding:12px;border-radius:12px;margin:8px 0;border-left:4px solid #00e676;position:relative}
+.item{background:#111827;padding:12px;border-radius:12px;margin:8px 0;border-left:4px solid #00e676}
 .item small{color:#aaa}.tabs{display:flex;gap:8px;overflow:auto;padding:10px 12px}.tabs button{width:auto;padding:10px 16px;background:#222;color:#fff;white-space:nowrap}.tabs button.on{background:#00c853;color:#000}
 .stat{display:flex;gap:10px}.stat div{flex:1;background:#111827;padding:12px;border-radius:12px;text-align:center}.stat b{font-size:20px;color:#00e676}
 .badge{background:#ff1744;color:#fff;font-size:11px;padding:2px 7px;border-radius:20px}
@@ -24,9 +24,7 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 .bannerPreview{width:100%;height:140px;object-fit:cover;border-radius:12px;background:#333;display:block;margin:8px 0}
 .promoBox{background:linear-gradient(45deg,#ff1744,#ff9100);padding:15px;border-radius:12px;text-align:center;font-weight:900;margin:8px 0}
 .delBtn{background:#333;color:#ff5252;padding:8px;font-size:12px}
-.switch{width:auto}
 </style></head><body>
-
 <div id="overlay" onclick="closeMenu()"></div>
 <div id="sidebar">
 <div class="sideHead">NAHID <span>TELECOM</span><button class="sideClose" onclick="closeMenu()">✕</button></div>
@@ -41,16 +39,13 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 <button class="sideBtn" onclick="goTab('data',this)">🗑️ ডাটা ডিলিট</button>
 <button class="sideBtn" style="background:#ff1744" onclick="logout()">🚪 Logout</button>
 </div>
-
 <div class="noti">🔔 <b>LIVE</b> - <span id="topNoti">নতুন অর্ডার চেক করুন...</span> <span class="badge" id="countBadge">0 নতুন</span></div>
 <div class="top"><div class="menuBtn" onclick="openMenu()">☰</div><div class="logo">NAHID <span>TELECOM</span> • PRO</div><div style="margin-left:auto" id="adminInfo"></div></div>
-
 <div id="loginBox" class="card" style="text-align:center;padding:25px 15px">
 <h2>🔐 Pro Admin Login</h2><p style="color:#aaa">শুধু Admin Gmail দিয়ে ঢোকা যাবে</p>
 <button class="btn-g" onclick="googleLogin()">📧 Gmail দিয়ে Login করুন</button>
 <p id="loginMsg" style="color:#ff5252"></p>
 </div>
-
 <div id="main" class="hidden">
 <div class="tabs">
 <button class="on" onclick="tab('dash',this)">📊 ড্যাশবোর্ড</button>
@@ -62,7 +57,6 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 <button onclick="tab('settings',this)">⚙️ সেটিংস</button>
 <button onclick="tab('data',this)">🗑️ ডাটা</button>
 </div>
-
 <div id="t-dash">
 <div class="card"><h3>👀 User App এ যেমন দেখাবে - Preview</h3>
 <div style="background:#fff;color:#000;border-radius:12px;padding:10px">
@@ -70,59 +64,34 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 <img id="previewBanner" class="bannerPreview" src="https://via.placeholder.com/600x200/00c853/ffffff?text=NAHID+TELECOM+BANNER">
 <div id="previewPromo" class="promoBox">🔥 ঈদ অফার - ২০% বোনাস!</div>
 <div style="background:#ff1744;color:#fff;padding:6px;border-radius:6px;font-size:12px;text-align:center" id="previewNotice">📢 আজ ১০% বোনাস চলছে!</div>
-<div style="padding:10px;text-align:center;font-size:13px;color:#555">👆 এইভাবে User App এ দেখাবে</div>
 </div></div>
 <div class="card"><div class="stat"><div><small>রিচার্জ</small><br><b id="sRec">0</b></div><div><small>ডিপোজিট</small><br><b id="sDep">0</b></div><div><small>পেন্ডিং</small><br><b id="sPen" style="color:#ff5252">0</b></div></div></div>
 <div class="card"><h3>🔥 দ্রুত কাজ</h3><div class="row"><button class="btn-b" onclick="tab('recharge',null)">রিচার্জ দেখুন</button><button class="btn-y" onclick="tab('deposit',null)">ডিপোজিট দেখুন</button></div><button onclick="loadAll()">🔄 Refresh</button></div>
 </div>
-
 <div id="t-recharge" class="hidden"><div class="card"><h3>📱 রিচার্জ - <span id="recCount">0</span> টা</h3><input id="searchRec" placeholder="🔍 নাম্বার দিয়ে খুঁজুন..." oninput="loadAll()"><div class="row"><button class="btn-r" onclick="deleteAllRecharge()">🗑️ সব রিচার্জ ডিলিট</button></div><div id="recList"></div></div></div>
 <div id="t-deposit" class="hidden"><div class="card"><h3>💰 ডিপোজিট</h3><div class="row"><button class="btn-r" onclick="deleteAllDeposit()">🗑️ সব ডিপোজিট ডিলিট</button></div><div id="depList"></div></div></div>
-
 <div id="t-banner" class="hidden">
 <div class="card"><h3>🖼️ উপরে ব্যানার - User App এ শো করবে</h3>
-<input id="b1" placeholder="ব্যানার ১ - ছবির লিংক https://..." oninput="updatePreview()">
+<input id="b1" placeholder="ব্যানার ১ - ছবির লিংক" oninput="updatePreview()">
 <input id="b2" placeholder="ব্যানার ২ - ছবির লিংক">
 <input id="b3" placeholder="ব্যানার ৩ - ছবির লিংক">
 <img id="bPreview" class="bannerPreview" src="https://via.placeholder.com/600x200/00c853/ffffff?text=BANNER+PREVIEW">
-<button class="btn-g" onclick="saveBanner()">💾 ব্যানার Save - User App এ শো করবে</button><p id="bannerMsg"></p></div>
+<button class="btn-g" onclick="saveBanner()">💾 ব্যানার Save</button><p id="bannerMsg"></p></div>
 <div class="card"><h3>🔥 প্রমোশনাল ব্যানার</h3>
 <input id="promoTitle" placeholder="যেমন: ঈদ অফার - ২০% বোনাস!">
-<input id="promoLink" placeholder="প্রমো ছবির লিংক (না দিলেও হবে)">
-<input id="promoColor" placeholder="কালার - যেমন: #ff1744">
-<label><input type="checkbox" id="promoOn" class="switch"> প্রমোশনাল ব্যানার চালু - User App এ বড় করে দেখাবে</label>
+<input id="promoLink" placeholder="প্রমো ছবির লিংক">
+<input id="promoColor" placeholder="কালার - #ff1744">
+<label><input type="checkbox" id="promoOn" style="width:auto"> প্রমো চালু</label>
 <button class="btn-o" onclick="savePromo()">🔥 প্রমো Save</button><p id="promoMsg"></p></div>
 </div>
-
 <div id="t-notice" class="hidden">
-<div class="card"><h3>📢 নোটিশ বার - উপরে চলবে</h3>
-<textarea id="noticeText" rows="3" placeholder="যেমন: আজ ১০% বোনাস..."></textarea>
-<label><input type="checkbox" id="noticeOn" class="switch"> নোটিশ চালু</label>
-<button class="btn-g" onclick="saveNotice()">💾 নোটিশ Save</button></div>
-<div class="card"><h3>📣 পপআপ নোটিশ - Login এর সাথে সাথে যাবে</h3>
-<p style="color:#aaa;font-size:13px">User App খুললেই / Login করলেই এই পপআপটা আসবে</p>
-<textarea id="popupText" rows="3" placeholder="যেমন: স্বাগতম! আজ ডিপোজিটে ১০% বোনাস..."></textarea>
-<input id="popupTitle" placeholder="পপআপ টাইটেল - যেমন: 🎉 নতুন অফার!">
-<label><input type="checkbox" id="popupOn" class="switch"> পপআপ চালু - Login এর সাথে সাথে দেখাবে</label>
-<button class="btn-b" onclick="savePopup()">📣 পপআপ Save</button></div>
+<div class="card"><h3>📢 নোটিশ বার</h3><textarea id="noticeText" rows="3"></textarea><label><input type="checkbox" id="noticeOn" style="width:auto"> নোটিশ চালু</label><button class="btn-g" onclick="saveNotice()">💾 নোটিশ Save</button></div>
+<div class="card"><h3>📣 পপআপ নোটিশ - Login এর সাথে সাথে</h3><textarea id="popupText" rows="3"></textarea><input id="popupTitle" placeholder="পপআপ টাইটেল"><label><input type="checkbox" id="popupOn" style="width:auto"> পপআপ চালু</label><button class="btn-b" onclick="savePopup()">📣 পপআপ Save</button></div>
 </div>
-
-<div id="t-payment" class="hidden"><div class="card"><h3>💳 পেমেন্ট লিংক</h3><input id="payBkash" placeholder="বিকাশ পেমেন্ট লিংক"><input id="payNagad" placeholder="নগদ পেমেন্ট লিংক"><input id="payRocket" placeholder="রকেট পেমেন্ট লিংক"><input id="payLink" placeholder="অন্য পেমেন্ট লিংক"><button class="btn-g" onclick="savePayment()">💾 পেমেন্ট লিংক Save</button></div><div class="card"><h3>🔗 কাস্টম লিংক</h3><input id="customLinkTitle" placeholder="নাম - যেমন: WhatsApp"><input id="customLinkUrl" placeholder="লিংক - https://..."><button class="btn-b" onclick="addCustomLink()">+ লিংক যোগ করুন</button></div></div>
-
-<div id="t-settings" class="hidden"><div class="card"><h3>⚙️ সেটিংস - ১০টা</h3><input id="sShop" placeholder="১. দোকানের নাম"><input id="sBkash" placeholder="২. বিকাশ নাম্বার"><input id="sNagad" placeholder="৩. নগদ নাম্বার"><input id="sRocket" placeholder="৪. রকেট নাম্বার"><input id="sWhatsapp" placeholder="৫. WhatsApp নাম্বার"><input id="sMinDep" placeholder="৬. সর্বনিম্ন ডিপোজিট"><input id="sMinRec" placeholder="৭. সর্বনিম্ন রিচার্জ"><input id="sBonus" placeholder="৮. বোনাস %"><input id="sCharge" placeholder="৯. চার্জ ৳"><input id="sStatus" placeholder="১০. সাইট স্ট্যাটাস ON/OFF"><button class="btn-g" onclick="saveSettings()">💾 সব সেটিংস Save</button><p id="setMsg"></p></div><div class="card"><button class="btn-r" onclick="logout()">🚪 Logout</button></div></div>
-
-<div id="t-data" class="hidden">
-<div class="card" style="border:2px solid #ff1744"><h3>🗑️ ডাটা ডিলিট - সাবধানে!</h3>
-<p style="color:#aaa;font-size:13px">ডিলিট করলে আর ফেরত পাবেন না। আগে ভেবে নিন।</p>
-<button class="btn-r" onclick="deleteAllRecharge()">🗑️ সব রিচার্জ ডিলিট</button>
-<button class="btn-r" onclick="deleteAllDeposit()">🗑️ সব ডিপোজিট ডিলিট</button>
-<button class="btn-r" onclick="deleteAllApproved()">🗑️ Approved History ডিলিট</button>
-<button class="btn-r" onclick="deleteAllBanner()">🗑️ সব ব্যানার + প্রমো ডিলিট</button>
-<button class="btn-r" onclick="deleteAllNotice()">🗑️ সব নোটিশ ডিলিট</button>
-<button class="btn-r" onclick="deleteEverything()">💥 সবকিছু ডিলিট - ফ্যাক্টরি রিসেট</button>
-</div></div>
+<div id="t-payment" class="hidden"><div class="card"><h3>💳 পেমেন্ট লিংক</h3><input id="payBkash" placeholder="বিকাশ লিংক"><input id="payNagad" placeholder="নগদ লিংক"><input id="payRocket" placeholder="রকেট লিংক"><input id="payLink" placeholder="অন্য লিংক"><button class="btn-g" onclick="savePayment()">💾 Save</button></div></div>
+<div id="t-settings" class="hidden"><div class="card"><h3>⚙️ সেটিংস - ১০টা</h3><input id="sShop" placeholder="১. দোকানের নাম"><input id="sBkash" placeholder="২. বিকাশ নাম্বার"><input id="sNagad" placeholder="৩. নগদ নাম্বার"><input id="sRocket" placeholder="৪. রকেট নাম্বার"><input id="sWhatsapp" placeholder="৫. WhatsApp"><input id="sMinDep" placeholder="৬. সর্বনিম্ন ডিপোজিট"><input id="sMinRec" placeholder="৭. সর্বনিম্ন রিচার্জ"><input id="sBonus" placeholder="৮. বোনাস %"><input id="sCharge" placeholder="৯. চার্জ"><input id="sStatus" placeholder="১০. স্ট্যাটাস ON/OFF"><button class="btn-g" onclick="saveSettings()">💾 Save</button><p id="setMsg"></p></div><div class="card"><button class="btn-r" onclick="logout()">🚪 Logout</button></div></div>
+<div id="t-data" class="hidden"><div class="card" style="border:2px solid #ff1744"><h3>🗑️ ডাটা ডিলিট</h3><button class="btn-r" onclick="deleteAllRecharge()">🗑️ সব রিচার্জ ডিলিট</button><button class="btn-r" onclick="deleteAllDeposit()">🗑️ সব ডিপোজিট ডিলিট</button><button class="btn-r" onclick="deleteAllApproved()">🗑️ Approved History ডিলিট</button><button class="btn-r" onclick="deleteAllBanner()">🗑️ ব্যানার + প্রমো ডিলিট</button><button class="btn-r" onclick="deleteAllNotice()">🗑️ নোটিশ ডিলিট</button><button class="btn-r" onclick="deleteEverything()">💥 সবকিছু ডিলিট</button></div></div>
 </div>
-
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -145,8 +114,15 @@ function openMenu(){ document.getElementById('sidebar').classList.add('open'); d
 function closeMenu(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
 function goTab(id,btn){ tab(id,null); closeMenu(); document.querySelectorAll('.sideBtn').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
 function tab(id,btn){ ['dash','recharge','deposit','banner','notice','payment','settings','data'].forEach(x=>document.getElementById('t-'+x).classList.add('hidden')); document.getElementById('t-'+id).classList.remove('hidden'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
-async function googleLogin(){ try{ let p=new firebase.auth.GoogleAuthProvider(); let res=await auth.signInWithPopup(p); if(!isAdmin(res.user.email)){ document.getElementById('loginMsg').innerText="❌ এই Gmail Admin না!"; await auth.signOut(); return; } showMain(res.user);}catch(e){ document.getElementById('loginMsg').innerText="❌ "+e.message; } }
-function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML=`<img src="${u.photoURL||''}" style="width:32px;border-radius:50%">`; loadAll(); }
+// --- LOGIN FIX - Redirect, Popup না ---
+function googleLogin(){
+  let p = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithRedirect(p);
+}
+auth.getRedirectResult().then((res)=>{
+  if(res && res.user){ if(!isAdmin(res.user.email)){ document.getElementById('loginMsg').innerText="❌ এই Gmail Admin না!"; auth.signOut(); return; } showMain(res.user); }
+}).catch((e)=>{ document.getElementById('loginMsg').innerText="❌ "+e.message; });
+function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML='<img src="'+(u.photoURL||'')+'" style="width:32px;border-radius:50%">'; loadAll(); }
 function logout(){ auth.signOut().then(()=>location.reload()); }
 auth.onAuthStateChanged(u=>{ if(u && isAdmin(u.email)) showMain(u); });
 function updatePreview(){ let v=val('b1'); if(v) document.getElementById('bPreview').src=v; if(v) document.getElementById('previewBanner').src=v; }
@@ -158,4 +134,33 @@ async function loadAll(){
   if(promo.title) document.getElementById('previewPromo').innerText="🔥 "+promo.title;
   if(not.text) document.getElementById('previewNotice').innerText="📢 "+not.text;
   let q=(document.getElementById('searchRec').value||"").toLowerCase(); let h=""; let c=0;
-  for(let k in rec){ let r=rec[k]; if(q && !(r.number+"").includes(q)) continue; c++; h+=`<div class="item"><b
+  for(let k in rec){ let r=rec[k]; if(q && !(r.number+"").includes(q)) continue; c++; h+='<div class="item"><b>📱 '+r.number+' - '+r.amount+' ৳</b><br><small>'+(r.operator||'')+' | '+new Date(r.time||Date.now()).toLocaleString('bn-BD')+'</small><div class="row"><button class="btn-g" onclick="approveRec(\''+k+'\')">✅ Approve</button><button class="btn-r" onclick="rejectRec(\''+k+'\')">❌ Reject</button></div><button class="delBtn" onclick="deleteOne(\'recharges\',\''+k+'\')">🗑️ ডিলিট</button></div>'; }
+  document.getElementById('recList').innerHTML=h||"কোনো রিচার্জ নাই ✅"; document.getElementById('recCount').innerText=c;
+  h=""; for(let k in dep){ let d=dep[k]; h+='<div class="item"><b>💰 '+(d.name||'')+' - '+d.amount+' ৳</b><br><small>Trx: '+(d.trx||'')+' | '+(d.method||'')+'</small><div class="row"><button class="btn-g" onclick="approveDep(\''+k+'\')">✅ Approve</button><button class="btn-r" onclick="rejectDep(\''+k+'\')">❌ Reject</button></div><button class="delBtn" onclick="deleteOne(\'deposits\',\''+k+'\')">🗑️ ডিলিট</button></div>'; }
+  document.getElementById('depList').innerHTML=h||"কোনো ডিপোজিট নাই ✅";
+  document.getElementById('sShop').value=set.shop||""; document.getElementById('sBkash').value=set.bkash||""; document.getElementById('sNagad').value=set.nagad||""; document.getElementById('sRocket').value=set.rocket||""; document.getElementById('sWhatsapp').value=set.whatsapp||""; document.getElementById('sMinDep').value=set.minDep||""; document.getElementById('sMinRec').value=set.minRec||""; document.getElementById('sBonus').value=set.bonus||""; document.getElementById('sCharge').value=set.charge||""; document.getElementById('sStatus').value=set.status||"ON";
+  document.getElementById('b1').value=ban.b1||""; document.getElementById('b2').value=ban.b2||""; document.getElementById('b3').value=ban.b3||"";
+  document.getElementById('noticeText').value=not.text||""; document.getElementById('noticeOn').checked=not.on!==false;
+  document.getElementById('popupText').value=not.popup||""; document.getElementById('popupTitle').value=not.popupTitle||""; document.getElementById('popupOn').checked=not.popupOn||false;
+  document.getElementById('payBkash').value=pay.bkash||""; document.getElementById('payNagad').value=pay.nagad||""; document.getElementById('payRocket').value=pay.rocket||""; document.getElementById('payLink').value=pay.link||"";
+  document.getElementById('promoTitle').value=promo.title||""; document.getElementById('promoLink').value=promo.link||""; document.getElementById('promoColor').value=promo.color||""; document.getElementById('promoOn').checked=promo.on||false;
+}
+async function approveRec(k){ let d=(await db.ref('recharges/'+k).get()).val(); await db.ref('approvedRecharge').push(d); await db.ref('recharges/'+k).remove(); alert("✅ Approve!"); loadAll(); }
+async function rejectRec(k){ await db.ref('recharges/'+k).remove(); loadAll(); }
+async function approveDep(k){ let d=(await db.ref('deposits/'+k).get()).val(); await db.ref('approvedDeposit').push(d); await db.ref('deposits/'+k).remove(); alert("✅ Approve!"); loadAll(); }
+async function rejectDep(k){ await db.ref('deposits/'+k).remove(); loadAll(); }
+async function deleteOne(path,k){ if(!confirm("ডিলিট করবেন?")) return; await db.ref(path+'/'+k).remove(); loadAll(); }
+async function deleteAllRecharge(){ if(!confirm("সব রিচার্জ ডিলিট?")) return; await db.ref('recharges').remove(); loadAll(); }
+async function deleteAllDeposit(){ if(!confirm("সব ডিপোজিট ডিলিট?")) return; await db.ref('deposits').remove(); loadAll(); }
+async function deleteAllApproved(){ if(!confirm("History ডিলিট?")) return; await db.ref('approvedRecharge').remove(); await db.ref('approvedDeposit').remove(); loadAll(); }
+async function deleteAllBanner(){ if(!confirm("ব্যানার ডিলিট?")) return; await db.ref('banner').remove(); await db.ref('promo').remove(); loadAll(); }
+async function deleteAllNotice(){ if(!confirm("নোটিশ ডিলিট?")) return; await db.ref('notice').remove(); loadAll(); }
+async function deleteEverything(){ if(!confirm("সবকিছু ডিলিট?")) return; await db.ref('/').remove(); location.reload(); }
+async function saveSettings(){ await db.ref('settings').set({shop:val('sShop'),bkash:val('sBkash'),nagad:val('sNagad'),rocket:val('sRocket'),whatsapp:val('sWhatsapp'),minDep:val('sMinDep'),minRec:val('sMinRec'),bonus:val('sBonus'),charge:val('sCharge'),status:val('sStatus')}); document.getElementById('setMsg').innerText="✅ Save হইছে!"; }
+async function saveBanner(){ await db.ref('banner').set({b1:val('b1'),b2:val('b2'),b3:val('b3')}); document.getElementById('bannerMsg').innerText="✅ ব্যানার Save!"; loadAll(); }
+async function savePromo(){ await db.ref('promo').set({title:val('promoTitle'),link:val('promoLink'),color:val('promoColor'),on:document.getElementById('promoOn').checked}); document.getElementById('promoMsg').innerText="✅ প্রমো Save!"; loadAll(); }
+async function saveNotice(){ await db.ref('notice').update({text:val('noticeText'),on:document.getElementById('noticeOn').checked}); alert("✅ নোটিশ Save!"); loadAll(); }
+async function savePopup(){ await db.ref('notice').update({popup:val('popupText'),popupTitle:val('popupTitle'),popupOn:document.getElementById('popupOn').checked}); alert("✅ পপআপ Save!"); }
+async function savePayment(){ await db.ref('payment').set({bkash:val('payBkash'),nagad:val('payNagad'),rocket:val('payRocket'),link:val('payLink')}); alert("✅ Save!"); }
+function val(id){ return document.getElementById(id).value.trim(); }
+</script></body></html>
