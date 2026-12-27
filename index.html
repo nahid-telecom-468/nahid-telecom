@@ -259,6 +259,7 @@ document.getElementById(x).classList.add('hidden');
 });
 document.getElementById(id).classList.remove('hidden');
  if(id=='rechPage'){setTimeout(autoOp,100)}
+ function autoOp(){var n=document.getElementById('rNum').value;var l=document.getElementById('opLogo');var s=document.getElementById('rOp');if(!l)return;if(n.startsWith('013')||n.startsWith('017')){l.innerText='GP';l.style.background='#00a99d';s.value='Grameenphone'}else if(n.startsWith('018')){l.innerText='Robi';l.style.background='#e91e63';s.value='Robi'}else if(n.startsWith('019')||n.startsWith('014')){l.innerText='BL';l.style.background='#ff6f00';s.value='Banglalink'}else if(n.startsWith('016')){l.innerText='Airtel';l.style.background='#e40000';s.value='Airtel'}else if(n.startsWith('015')){l.innerText='TT';l.style.background='#00b140';s.value='Teletalk'}}
 }
 function toggleBal(){
 showBal = !showBal;
