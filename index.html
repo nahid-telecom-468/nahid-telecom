@@ -484,7 +484,11 @@ else{ prompt('লিংক কপি করেন',txt); }
 var saved = localStorage.getItem('nahid_user');
 if(saved){ me = saved; loadUser(); }
 else{ document.getElementById('bottomNav').style.display='none'; }
+
+ 
+  <script>
 function doSignup(){
+alert('SignUp বাটন কাজ করতেছে');
 var n=document.getElementById('aName').value.trim();
 var m=document.getElementById('aNum').value.trim();
 var p=document.getElementById('aPass').value;
@@ -502,6 +506,7 @@ location.reload();
 });
 }
 function doLogin(){
+alert('Login বাটন কাজ করতেছে');
 var m=document.getElementById('aNum').value.trim();
 var p=document.getElementById('aPass').value;
 if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন');return}
@@ -513,6 +518,6 @@ alert('Login হয়ে গেছে! স্বাগতম '+s.val().name);
 location.reload();
 });
 }
- <script>
+</script>
 </body>
 </html>
