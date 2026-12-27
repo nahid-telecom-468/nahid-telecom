@@ -220,14 +220,14 @@ input,select { width:100%; padding:12px; margin:7px 0; border:1px solid #ddd; bo
 <button class="btn" style="background:#e11d48;margin-top:10px" onclick="doLogout()">Logout</button>
 <button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">Back</button>
 </div>
-
 <div class="nav" id="bottomNav">
-<div onclick="showPage('homePage')">Home</div>
-<div onclick="openRecharge('Recharge')">Recharge</div>
-<div onclick="showPage('shopPage');renderShop('All')">Shop</div>
-<div onclick="showPage('histPage')">History</div>
-<div onclick="showPage('menuPage')">Menu</div>
-</div><script>
+<div onclick="showPage('homePage')" style="color:#16a34a">🏠<small>Home</small></div>
+<div onclick="openRecharge('Recharge')">📱<small>Recharge</small></div>
+<div onclick="showPage('shopPage');renderShop('All')">🛒<small>Shop</small></div>
+<div onclick="showPage('histPage')">📖<small>History</small></div>
+<div onclick="showPage('menuPage')">☰<small>Menu</small></div>
+</div>
+<script>
 const firebaseConfig = {
 apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4",
 authDomain: "my-telecom-8da12.firebaseapp.com",
