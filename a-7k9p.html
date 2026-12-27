@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAHID TELECOM - Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#0f1115;color:#fff;padding-bottom:80px}
+.top{background:#111827;padding:12px 15px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:99}
+.back{font-size:22px;background:#222;padding:5px 12px;border-radius:10px;cursor:pointer}
+.logo{font-weight:900;font-size:18px}.logo span{color:#00e676}
+.noti{background:#ff1744;padding:9px 12px;font-size:13px;white-space:nowrap;overflow:hidden}
+.card{background:#1c2230;margin:12px;border-radius:14px;padding:14px}
+h3{margin:0 0 10px}input,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#111827;color:#fff}
+button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;cursor:pointer;margin:5px 0}
+.btn-g{background:#00c853}.btn-b{background:#2962ff;color:#fff}.btn-r{background:#ff1744;color:#fff}.btn-y{background:#ffab00}
+.row{display:flex;gap:8px}.row button{flex:1}
+.item{background:#111827;padding:12px;border-radius:12px;margin:8px 0;border-left:4px solid #00e676}
+.item small{color:#aaa}.tabs{display:flex;gap:8px;overflow:auto;padding:10px 12px}.tabs button{width:auto;padding:10px 16px;background:#222;color:#fff;white-space:nowrap}.tabs button.on{background:#00c853;color:#000}
+.stat{display:flex;gap:10px}.stat div{flex:1;background:#111827;padding:12px;border-radius:12px;text-align:center}.stat b{font-size:20px;color:#00e676}
+.badge{background:#ff1744;color:#fff;font-size:11px;padding:2px 7px;border-radius:20px}
+.hidden{display:none}
+</style></head><body>
+
+<div class="noti">🔔 <b>LIVE</b> - <span id="topNoti">নতুন অর্ডার চেক করুন...</span> <span class="badge" id="countBadge">0 নতুন</span></div>
+<div class="top"><div class="back" onclick="goBack()">←</div><div class="logo">NAHID <span>TELECOM</span> • ADMIN</div><div style="margin-left:auto" id="adminInfo"></div></div>
+
+<div id="loginBox" class="card" style="text-align:center;padding:25px 15px">
+<h2>🔐 Admin Login</h2><p style="color:#aaa">শুধু Admin Gmail দিয়ে ঢোকা যাবে</p>
+<button class="btn-g" onclick="googleLogin()">📧 Gmail দিয়ে Login করুন</button>
+<p id="loginMsg" style="color:#ff5252"></p>
+<p style="font-size:12px;color:#666">Allowed: nahidmdhasanaz@gmail.com</p>
+</div>
+
+<div id="main" class="hidden">
+<div class="tabs">
+<button class="on" onclick="tab('dash',this)">📊 ড্যাশবোর্ড</button>
+<button onclick="tab('recharge',this)">📱 রিচার্জ</button>
+<button onclick="tab('deposit',this)">💰 ডিপোজিট</button>
+<button onclick="tab('banner',this)">🖼️ ব্যানার</button>
+<button onclick="tab('notice',this)">📢 নোটিশ</button>
+<button onclick="tab('payment',this)">💳 পেমেন্ট লিংক</button>
+<button onclick="tab('settings',this)">⚙️ সেটিংস</button>
+</div>
+
+<div id="t-dash"><div class="card"><div class="stat"><div><small>রিচার্জ</small><br><b id="sRec">0</b></div><div><small>ডিপোজিট</small><br><b id="sDep">0</b></div><div><small>পেন্ডিং</small><br><b id="sPen" style="color:#ff5252">0</b></div></div></div>
+<div class="card"><h3>🔥 দ্রুত কাজ</h3><div class="row"><button class="btn-b" onclick="tab('recharge',null)">রিচার্জ দেখুন</button><button class="btn-y" onclick="tab('deposit',null)">ডিপোজিট দেখুন</button></div><button onclick="loadAll()">🔄 Refresh</button></div></div>
+
+<div id="t-recharge" class="hidden"><div class="card"><h3>📱 রিচার্জ মেনু - <span id="recCount">0</span> টা</h3><input id="searchRec" placeholder="🔍 নাম্বার দিয়ে খুঁজুন..." oninput="loadAll()"><div id="recList"></div></div></div>
+<div id="t-deposit" class="hidden"><div class="card"><h3>💰 ডিপোজিট</h3><div id="depList"></div></div></div>
+<div id="t-banner" class="hidden"><div class="card"><h3>🖼️ ব্যানার সেটিংস</h3><input id="b1" placeholder="ব্যানার ১ - ছবির লিংক"><input id="b2" placeholder="ব্যানার ২ - ছবির লিংক"><input id="b3" placeholder="ব্যানার ৩ - ছবির লিংক"><button class="btn-g" onclick="saveBanner()">💾 ব্যানার Save</button><p id="bannerMsg"></p></div></div>
+<div id="t-notice" class="hidden"><div class="card"><h3>📢 নোটিশ বার</h3><textarea id="noticeText" rows="3" placeholder="যেমন: আজ ১০% বোনাস..."></textarea><label><input type="checkbox" id="noticeOn" style="width:auto"> নোটিশ চালু</label><button class="btn-g" onclick="saveNotice()">💾 নোটিশ Save</button></div><div class="card"><h3>📣 পপআপ নোটিশ</h3><textarea id="popupText" rows="2" placeholder="অ্যাপ খুললেই দেখাবে..."></textarea><button class="btn-b" onclick="savePopup()">পপআপ Save</button></div></div>
+<div id="t-payment" class="hidden"><div class="card"><h3>💳 পেমেন্ট লিংক</h3><input id="payBkash" placeholder="বিকাশ পেমেন্ট লিংক"><input id="payNagad" placeholder="নগদ পেমেন্ট লিংক"><input id="payRocket" placeholder="রকেট পেমেন্ট লিংক"><input id="payLink" placeholder="অন্য পেমেন্ট লিংক"><button class="btn-g" onclick="savePayment()">💾 পেমেন্ট লিংক Save</button></div><div class="card"><h3>🔗 কাস্টম লিংক</h3><input id="customLinkTitle" placeholder="নাম - যেমন: WhatsApp"><input id="customLinkUrl" placeholder="লিংক - https://..."><button class="btn-b" onclick="addCustomLink()">+ লিংক যোগ করুন</button></div></div>
+<div id="t-settings" class="hidden"><div class="card"><h3>⚙️ সেটিংস - ১০টা</h3><input id="sShop" placeholder="১. দোকানের নাম"><input id="sBkash" placeholder="২. বিকাশ নাম্বার"><input id="sNagad" placeholder="৩. নগদ নাম্বার"><input id="sRocket" placeholder="৪. রকেট নাম্বার"><input id="sWhatsapp" placeholder="৫. WhatsApp নাম্বার"><input id="sMinDep" placeholder="৬. সর্বনিম্ন ডিপোজিট"><input id="sMinRec" placeholder="৭. সর্বনিম্ন রিচার্জ"><input id="sBonus" placeholder="৮. বোনাস %"><input id="sCharge" placeholder="৯. চার্জ ৳"><input id="sStatus" placeholder="১০. সাইট স্ট্যাটাস ON/OFF"><button class="btn-g" onclick="saveSettings()">💾 সব সেটিংস Save</button><p id="setMsg"></p></div><div class="card"><button class="btn-r" onclick="logout()">🚪 Logout</button></div></div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4",
+  authDomain: "my-telecom-8da12.firebaseapp.com",
+  databaseURL: "https://my-telecom-8da12-default-rtdb.firebaseio.com",
+  projectId: "my-telecom-8da12",
+  storageBucket: "my-telecom-8da12.firebasestorage.app",
+  messagingSenderId: "474795326124",
+  appId: "1:474795326124:web:9d80d760e4a495a8683d09",
+  measurementId: "G-GR3TFN1B99"
+};
+const ADMIN_EMAIL = "nahidmdhasanaz@gmail.com";
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(); const db = firebase.database();
+function goBack(){ if(history.length>1) history.back(); else tab('dash',null); }
+function tab(id,btn){ ['dash','recharge','deposit','banner','notice','payment','settings'].forEach(x=>document.getElementById('t-'+x).classList.add('hidden')); document.getElementById('t-'+id).classList.remove('hidden'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
+async function googleLogin(){ try{ let p=new firebase.auth.GoogleAuthProvider(); let res=await auth.signInWithPopup(p); let email=res.user.email; if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){ document.getElementById('loginMsg').innerText="❌ এই Gmail Admin না! "+email; await auth.signOut(); return; } showMain(res.user);}catch(e){ document.getElementById('loginMsg').innerText="❌ "+e.message; } }
+function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML=`<img src="${u.photoURL||''}" style="width:32px;border-radius:50%">`; loadAll(); }
+function logout(){ auth.signOut().then(()=>location.reload()); }
+auth.onAuthStateChanged(u=>{ if(u && u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()) showMain(u); });
+async function loadAll(){
+  let rec=(await db.ref('recharges').get()).val()||{}; let dep=(await db.ref('deposits').get()).val()||{}; let set=(await db.ref('settings').get()).val()||{}; let ban=(await db.ref('banner').get()).val()||{}; let not=(await db.ref('notice').get()).val()||{}; let pay=(await db.ref('payment').get()).val()||{};
+  let pen=Object.keys(rec).length+Object.keys(dep).length;
+  document.getElementById('sRec').innerText=Object.keys(rec).length; document.getElementById('sDep').innerText=Object.keys(dep).length; document.getElementById('sPen').innerText=pen; document.getElementById('countBadge').innerText=pen+" নতুন"; document.getElementById('topNoti').innerText=not.text||"নতুন অর্ডার চেক করুন...";
+  let q=(document.getElementById('searchRec').value||"").toLowerCase(); let h=""; let c=0;
+  for(let k in rec){ let r=rec[k]; if(q && !(r.number+"").includes(q)) continue; c++; h+=`<div class="item"><b>📱 ${r.number} - ${r.amount} ৳</b><br><small>${r.operator||''} | ${new Date(r.time||Date.now()).toLocaleString('bn-BD')}</small><div class="row"><button class="btn-g" onclick="approveRec('${k}')">✅ Approve</button><button class="btn-r" onclick="rejectRec('${k}')">❌ Reject</button></div></div>`; }
+  document.getElementById('recList').innerHTML=h||"কোনো রিচার্জ নাই ✅"; document.getElementById('recCount').innerText=c;
+  h=""; for(let k in dep){ let d=dep[k]; h+=`<div class="item"><b>💰 ${d.name||''} - ${d.amount} ৳</b><br><small>Trx: ${d.trx||''} | ${d.method||''} | ${d.number||''}</small><div class="row"><button class="btn-g" onclick="approveDep('${k}')">✅ Approve</button><button class="btn-r" onclick="rejectDep('${k}')">❌ Reject</button></div></div>`; }
+  document.getElementById('depList').innerHTML=h||"কোনো ডিপোজিট নাই ✅";
+  document.getElementById('sShop').value=set.shop||""; document.getElementById('sBkash').value=set.bkash||""; document.getElementById('sNagad').value=set.nagad||""; document.getElementById('sRocket').value=set.rocket||""; document.getElementById('sWhatsapp').value=set.whatsapp||""; document.getElementById('sMinDep').value=set.minDep||""; document.getElementById('sMinRec').value=set.minRec||""; document.getElementById('sBonus').value=set.bonus||""; document.getElementById('sCharge').value=set.charge||""; document.getElementById('sStatus').value=set.status||"ON";
+  document.getElementById('b1').value=ban.b1||""; document.getElementById('b2').value=ban.b2||""; document.getElementById('b3').value=ban.b3||"";
+  document.getElementById('noticeText').value=not.text||""; document.getElementById('noticeOn').checked=not.on!==false; document.getElementById('popupText').value=not.popup||"";
+  document.getElementById('payBkash').value=pay.bkash||""; document.getElementById('payNagad').value=pay.nagad||""; document.getElementById('payRocket').value=pay.rocket||""; document.getElementById('payLink').value=pay.link||"";
+}
+async function approveRec(k){ let d=(await db.ref('recharges/'+k).get()).val(); await db.ref('approvedRecharge').push(d); await db.ref('recharges/'+k).remove(); alert("✅ রিচার্জ Approve!"); loadAll(); }
+async function rejectRec(k){ await db.ref('recharges/'+k).remove(); loadAll(); }
+async function approveDep(k){ let d=(await db.ref('deposits/'+k).get()).val(); await db.ref('approvedDeposit').push(d); await db.ref('deposits/'+k).remove(); alert("✅ ডিপোজিট Approve!"); loadAll(); }
+async function rejectDep(k){ await db.ref('deposits/'+k).remove(); loadAll(); }
+async function saveSettings(){ await db.ref('settings').set({shop:val('sShop'),bkash:val('sBkash'),nagad:val('sNagad'),rocket:val('sRocket'),whatsapp:val('sWhatsapp'),minDep:val('sMinDep'),minRec:val('sMinRec'),bonus:val('sBonus'),charge:val('sCharge'),status:val('sStatus')}); document.getElementById('setMsg').innerText="✅ সেটিংস Save হইছে!"; }
+async function saveBanner(){ await db.ref('banner').set({b1:val('b1'),b2:val('b2'),b3:val('b3')}); document.getElementById('bannerMsg').innerText="✅ ব্যানার Save!"; }
+async function saveNotice(){ await db.ref('notice').update({text:val('noticeText'),on:document.getElementById('noticeOn').checked}); alert("✅ নোটিশ Save!"); }
+async function savePopup(){ await db.ref('notice').update({popup:val('popupText')}); alert("✅ পপআপ Save!"); }
+async function savePayment(){ await db.ref('payment').set({bkash:val('payBkash'),nagad:val('payNagad'),rocket:val('payRocket'),link:val('payLink')}); alert("✅ পেমেন্ট লিংক Save!"); }
+async function addCustomLink(){ let t=val('customLinkTitle'),u=val('customLinkUrl'); if(!t||!u) return alert("নাম + লিংক দেন"); await db.ref('customLinks').push({title:t,url:u}); alert("✅ লিংক যোগ হইছে!"); }
+function val(id){ return document.getElementById(id).value.trim(); }
+</script></body></html>
