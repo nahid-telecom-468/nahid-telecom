@@ -11,7 +11,7 @@
 body { margin:0; background:#f2f2f2; padding-bottom:80px }
 .top { background:#fff; padding:12px; display:flex; align-items:center; gap:10px }
 .top b { color:#0aa }
-.top small { display:block; color:#333 }
+.top small { display:block; color:#333 
 .top .sp { flex:1 }
 .icon { font-size:22px; cursor:pointer }
 .cardBox { display:flex; overflow-x:auto; padding:12px; gap:12px }
@@ -52,10 +52,10 @@ input,select { width:100%; padding:12px; margin:7px 0; border:1px solid #ddd; bo
 <input id="aPass" type="password" placeholder="Password">
  <input id="aPass2" type="password" placeholder="Confirm Password (আবার পাসওয়ার্ড দিন)" style="display:none">
 <p style="text-align:right"><span style="color:#1a6a1a" onclick="alert('Admin কে বলেন: 01327710004')">Forgot password/pin ?</span></p>
-<button id="loginBtn" class="btn" style="background:#1a6a1a;margin-top:10px" onclick="doLogin()">Login</button>
+<button id="loginBtn" class="btn" style="background:#1a6a1a" onclick="var m=document.getElementById('aNum').value;var p=document.getElementById('aPass').value;if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন')}else if(!p){alert('পাসওয়ার্ড দেন')}else{localStorage.setItem('nahid_user',m);document.getElementById('authPage').style.display='none';document.getElementById('homePage').style.display='block';alert('Login হয়ে গেছে! স্বাগতম')}">Login</button>
 <p id="newUserTxt" style="text-align:center">New User ? <b style="color:#1a6a1a" onclick="document.getElementById('aName').style.display='block';document.getElementById('aPass').placeholder='New Password';document.getElementById('aPass2').style.display='block';document.getElementById('signupBtn').style.display='block';document.getElementById('loginBtn').style.display='none';document.getElementById('newUserTxt').style.display='none'">Sign Up</b></p>
 <div id="signupBtn" style="display:none">
-<button class="btn" style="background:#1e88e5" onclick="doSignup()">Sign Up করুন</button>
+<button id="signupBtn" style="display:none;background:#1e88e5" onclick="var n=document.getElementById('aName').value.trim();var m=document.getElementById('aNum').value;var p=document.getElementById('aPass').value;var p2=document.getElementById('aPass2').value;if(!n){alert('আপনার নাম দেন')}else if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন')}else if(p.length<4){alert('পাসওয়ার্ড কমপক্ষে ৪ ডিজিট দেন')}else if(p!==p2){alert('২টা পাসওয়ার্ড মিলতেছে না!')}else{localStorage.setItem('nahid_user',m);localStorage.setItem('nt_name',n);document.getElementById('authPage').style.display='none';document.getElementById('homePage').style.display='block';alert('Sign Up হয়ে গেছে! স্বাগতম '+n)}">Sign Up করুন</button>
 <button class="btn" style="background:#888;margin-top:8px" onclick="document.getElementById('aName').style.display='none';document.getElementById('aPass2').style.display='none';document.getElementById('signupBtn').style.display='none';document.getElementById('loginBtn').style.display='block';document.getElementById('newUserTxt').style.display='block'">Back to Login</button>
 </div>
 <p id="aMsg" style="text-align:center;color:red"></p>
