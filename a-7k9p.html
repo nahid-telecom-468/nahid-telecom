@@ -100,47 +100,46 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4",
-  authDomain: "my-telecom-8da12.firebaseapp.com",
-  databaseURL: "https://my-telecom-8da12-default-rtdb.firebaseio.com",
-  projectId: "my-telecom-8da12",
-  storageBucket: "my-telecom-8da12.firebasestorage.app",
-  messagingSenderId: "474795326124",
-  appId: "1:474795326124:web:9d80d760e4a495a8683d09",
-  measurementId: "G-GR3TFN1B99"
-};
-const ADMIN_EMAILS = ["nahidmdhasanaz@gmail.com"];
+// PIN আগে - Firebase না চললেও PIN চলবে
 const ADMIN_PIN = "4680";
-function isAdmin(e){ return ADMIN_EMAILS.includes(e.toLowerCase()); }
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth(); const db = firebase.database();
+const ADMIN_EMAILS = ["nahidmdhasanaz@gmail.com"];
+function isAdmin(e){ return e && ADMIN_EMAILS.includes(e.toLowerCase()); }
+function showMsg(t){ var m=document.getElementById('loginMsg'); if(m) m.innerText=t; }
+function pinLogin(){
+  var pin = document.getElementById('adminPin').value.trim();
+  if(pin === ADMIN_PIN){ localStorage.setItem('nahid_admin','yes'); showMain({email:'pin-view'}); }
+  else showMsg("❌ ভুল PIN!");
+}
+function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML='<div style="width:32px;height:32px;background:#00e676;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#000">N</div>'; loadAll(); }
 function openMenu(){ document.getElementById('sidebar').classList.add('open'); document.getElementById('overlay').classList.add('show'); }
 function closeMenu(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
 function goTab(id,btn){ tab(id,null); closeMenu(); document.querySelectorAll('.sideBtn').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
 function tab(id,btn){ ['dash','recharge','deposit','banner','notice','payment','settings','data'].forEach(x=>document.getElementById('t-'+x).classList.add('hidden')); document.getElementById('t-'+id).classList.remove('hidden'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
+function val(id){ return document.getElementById(id).value.trim(); }
+function updatePreview(){ let v=val('b1'); if(v) document.getElementById('bPreview').src=v; if(v) document.getElementById('previewBanner').src=v; }
+// Firebase - আলাদা try/catch এ, যাতে আটকাইলে বাটন না মরে
+let auth=null, db=null;
+try{
+const firebaseConfig = { apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4", authDomain: "my-telecom-8da12.firebaseapp.com", databaseURL: "https://my-telecom-8da12-default-rtdb.firebaseio.com", projectId: "my-telecom-8da12", storageBucket: "my-telecom-8da12.firebasestorage.app", messagingSenderId: "474795326124", appId: "1:474795326124:web:9d80d760e4a495a8683d09", measurementId: "G-GR3TFN1B99" };
+if(typeof firebase !== 'undefined'){ firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.database(); auth.onAuthStateChanged(u=>{ if(u && isAdmin(u.email)) showMain(u); }); }
+else { showMsg("❌ Firebase লোড হয় নাই - নেট চেক করে Refresh দেন"); }
+}catch(e){ showMsg("❌ Firebase Error: "+e.message); }
 async function emailLogin(){
   let email = document.getElementById('loginEmail').value.trim();
   let pass = document.getElementById('loginPass').value.trim();
-  if(!email || !pass){ document.getElementById('loginMsg').innerText="❌ Email + Password ২টাই দেন"; return; }
+  if(!email || !pass){ showMsg("❌ Email + Password ২টাই দেন"); return; }
+  if(!auth){ showMsg("❌ Firebase লোড হয় নাই - Refresh দেন"); return; }
   try{
     let res = await auth.signInWithEmailAndPassword(email, pass);
-    if(!isAdmin(res.user.email)){ document.getElementById('loginMsg').innerText="❌ এই Email Admin না!"; await auth.signOut(); return; }
+    if(!isAdmin(res.user.email)){ showMsg("❌ এই Email Admin না!"); await auth.signOut(); return; }
     localStorage.removeItem('nahid_admin');
     showMain(res.user);
-  }catch(e){ document.getElementById('loginMsg').innerText="❌ "+e.message; }
-}
-function pinLogin(){
-  let pin = document.getElementById('adminPin').value.trim();
-  if(pin === ADMIN_PIN){ localStorage.setItem('nahid_admin','yes'); showMain({photoURL:'', email:'pin-view'}); }
-  else document.getElementById('loginMsg').innerText="❌ ভুল PIN!";
+  }catch(e){ showMsg("❌ "+e.message); }
 }
 if(localStorage.getItem('nahid_admin')==='yes'){ setTimeout(()=>{ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); loadAll(); },300); }
-function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML='<div style="width:32px;height:32px;background:#00e676;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#000">N</div>'; loadAll(); }
-function logout(){ localStorage.removeItem('nahid_admin'); auth.signOut().then(()=>location.reload()); }
-auth.onAuthStateChanged(u=>{ if(u && isAdmin(u.email)) showMain(u); });
-function updatePreview(){ let v=val('b1'); if(v) document.getElementById('bPreview').src=v; if(v) document.getElementById('previewBanner').src=v; }
+function logout(){ try{ localStorage.removeItem('nahid_admin'); if(auth) auth.signOut(); }catch(e){} location.reload(); }
 async function loadAll(){
+  if(!db) return;
   try{
   let rec=(await db.ref('recharges').get()).val()||{}; let dep=(await db.ref('deposits').get()).val()||{}; let set=(await db.ref('settings').get()).val()||{}; let ban=(await db.ref('banner').get()).val()||{}; let not=(await db.ref('notice').get()).val()||{}; let pay=(await db.ref('payment').get()).val()||{}; let promo=(await db.ref('promo').get()).val()||{};
   let pen=Object.keys(rec).length+Object.keys(dep).length;
@@ -157,4 +156,25 @@ async function loadAll(){
   document.getElementById('b1').value=ban.b1||""; document.getElementById('b2').value=ban.b2||""; document.getElementById('b3').value=ban.b3||"";
   document.getElementById('noticeText').value=not.text||""; document.getElementById('noticeOn').checked=not.on!==false;
   document.getElementById('popupText').value=not.popup||""; document.getElementById('popupTitle').value=not.popupTitle||""; document.getElementById('popupOn').checked=not.popupOn||false;
-  document.getElementById('payBkash').value=pay.bkash||""; document.getElementById('payNagad').value=pay.nagad||""; document.getElementById('payRocket').value=pay.rocket||""; document.getElementBy
+  document.getElementById('payBkash').value=pay.bkash||""; document.getElementById('payNagad').value=pay.nagad||""; document.getElementById('payRocket').value=pay.rocket||""; document.getElementById('payLink').value=pay.link||"";
+  document.getElementById('promoTitle').value=promo.title||""; document.getElementById('promoLink').value=promo.link||""; document.getElementById('promoColor').value=promo.color||""; document.getElementById('promoOn').checked=promo.on||false;
+  }catch(e){ console.log(e); }
+}
+async function approveRec(k){ try{ let d=(await db.ref('recharges/'+k).get()).val(); await db.ref('approvedRecharge').push(d); await db.ref('recharges/'+k).remove(); alert("✅ Approve!"); loadAll(); }catch(e){ alert("❌ Permission নাই - Email+Password দিয়ে Login করেন"); } }
+async function rejectRec(k){ try{ await db.ref('recharges/'+k).remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function approveDep(k){ try{ let d=(await db.ref('deposits/'+k).get()).val(); await db.ref('approvedDeposit').push(d); await db.ref('deposits/'+k).remove(); alert("✅ Approve!"); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function rejectDep(k){ try{ await db.ref('deposits/'+k).remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function deleteOne(path,k){ if(!confirm("ডিলিট করবেন?")) return; try{ await db.ref(path+'/'+k).remove(); loadAll(); }catch(e){ alert("❌ Permission নাই - Email+Password দিয়ে Login করেন"); } }
+async function deleteAllRecharge(){ if(!confirm("সব রিচার্জ ডিলিট?")) return; try{ await db.ref('recharges').remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function deleteAllDeposit(){ if(!confirm("সব ডিপোজিট ডিলিট?")) return; try{ await db.ref('deposits').remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function deleteAllApproved(){ if(!confirm("History ডিলিট?")) return; try{ await db.ref('approvedRecharge').remove(); await db.ref('approvedDeposit').remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function deleteAllBanner(){ if(!confirm("ব্যানার ডিলিট?")) return; try{ await db.ref('banner').remove(); await db.ref('promo').remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function deleteAllNotice(){ if(!confirm("নোটিশ ডিলিট?")) return; try{ await db.ref('notice').remove(); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function deleteEverything(){ if(!confirm("সবকিছু ডিলিট?")) return; try{ await db.ref('/').remove(); location.reload(); }catch(e){ alert("❌ Permission নাই"); } }
+async function saveSettings(){ try{ await db.ref('settings').set({shop:val('sShop'),bkash:val('sBkash'),nagad:val('sNagad'),rocket:val('sRocket'),whatsapp:val('sWhatsapp'),minDep:val('sMinDep'),minRec:val('sMinRec'),bonus:val('sBonus'),charge:val('sCharge'),status:val('sStatus')}); document.getElementById('setMsg').innerText="✅ Save হইছে!"; }catch(e){ alert("❌ Save হয় নাই - Email+Password দিয়ে Login করেন। PIN দিয়ে Save হবে না।"); } }
+async function saveBanner(){ try{ await db.ref('banner').set({b1:val('b1'),b2:val('b2'),b3:val('b3')}); document.getElementById('bannerMsg').innerText="✅ ব্যানার Save!"; loadAll(); }catch(e){ alert("❌ Permission নাই - Email+Password দিয়ে Login করেন"); } }
+async function savePromo(){ try{ await db.ref('promo').set({title:val('promoTitle'),link:val('promoLink'),color:val('promoColor'),on:document.getElementById('promoOn').checked}); document.getElementById('promoMsg').innerText="✅ প্রমো Save!"; loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function saveNotice(){ try{ await db.ref('notice').update({text:val('noticeText'),on:document.getElementById('noticeOn').checked}); alert("✅ নোটিশ Save!"); loadAll(); }catch(e){ alert("❌ Permission নাই"); } }
+async function savePopup(){ try{ await db.ref('notice').update({popup:val('popupText'),popupTitle:val('popupTitle'),popupOn:document.getElementById('popupOn').checked}); alert("✅ পপআপ Save!"); }catch(e){ alert("❌ Permission নাই"); } }
+async function savePayment(){ try{ await db.ref('payment').set({bkash:val('payBkash'),nagad:val('payNagad'),rocket:val('payRocket'),link:val('payLink')}); alert("✅ Save!"); }catch(e){ alert("❌ Permission নাই"); } }
+</script></body></html>
