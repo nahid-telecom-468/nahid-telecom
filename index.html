@@ -488,7 +488,6 @@ else{ document.getElementById('bottomNav').style.display='none'; }
  </script>
   <script>
 function doSignup(){
-alert('SignUp বাটন কাজ করতেছে');
 var n=document.getElementById('aName').value.trim();
 var m=document.getElementById('aNum').value.trim();
 var p=document.getElementById('aPass').value;
@@ -497,26 +496,27 @@ if(!n){alert('আপনার নাম দেন');return}
 if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন');return}
 if(p.length<4){alert('পাসওয়ার্ড কমপক্ষে ৪ ডিজিট দেন');return}
 if(p!==p2){alert('২টা পাসওয়ার্ড মিলতেছে না!');return}
-db.ref('users/'+m).once('value',function(s){
-if(s.exists()){alert('এই নাম্বারে একাউন্ট আছে! Login করেন');return}
-db.ref('users/'+m).set({name:n,password:p,balance:0});
+var u=JSON.parse(localStorage.getItem('nt_users')||'{}');
+if(u[m]){alert('এই নাম্বারে একাউন্ট আছে! Login করেন');return}
+u[m]={name:n,pass:p};
+localStorage.setItem('nt_users',JSON.stringify(u));
 localStorage.setItem('nahid_user',m);
+document.getElementById('authPage').style.display='none';
+document.getElementById('homePage').style.display='block';
 alert('Sign Up হয়ে গেছে! স্বাগতম '+n);
-location.reload();
-});
 }
 function doLogin(){
-alert('Login বাটন কাজ করতেছে');
 var m=document.getElementById('aNum').value.trim();
 var p=document.getElementById('aPass').value;
 if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন');return}
-db.ref('users/'+m).once('value',function(s){
-if(!s.exists()){alert('এই নাম্বারে একাউন্ট নাই! Sign Up করেন');return}
-if(s.val().password!==p){alert('ভুল পাসওয়ার্ড!');return}
+var u=JSON.parse(localStorage.getItem('nt_users')||'{}');
+if(!u[m]){alert('এই নাম্বারে একাউন্ট নাই! Sign Up করেন');return}
+if(u[m].pass!==p){alert('ভুল পাসওয়ার্ড!');return}
 localStorage.setItem('nahid_user',m);
-alert('Login হয়ে গেছে! স্বাগতম '+s.val().name);
-location.reload();
-});
+document.getElementById('authPage').style.display='none';
+document.getElementById('homePage').style.display='block';
+alert('Login হয়ে গেছে! স্বাগতম '+u[m].name);
+}
 }
 </script>
 </body>
