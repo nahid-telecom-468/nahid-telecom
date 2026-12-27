@@ -320,7 +320,7 @@ loadHist();
 renderShop('All');
 }
 function loadHist(){
-db.ref('deposits').orderByChild('phone').equalTo(me).on('value',s=>{
+db.ref('deposits').orderByChild('phone').equalTo(me).on('value,s=>{
 var h = '';
 s.forEach(c=>{
 var d = c.val();
