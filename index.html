@@ -332,4 +332,138 @@ alert('Deposit Request পাঠানো হইছে!');
 showPage('homePage');
 });
 }
-function
+function goTransfer(t){
+curTr = t;
+document.getElementById('trType').innerText = t;
+showPage('trPage');
+}
+function sendTransfer(){
+var to = document.getElementById('tTo').value.trim();
+var amt = Number(document.getElementById('tAmt').value);
+var pin = document.getElementById('tPin').value;
+if(!to||!amt) return alert('নাম্বার + Amount দেন');
+if(pin!=meData.password) return alert('PIN ভুল');
+var key = curTr=='Main'?'balance':'drive';
+if((meData[key]||0)<amt) return alert('ব্যালেন্স কম আছে');
+db.ref('users/'+to).once('value',s=>{
+if(!s.val()) return alert('ওই নাম্বারে অ্যাকাউন্ট নাই');
+db.ref('users/'+me+'/'+key).set((meData[key]||0)-amt);
+db.ref('users/'+to+'/'+key).transaction(v=>(v||0)+amt);
+db.ref('deposits').push({phone:me,name:meData.name,amount:amt,trx:'Transfer to '+to,method:'Transfer',type:curTr,status:'Complete',time:Date.now()});
+alert('Transfer হইছে!');
+showPage('homePage');
+});
+}
+function setAmt(a){
+document.getElementById('rAmt').value = a;
+}
+function openRecharge(t){
+curRechType = t;
+document.getElementById('rechTitle').innerText = t;
+var packs = '';
+if(t=='Regular Pack'){
+packs = '<h4>Regular Pack</h4>'
++ '<button class="btn" style="margin:4px 0" onclick="setAmt(19)">19 টাকা - 1GB 1 Day</button>'
++ '<button class="btn" style="margin:4px 0;background:#1e88e5" onclick="setAmt(49)">49 টাকা - 2GB 7 Days</button>'
++ '<button class="btn" style="margin:4px 0;background:#e65100" onclick="setAmt(99)">99 টাকা - 5GB 30 Days</button>';
+}
+if(t=='Drive'){
+packs = '<h4>Drive Pack</h4>'
++ '<button class="btn" style="margin:4px 0" onclick="setAmt(29)">29 টাকা - Drive 1GB</button>'
++ '<button class="btn" style="margin:4px 0;background:#1e88e5" onclick="setAmt(149)">149 টাকা - Drive 10GB</button>'
++ '<button class="btn" style="margin:4px 0;background:#e65100" onclick="setAmt(299)">299 টাকা - Drive 25GB</button>';
+}
+if(t=='Billpay'){
+packs = '<h4>Billpay</h4><p>বিদ্যুৎ / গ্যাস / পানি বিলের নাম্বার দেন</p>';
+}
+if(t=='Card'){
+packs = '<h4>Card</h4>'
++ '<button class="btn" style="margin:4px 0" onclick="setAmt(50)">50 টাকা Card</button>'
++ '<button class="btn" style="margin:4px 0;background:#1e88e5" onclick="setAmt(100)">100 টাকা Card</button>';
+}
+document.getElementById('packList').innerHTML = packs;
+showPage('rechPage');
+}
+function goConfirm(){
+var n = document.getElementById('rNum').value.trim();
+var a = Number(document.getElementById('rAmt').value);
+if(!n||!a) return alert('নাম্বার + Amount দেন');
+curAmt = a;
+var comm = Math.round(a*0.02);
+var cost = a - comm;
+document.getElementById('cNum').innerText = n;
+document.getElementById('cType').innerText = curRechType;
+document.getElementById('cAmt').innerText = a;
+document.getElementById('cComm').innerText = comm;
+document.getElementById('cCost').innerText = cost;
+document.getElementById('cBal').innerText = meData.balance||0;
+showPage('confPage');
+}
+function confirmRecharge(){
+var pin = document.getElementById('cPin').value;
+if(pin!=meData.password) return alert('PIN ভুল');
+if((meData.balance||0)<curAmt) return alert('Insufficient balance');
+var n = document.getElementById('rNum').value.trim();
+var op = document.getElementById('rOp').value;
+db.ref('recharges').push({phone:me,number:n,operator:op,type:curRechType,amount:curAmt,status:'Pending',time:Date.now()},()=>{
+db.ref('users/'+me+'/balance').set((meData.balance||0)-curAmt);
+alert('Recharge Request পাঠানো হইছে!');
+showPage('homePage');
+});
+}
+function renderShop(cat){
+var html = '';
+PRODUCTS.forEach((p,i)=>{
+if(cat!='All' && p.c!=cat) return;
+html += '<div class="prod"><div style="font-size:40px">'+p.e+'</div><b>'+p.n+'</b><br><small>'+p.c+'</small><br><b>৳'+p.p+'</b><br><button class="btn" style="margin-top:6px" onclick="addCart('+i+')">Add to Cart</button></div>';
+});
+document.getElementById('shopList').innerHTML = html;
+}
+function filterShop(c){
+renderShop(c);
+}
+function addCart(i){
+cart.push(PRODUCTS[i]);
+document.getElementById('cartCount').innerText = cart.length;
+alert(PRODUCTS[i].n+' Cart এ যোগ হইছে');
+viewCart();
+}
+function viewCart(){
+if(!cart.length) return document.getElementById('cartBox').innerHTML='<p>Cart খালি</p>';
+var total = 0, html = '<h4>Cart</h4>';
+cart.forEach(p=>{
+total += p.p;
+html += '<div class="hrow"><span>'+p.n+'</span><b>৳'+p.p+'</b></div>';
+});
+html += '<p>Total: <b>৳'+total+'</b> | ব্যালেন্স: <b>৳'+(meData.balance||0)+'</b></p><button class="btn" onclick="orderShop('+total+')">Order করুন</button>';
+document.getElementById('cartBox').innerHTML = html;
+}
+function orderShop(total){
+if((meData.balance||0)<total) return alert('Insufficient balance - আগে Add Balance করেন');
+var pin = prompt('আপনার PIN দেন');
+if(pin!=meData.password) return alert('PIN ভুল');
+db.ref('recharges').push({phone:me,number:me,type:'Shop Order',amount:total,status:'Pending',items:cart.map(p=>p.n).join(', '),time:Date.now()},()=>{
+db.ref('users/'+me+'/balance').set((meData.balance||0)-total);
+cart = [];
+document.getElementById('cartCount').innerText = '0';
+document.getElementById('cartBox').innerHTML = '';
+alert('Order হইছে! Admin Approve করবে');
+showPage('homePage');
+});
+}
+function showNotice(){
+db.ref('notice').once('value',s=>{
+alert('Notice:\n'+(s.val()&&s.val().text||'কোনো নোটিশ নাই'));
+});
+}
+function shareApp(){
+var txt = 'Nahid Telecom App: https://nahid-telecom-468.github.io/nahid-telecom/';
+if(navigator.share){ navigator.share({text:txt}); }
+else{ prompt('লিংক কপি করেন',txt); }
+}
+var saved = localStorage.getItem('nahid_user');
+if(saved){ me = saved; loadUser(); }
+else{ document.getElementById('bottomNav').style.display='none'; }
+</script>
+</body>
+</html>
