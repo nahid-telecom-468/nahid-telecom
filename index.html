@@ -237,5 +237,8 @@ openApp();
 if(localStorage.getItem('nt_current_user')){ openApp(); }
 renderBanners(); loadNotice(); renderPayments(); loadMyDeposits(); loadMyRecharges(); listenApproved();
 </script>
+  <script>
+function waitAuth(cb){ cb(); }
+  </script>
 </body>
 </html>
