@@ -259,6 +259,7 @@ document.getElementById(x).classList.add('hidden');
 });
 document.getElementById(id).classList.remove('hidden');
  if(id=='rechPage'){setTimeout(autoOp,100)}
+}
  function autoOp(){var n=document.getElementById('rNum').value;var l=document.getElementById('opLogo');var s=document.getElementById('rOp');if(!l)return;if(n.startsWith('013')||n.startsWith('017')){l.src='https://logo.clearbit.com/grameenphone.com';s.value='Grameenphone'}else if(n.startsWith('018')){l.src='https://logo.clearbit.com/robih.com.bd';s.value='Robi'}else if(n.startsWith('019')||n.startsWith('014')){l.src='https://logo.clearbit.com/banglalink.net';s.value='Banglalink'}else if(n.startsWith('016')){l.src='https://logo.clearbit.com/airtel.in';s.value='Airtel'}else if(n.startsWith('015')){l.src='https://logo.clearbit.com/teletalk.com.bd';s.value='Teletalk'}}
 }
 function toggleBal(){
