@@ -24,6 +24,7 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 .bannerPreview{width:100%;height:140px;object-fit:cover;border-radius:12px;background:#333;display:block;margin:8px 0}
 .promoBox{background:linear-gradient(45deg,#ff1744,#ff9100);padding:15px;border-radius:12px;text-align:center;font-weight:900;margin:8px 0}
 .delBtn{background:#333;color:#ff5252;padding:8px;font-size:12px}
+.pinBox{background:#111827;border:2px dashed #00e676;border-radius:12px;padding:12px;margin-top:15px}
 </style></head><body>
 <div id="overlay" onclick="closeMenu()"></div>
 <div id="sidebar">
@@ -42,8 +43,14 @@ button{width:100%;padding:13px;border:0;border-radius:10px;font-weight:900;curso
 <div class="noti">🔔 <b>LIVE</b> - <span id="topNoti">নতুন অর্ডার চেক করুন...</span> <span class="badge" id="countBadge">0 নতুন</span></div>
 <div class="top"><div class="menuBtn" onclick="openMenu()">☰</div><div class="logo">NAHID <span>TELECOM</span> • PRO</div><div style="margin-left:auto" id="adminInfo"></div></div>
 <div id="loginBox" class="card" style="text-align:center;padding:25px 15px">
-<h2>🔐 Pro Admin Login</h2><p style="color:#aaa">শুধু Admin Gmail দিয়ে ঢোকা যাবে</p>
+<h2>🔐 Pro Admin Login</h2><p style="color:#aaa">Gmail এ সমস্যা হলে PIN দিয়ে ঢুকুন</p>
 <button class="btn-g" onclick="googleLogin()">📧 Gmail দিয়ে Login করুন</button>
+<div class="pinBox">
+<p style="margin:0;font-weight:900">🔑 PIN দিয়ে Login - ১০০% চলবে</p>
+<input id="adminPin" type="password" inputmode="numeric" placeholder="PIN লিখুন - 4680" style="text-align:center;font-size:20px;letter-spacing:5px">
+<button class="btn-y" onclick="pinLogin()">🔓 PIN দিয়ে ঢুকুন</button>
+<p style="font-size:11px;color:#888">PIN: 4680 - কাউকে বলবেন না</p>
+</div>
 <p id="loginMsg" style="color:#ff5252"></p>
 </div>
 <div id="main" class="hidden">
@@ -107,6 +114,7 @@ const firebaseConfig = {
   measurementId: "G-GR3TFN1B99"
 };
 const ADMIN_EMAILS = ["nahidmdhasanaz@gmail.com","hasanmdnahid275az@gmail.com","nahidxproaz@gmail.com","hasanmdnahid468az@gmail.com"];
+const ADMIN_PIN = "4680";
 function isAdmin(e){ return ADMIN_EMAILS.includes(e.toLowerCase()); }
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth(); const db = firebase.database();
@@ -114,16 +122,21 @@ function openMenu(){ document.getElementById('sidebar').classList.add('open'); d
 function closeMenu(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }
 function goTab(id,btn){ tab(id,null); closeMenu(); document.querySelectorAll('.sideBtn').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
 function tab(id,btn){ ['dash','recharge','deposit','banner','notice','payment','settings','data'].forEach(x=>document.getElementById('t-'+x).classList.add('hidden')); document.getElementById('t-'+id).classList.remove('hidden'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
-// --- LOGIN FIX - Redirect, Popup না ---
-function googleLogin(){
-  let p = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithRedirect(p);
+// PIN LOGIN - Google লুপের সমাধান
+function pinLogin(){
+  let pin = document.getElementById('adminPin').value.trim();
+  if(pin === ADMIN_PIN){
+    localStorage.setItem('nahid_admin','yes');
+    showMain({photoURL:'', email:'admin@nahid.com'});
+  } else {
+    document.getElementById('loginMsg').innerText="❌ ভুল PIN! আবার চেষ্টা করেন";
+  }
 }
-auth.getRedirectResult().then((res)=>{
-  if(res && res.user){ if(!isAdmin(res.user.email)){ document.getElementById('loginMsg').innerText="❌ এই Gmail Admin না!"; auth.signOut(); return; } showMain(res.user); }
-}).catch((e)=>{ document.getElementById('loginMsg').innerText="❌ "+e.message; });
-function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML='<img src="'+(u.photoURL||'')+'" style="width:32px;border-radius:50%">'; loadAll(); }
-function logout(){ auth.signOut().then(()=>location.reload()); }
+if(localStorage.getItem('nahid_admin')==='yes'){ setTimeout(()=>{ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); loadAll(); },300); }
+function googleLogin(){ let p = new firebase.auth.GoogleAuthProvider(); auth.signInWithRedirect(p); }
+auth.getRedirectResult().then((res)=>{ if(res && res.user){ if(!isAdmin(res.user.email)){ document.getElementById('loginMsg').innerText="❌ এই Gmail Admin না!"; auth.signOut(); return; } showMain(res.user); } }).catch((e)=>{ document.getElementById('loginMsg').innerText="❌ "+e.message; });
+function showMain(u){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('main').classList.remove('hidden'); document.getElementById('adminInfo').innerHTML='<div style="width:32px;height:32px;background:#00e676;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#000">N</div>'; loadAll(); }
+function logout(){ localStorage.removeItem('nahid_admin'); auth.signOut().then(()=>location.reload()); }
 auth.onAuthStateChanged(u=>{ if(u && isAdmin(u.email)) showMain(u); });
 function updatePreview(){ let v=val('b1'); if(v) document.getElementById('bPreview').src=v; if(v) document.getElementById('previewBanner').src=v; }
 async function loadAll(){
