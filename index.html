@@ -1,76 +1,112 @@
-
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nahid Telecom</title>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f2f2;padding-bottom:80px}
-.top{background:#fff;padding:12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.top b{color:#0aa}.top small{display:block;color:#333}.top .sp{flex:1}.icon{font-size:22px;cursor:pointer}
-.cardBox{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px;gap:12px}
-.card{min-width:88%;scroll-snap-align:center;border-radius:16px;padding:16px;color:#fff}
-.main{background:#1e88e5}.drive{background:#ffb300}
-.card button{background:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:700;cursor:pointer}
-.trans{background:#0a8a5c;color:#fff;padding:6px 14px;border-radius:0 0 0 10px;display:inline-block;margin-top:12px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 12px}
-.g{background:#fff;padding:14px 5px;text-align:center;border-radius:12px;cursor:pointer;font-weight:700}.g span{font-size:26px;display:block}
-.hist{background:#fff;margin:12px;border-radius:12px;padding:10px}
-.hrow{border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px;display:flex;justify-content:space-between}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;z-index:20}
-.nav div{text-align:center;font-size:22px;cursor:pointer}.nav small{display:block;font-size:11px}
-input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;cursor:pointer}
-.box{background:#fff;margin:12px;padding:15px;border-radius:14px}
-.hidden{display:none}.prod{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;text-align:center}
-.shopGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.catBtn{background:#fff;border:1px solid #ddd;padding:8px;border-radius:20px;cursor:pointer}
-.menuItem{padding:13px;border-bottom:1px solid #eee;cursor:pointer;font-weight:700}
-</style></head><body>
+* { box-sizing:border-box; font-family:Arial }
+body { margin:0; background:#f2f2f2; padding-bottom:80px }
+.top { background:#fff; padding:12px; display:flex; align-items:center; gap:10px }
+.top b { color:#0aa }
+.top small { display:block; color:#333 }
+.top .sp { flex:1 }
+.icon { font-size:22px; cursor:pointer }
+.cardBox { display:flex; overflow-x:auto; padding:12px; gap:12px }
+.card { min-width:88%; border-radius:16px; padding:16px; color:#fff }
+.main { background:#1e88e5 }
+.drive { background:#ffb300 }
+.card button { background:#fff; border:0; padding:9px 16px; border-radius:20px; font-weight:700 }
+.trans { background:#0a8a5c; color:#fff; padding:6px 14px; display:inline-block; margin-top:12px; cursor:pointer }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:0 12px }
+.g { background:#fff; padding:14px 5px; text-align:center; border-radius:12px; cursor:pointer; font-weight:700 }
+.g span { font-size:26px; display:block }
+.hist { background:#fff; margin:12px; border-radius:12px; padding:10px }
+.hrow { border:1px solid #eee; border-radius:10px; padding:10px; margin-top:8px; display:flex; justify-content:space-between }
+.nav { position:fixed; bottom:0; left:0; right:0; background:#fff; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #ddd }
+.nav div { text-align:center; font-size:22px; cursor:pointer }
+.nav small { display:block; font-size:11px }
+input,select { width:100%; padding:12px; margin:7px 0; border:1px solid #ddd; border-radius:10px }
+.btn { width:100%; padding:13px; border:0; border-radius:10px; background:#16a34a; color:#fff; font-weight:800; cursor:pointer }
+.box { background:#fff; margin:12px; padding:15px; border-radius:14px }
+.hidden { display:none }
+.prod { background:#fff; border:1px solid #eee; border-radius:12px; padding:10px; text-align:center }
+.shopGrid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px }
+.catBtn { background:#fff; border:1px solid #ddd; padding:8px; border-radius:20px; cursor:pointer }
+.menuItem { padding:13px; border-bottom:1px solid #eee; cursor:pointer; font-weight:700 }
+</style>
+</head>
+<body>
 
-
-<div id="authPage" class="box"><h2 style="text-align:center;color:#0a8a5c">Nahid Telecom</h2><p style="text-align:center">আপনার অ্যাকাউন্টে ঢুকুন</p>
-<input id="aName" placeholder="আপনার নাম (Sign Up এর সময়)"><input id="aNum" placeholder="মোবাইল নাম্বার - 01XXXXXXXXX"><input id="aPass" type="password" placeholder="পাসওয়ার্ড / PIN">
-<button class="btn" onclick="doLogin()">🔓 Login</button><button class="btn" style="background:#1e88e5;margin-top:8px" onclick="doSignup()">📝 Sign Up</button>
-<p id="aMsg" style="text-align:center;color:red"></p></div>
-
-
-<div id="homePage" class="hidden">
-<div class="top"><div style="width:42px;height:42px;background:#000;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">N</div>
-<div><b id="uNum">-</b><small id="uName">-</small></div><div class="sp"></div><div class="icon" onclick="showNotice()">🔔</div><div class="icon" onclick="doLogout()">🚪</div></div>
-<div class="cardBox">
-<div class="card main"><small>Main balance</small><h2>৳ <span id="mainBal">0</span> <span style="cursor:pointer" onclick="toggleBal()">👁️</span></h2><button onclick="goDeposit('Main')">Add balance</button><div style="text-align:right;font-size:12px">Balance</div><div class="trans" onclick="goTransfer('Main')">✈️ Transfer</div></div>
-<div class="card drive"><small>Drive balance</small><h2>৳ <span id="driveBal">0</span></h2><button onclick="goDeposit('Drive')">Add balance</button><div style="text-align:right;font-size:12px">Balance</div><div class="trans" onclick="goTransfer('Drive')">✈️ Transfer</div></div>
+<!-- LOGIN -->
+<div id="authPage" class="box">
+<h2 style="text-align:center;color:#0a8a5c">Nahid Telecom</h2>
+<p style="text-align:center">আপনার অ্যাকাউন্টে ঢুকুন</p>
+<input id="aName" placeholder="আপনার নাম">
+<input id="aNum" placeholder="মোবাইল নাম্বার - 01XXXXXXXXX">
+<input id="aPass" type="password" placeholder="পাসওয়ার্ড / PIN">
+<button class="btn" onclick="doLogin()">🔓 Login</button>
+<button class="btn" style="background:#1e88e5;margin-top:8px" onclick="doSignup()">📝 Sign Up</button>
+<p id="aMsg" style="text-align:center;color:red"></p>
 </div>
+
+<!-- HOME -->
+<div id="homePage" class="hidden">
+<div class="top">
+<div style="width:42px;height:42px;background:#000;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">N</div>
+<div><b id="uNum">-</b><small id="uName">-</small></div>
+<div class="sp"></div>
+<div class="icon" onclick="showNotice()">🔔</div>
+<div class="icon" onclick="doLogout()">🚪</div>
+</div>
+
+<div class="cardBox">
+<div class="card main">
+<small>Main balance</small>
+<h2>৳ <span id="mainBal">0</span> <span style="cursor:pointer" onclick="toggleBal()">👁️</span></h2>
+<button onclick="goDeposit('Main')">Add balance</button>
+<div style="text-align:right;font-size:12px">Balance</div>
+<div class="trans" onclick="goTransfer('Main')">✈️ Transfer</div>
+</div>
+<div class="card drive">
+<small>Drive balance</small>
+<h2>৳ <span id="driveBal">0</span></h2>
+<button onclick="goDeposit('Drive')">Add balance</button>
+<div style="text-align:right;font-size:12px">Balance</div>
+<div class="trans" onclick="goTransfer('Drive')">✈️ Transfer</div>
+</div>
+</div>
+
 <h3 style="padding:0 12px">Quick Link</h3>
 <div class="grid">
-<div class="g" onclick="openRecharge('Recharge')"><span>📱</span>Recharge</div><div class="g" onclick="openRecharge('Regular Pack')"><span>📦</span>Regular Pack</div><div class="g" onclick="openRecharge('Drive')"><span>🏷️</span>Drive</div><div class="g" onclick="openRecharge('Billpay')"><span>🧾</span>Billpay</div><div class="g" onclick="openRecharge('Card')"><span>💳</span>Card</div><div class="g" onclick="showPage('histPage')"><span>🕘</span>History</div>
+<div class="g" onclick="openRecharge('Recharge')"><span>📱</span>Recharge</div>
+<div class="g" onclick="openRecharge('Regular Pack')"><span>📦</span>Regular Pack</div>
+<div class="g" onclick="openRecharge('Drive')"><span>🏷️</span>Drive</div>
+<div class="g" onclick="openRecharge('Billpay')"><span>🧾</span>Billpay</div>
+<div class="g" onclick="openRecharge('Card')"><span>💳</span>Card</div>
+<div class="g" onclick="showPage('histPage')"><span>🕘</span>History</div>
 </div>
-<div class="hist"><b>History</b><span style="float:right;color:#1e88e5;cursor:pointer" onclick="showPage('histPage')">See All</span><div id="histList">লোড হচ্ছে...</div></div>
+
+<div class="hist">
+<b>History</b>
+<span style="float:right;color:#1e88e5;cursor:pointer" onclick="showPage('histPage')">See All</span>
+<div id="histList">লোড হচ্ছে...</div>
+</div>
 </div>
 
-
-<div id="depPage" class="box hidden"><h3>💰 Add Balance - <span id="depType">Main</span></h3><p>টাকা পাঠান এই নাম্বারে</p><h2 id="payNum">লোড হচ্ছে...</h2>
-<input id="dAmt" type="number" placeholder="Amount - যেমন 100"><input id="dTrx" placeholder="TrxID"><select id="dMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
-<button class="btn" onclick="sendDeposit()">Request পাঠান</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">⬅ Back</button>
-<h4 style="margin-top:15px">💳 Payment Method</h4>
-<button class="btn" style="background:#e2136e;margin:4px 0" onclick="setPayMethod('bKash Personal')">bKash Personal</button>
-<button class="btn" style="background:#f6921e;margin:4px 0" onclick="setPayMethod('Nagad Personal')">Nagad Personal</button>
-<button class="btn" style="background:#8a2be2;margin:4px 0" onclick="setPayMethod('Rocket Personal')">Rocket Personal</button>
-<button class="btn" style="background:#111;margin:4px 0" onclick="setPayMethod('Bank Transfer')">Bank Transfer</button></div>
-
-
-<div id="trPage" class="box hidden"><h3>✈️ Transfer - <span id="trType">Main</span></h3><input id="tTo" placeholder="যাকে পাঠাবেন তার নাম্বার"><input id="tAmt" type="number" placeholder="Amount"><input id="tPin" type="password" placeholder="আপনার PIN / Password"><button class="btn" onclick="sendTransfer()">Transfer করুন</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">⬅ Back</button></div>
-
-
-<div id="rechPage" class="box hidden"><h3>📱 <span id="rechTitle">Recharge</span></h3><input id="rNum" placeholder="মোবাইল নাম্বার"><select id="rOp"><option>Grameenphone</option><option>Robi</option><option>Airtel</option><option>Banglalink</option><option>Teletalk</option></select>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0"><button onclick="setAmt(20)">20</button><button onclick="setAmt(50)">50</button><button onclick="setAmt(100)">100</button><button onclick="setAmt(150)">150</button><button onclick="setAmt(200)">200</button><button onclick="setAmt(300)">300</button><button onclick="setAmt(500)">500</button><button onclick="setAmt(1000)">1000</button></div>
-<input id="rAmt" type="number" placeholder="Amount"><div id="packList"></div><button class="btn" onclick="goConfirm()">Next ➡️</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">⬅ Back</button></div>
-
-
-<div id="confPage" class="box hidden"><h3>✅ Confirm Recharge</h3><p>Number: <b id="cNum"></b></p><p>Type: <b id="cType"></b></p><p>Amount: <b id="cAmt"></b> টাকা</p><p>Commission: <b id="cComm"></b> টাকা</p><p>Cost: <b id="cCost"></b> টাকা</p><p>আপনার ব্যালেন্স: <b id="cBal"></b> টাকা</p><input id="cPin" type="password" placeholder="Enter pin code"><button class="btn" onclick="confirmRecharge()">✅ Confirm</button><button class="btn" style="background:#888;margin-top:8px" onclick="showPage('rechPage')">⬅ Back</button></div>
-
-
-<div id="shopPage" class="box hidden"><h3>🛒 Shop <span style="float:right;cursor:pointer" onclick="viewCart()">🛒 Cart (<span id="cartCount">0</span>)</span></h3>
-<div style="display:flex;gap:6px;overflow-x:auto"><button class="catBtn" onclick="filterShop('All')">
-
+<!-- DEPOSIT -->
+<div id="depPage" class="box hidden">
+<h3>💰 Add Balance - <span id="depType">Main</span></h3>
+<p>টাকা পাঠান এই নাম্বারে</p>
+<h2 id="payNum">লোড হচ্ছে...</h2>
+<input id="dAmt" type="number" placeholder="Amount - যেমন 100">
+<input id="dTrx" placeholder="TrxID">
+<select id="dMethod">
+<option>bKash</option>
+<option>Nagad</option>
+<option>Rocket</option>
+</select>
+<button class="btn" onclick="sendDeposit()">Request পাঠান</button>
+<button class="btn" style="background:#888;margin-top:8px" onclick="showPage('homePage')">
