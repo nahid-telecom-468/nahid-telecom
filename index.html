@@ -485,39 +485,6 @@ var saved = localStorage.getItem('nahid_user');
 if(saved){ me = saved; loadUser(); }
 else{ document.getElementById('bottomNav').style.display='none'; }
 
- </script>
-  <script>
-function doSignup(){
-var n=document.getElementById('aName').value.trim();
-var m=document.getElementById('aNum').value.trim();
-var p=document.getElementById('aPass').value;
-var p2=document.getElementById('aPass2').value;
-if(!n){alert('আপনার নাম দেন');return}
-if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন');return}
-if(p.length<4){alert('পাসওয়ার্ড কমপক্ষে ৪ ডিজিট দেন');return}
-if(p!==p2){alert('২টা পাসওয়ার্ড মিলতেছে না!');return}
-var u=JSON.parse(localStorage.getItem('nt_users')||'{}');
-if(u[m]){alert('এই নাম্বারে একাউন্ট আছে! Login করেন');return}
-u[m]={name:n,pass:p};
-localStorage.setItem('nt_users',JSON.stringify(u));
-localStorage.setItem('nahid_user',m);
-document.getElementById('authPage').style.display='none';
-document.getElementById('homePage').style.display='block';
-alert('Sign Up হয়ে গেছে! স্বাগতম '+n);
-}
-function doLogin(){
-var m=document.getElementById('aNum').value.trim();
-var p=document.getElementById('aPass').value;
-if(m.length!==11){alert('সঠিক ১১ ডিজিটের নাম্বার দেন');return}
-var u=JSON.parse(localStorage.getItem('nt_users')||'{}');
-if(!u[m]){alert('এই নাম্বারে একাউন্ট নাই! Sign Up করেন');return}
-if(u[m].pass!==p){alert('ভুল পাসওয়ার্ড!');return}
-localStorage.setItem('nahid_user',m);
-document.getElementById('authPage').style.display='none';
-document.getElementById('homePage').style.display='block';
-alert('Login হয়ে গেছে! স্বাগতম '+u[m].name);
-}
-}
 </script>
 </body>
 </html>
