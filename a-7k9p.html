@@ -1,133 +1,102 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MFS Admin - Nahid Telecom</title>
+<title>MFS Admin V5 - Nahid Telecom</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
-button{border:0;cursor:pointer}input,select{outline:none}
+button{border:0;cursor:pointer}input,select,textarea{outline:none}
 .layout{display:flex;min-height:100vh}
-.side{width:260px;background:#0f2340;color:#fff;position:fixed;left:0;top:0;bottom:0;overflow-y:auto;padding:16px 12px;z-index:20}
+.side{width:270px;background:#0f2340;color:#fff;position:fixed;left:0;top:0;bottom:0;overflow-y:auto;padding:14px 12px;z-index:20}
 .side .logo{background:#1e3a5f;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}
-.side .logo b{font-size:17px}.side .logo small{color:#94a3b8}
-.side h6{color:#64748b;font-size:11px;letter-spacing:1px;margin:18px 8px 8px}
-.side button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:11px 12px;border-radius:10px;font-size:14px;margin-bottom:2px}
+.side h6{color:#64748b;font-size:11px;letter-spacing:1px;margin:16px 8px 8px}
+.side button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:10px 12px;border-radius:10px;font-size:13.5px;margin-bottom:2px}
 .side button.on{background:#2563eb;color:#fff;font-weight:700}
-.side button span{font-size:16px}
-.main{flex:1;margin-left:260px;padding:20px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.topbar h2{margin:0;font-size:22px}.topbar p{margin:2px 0 0;color:#64748b;font-size:13px}
-.pill{background:#fff;border:1px solid #e2e8f0;padding:6px 10px;border-radius:99px;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-.card{background:#fff;border-radius:16px;padding:16px;border:1px solid #e2e8f0;position:relative;overflow:hidden}
+.main{flex:1;margin-left:270px;padding:18px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:14px}
+.card{background:#fff;border-radius:16px;padding:15px;border:1px solid #e2e8f0;position:relative;overflow:hidden}
 .card.green{border-top:4px solid #16a34a}.card.blue{border-top:4px solid #2563eb}.card.cyan{border-top:4px solid #06b6d4}.card.yellow{border-top:4px solid #f59e0b}
-.card small{color:#64748b}.card h2{margin:8px 0;font-size:26px}.card .sub{font-size:12px;color:#64748b;display:flex;justify-content:space-between}
-.icon{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:99px;display:grid;place-items:center;font-size:18px;background:#f0fdf4}
-.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:16px}
-.box{background:#fff;border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:16px}
-.box h3{padding:14px 16px;margin:0;border-bottom:1px solid #f1f5f9;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:12px 14px;color:#64748b;background:#f8fafc}td{padding:12px 14px;border-top:1px solid #f1f5f9;vertical-align:top}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #f1f5f9;gap:10px;flex-wrap:wrap}
+.card small{color:#64748b}.card h2{margin:8px 0;font-size:24px}.card .sub{font-size:11px;color:#64748b;display:flex;justify-content:space-between}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:13px;margin-bottom:14px}
+.box{background:#fff;border-radius:16px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:14px}
+.box h3{padding:13px 15px;margin:0;border-bottom:1px solid #f1f5f9;font-size:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padding:11px 13px;color:#64748b;background:#f8fafc}td{padding:11px 13px;border-top:1px solid #f1f5f9;vertical-align:top}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;border-bottom:1px solid #f1f5f9;gap:10px;flex-wrap:wrap}
 .inp{padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;width:100%}
-.btn{padding:9px 14px;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;font-size:13px}
-.btn.green{background:#16a34a}.btn.red{background:#dc2626}.btn.dark{background:#0f172a}.btn.light{background:#eef2ff;color:#1e293b}
+.btn{padding:9px 13px;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;font-size:13px}
+.btn.green{background:#16a34a}.btn.red{background:#dc2626}.btn.dark{background:#0f172a}.btn.light{background:#eef2ff;color:#1e293b}.btn.orange{background:#f97316}
 .st{font-size:11px;padding:4px 9px;border-radius:99px;font-weight:700}.st.pending{background:#fef3c7;color:#92400e}.st.done,.st.approved{background:#dcfce7;color:#166534}.st.rejected{background:#fee2e2;color:#991b1b}.st.active{background:#dcfce7;color:#166534}
-.hidden{display:none!important}
-.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(#f97316 0 25%,#16a34a 0 50%,#2563eb 0 75%,#a855f7 0 100%);margin:18px auto;position:relative}
-.donut:after{content:'';position:absolute;inset:32px;background:#fff;border-radius:50%}
-.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 14px 14px;font-size:12px}
-.dot{width:10px;height:10px;border-radius:99px;display:inline-block}
-.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#16a34a}
-.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:14px}
-.stat3 div{background:#f8fafc;border-radius:12px;padding:12px;text-align:center}
-@media(max-width:900px){.side{width:100%;position:relative}.main{margin-left:0}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.layout{flex-direction:column}}
+.hidden{display:none!important}.pill{background:#fff;border:1px solid #e2e8f0;padding:6px 10px;border-radius:99px;font-size:12px}
+.donut{width:140px;height:140px;border-radius:50%;background:conic-gradient(#f97316 0 25%,#16a34a 0 50%,#2563eb 0 75%,#a855f7 0 100%);margin:16px auto;position:relative}
+.donut:after{content:'';position:absolute;inset:30px;background:#fff;border-radius:50%}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 12px 12px;font-size:11px}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:13px}.stat3 div{background:#f8fafc;border-radius:12px;padding:11px;text-align:center}
 .login{max-width:420px;margin:60px auto;background:#fff;padding:22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+@media(max-width:900px){.side{width:100%;position:relative}.main{margin-left:0}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.layout{flex-direction:column}}
 </style></head><body>
-<div id='loginBox' class='login'>
-<h2 style='margin:0'>💳 MFS Admin</h2><p style='color:#64748b'>Nahid Telecom - Admin Panel</p>
-<label style='font-size:13px;color:#64748b'>Admin Mobile</label><input class='inp' id='aPhone' style='margin:6px 0 12px' placeholder='01327710004'/>
-<label style='font-size:13px;color:#64748b'>Password</label><input class='inp' id='aPass' type='password' style='margin:6px 0 12px' placeholder='******'/>
-<button class='btn' id='loginBtn' style='width:100%;padding:13px'>Login Admin</button>
-<p id='aMsg' style='color:red;font-size:13px;text-align:center'></p>
-</div>
+<div id='loginBox' class='login'><h2 style='margin:0'>💳 MFS Admin V5</h2><p style='color:#64748b'>Nahid Telecom - Full Admin</p><label style='font-size:13px;color:#64748b'>Admin Mobile</label><input class='inp' id='aPhone' style='margin:6px 0 12px' placeholder='01327710004'/><label style='font-size:13px;color:#64748b'>Password</label><input class='inp' id='aPass' type='password' style='margin:6px 0 12px' placeholder='******'/><button class='btn' id='loginBtn' style='width:100%;padding:13px'>Login Admin</button><p id='aMsg' style='color:red;font-size:13px;text-align:center'></p></div>
 <div id='adminBox' class='hidden'><div class='layout'>
-<div class='side'>
-<div class='logo'><div style='font-size:26px'>💳</div><div><b>MFS Admin</b><br/><small>Telecom & Banking Hub</small></div></div>
-<h6>MAIN MENU</h6>
-<button class='on' onclick="showTab('dash',this)"><span>📊</span> Dashboard</button>
+<div class='side'><div class='logo'><div style='font-size:26px'>💳</div><div><b>MFS Admin</b><br/><small style='color:#94a3b8'>Telecom & Banking Hub</small></div></div>
+<h6>MAIN MENU</h6><button class='on' onclick="showTab('dash',this)"><span>📊</span> ড্যাশবোর্ড</button>
 <h6>ORDERS & TRANSACTIONS</h6>
 <button onclick="showTab('recharge',this)"><span>📱</span> Recharge & Drive</button>
 <button onclick="showTab('addmoney',this)"><span>💰</span> Add Money Requests</button>
 <button onclick="showTab('bill',this)"><span>🧾</span> Bill Payments</button>
 <button onclick="showTab('bank',this)"><span>🏦</span> Bank Transfers</button>
 <button onclick="showTab('mfs',this)"><span>📲</span> MFS Orders</button>
-<button onclick="showTab('trans',this)"><span>🔄</span> All Transactions</button>
+<button onclick="showTab('sms',this)"><span>💬</span> অটো SMS লগ (Repayments)</button>
+<button onclick="showTab('trans',this)"><span>🔄</span> সকল লেনদেন হিস্ট্রি</button>
 <h6>USERS & OFFERS</h6>
 <button onclick="showTab('users',this)"><span>👥</span> Users & Balance</button>
 <button onclick="showTab('tiers',this)"><span>⭐</span> User Tiers & Commission</button>
-<button onclick="showTab('offers',this)"><span>🎁</span> Drive Offers</button>
-<div style='margin-top:20px;background:#1e3a5f;padding:12px;border-radius:12px'><b>admin</b><br/><small>01327710004</small><br/><button class='btn red' id='logoutBtn' style='margin-top:8px;width:100%'>Logout</button></div>
-</div>
+<button onclick="showTab('offers',this)"><span>🎁</span> Drive Offer Manager</button>
+<button onclick="showTab('rechargeOffers',this)"><span>⚡</span> Recharge Offer Manager</button>
+<button onclick="showTab('banner',this)"><span>🖼️</span> ব্যানার ম্যানেজার</button>
+<button onclick="showTab('notify',this)"><span>🔔</span> পুশ নোটিফিকেশন</button>
+<h6>PAYMENT & SETTINGS</h6>
+<button onclick="showTab('paynum',this)"><span>💳</span> পেমেন্ট নাম্বার / মেথড</button>
+<button onclick="showTab('bankacc',this)"><span>🏦</span> ব্যাংক একাউন্ট ডিটেইলস</button>
+<button onclick="showTab('trx',this)"><span>✅</span> TrxID ভেরিফাই</button>
+<button onclick="showTab('settings',this)"><span>⚙️</span> সেটিংস</button>
+<div style='margin-top:16px;background:#1e3a5f;padding:12px;border-radius:12px'><b>admin</b><br/><small>01327710004</small><br/><button class='btn red' id='logoutBtn' style='margin-top:8px;width:100%'>Logout</button></div></div>
 <div class='main'>
-<div class='topbar'><div><h2 id='pageTitle'>📊 অ্যাডমিন কন্ট্রোল ও ড্যাশবোর্ড ওভারভিউ</h2><p>সিস্টেম রিয়েল-টাইম কন্ট্রোল ও ইন্টারফেস • মোট ইউজার: <b id='topUsers'>0</b></p></div><div style='display:flex;gap:8px'><span class='pill'>🇧🇩 বাংলা</span><span class='pill'>English</span><span class='pill'>📄 API Docs</span><span class='pill'>👤 admin</span></div></div>
+<div class='topbar'><div><h2 id='pageTitle' style='margin:0;font-size:21px'>📊 অ্যাডমিন কন্ট্রোল ও ড্যাশবোর্ড ওভারভিউ</h2><p style='margin:2px 0 0;color:#64748b;font-size:13px'>সিস্টেম রিয়েল-টাইম কন্ট্রোল • মোট ইউজার: <b id='topUsers'>0</b> • মোট ব্যালেন্স: <b id='topBal'>৳ 0</b></p></div><div style='display:flex;gap:6px;flex-wrap:wrap'><span class='pill'>🇧🇩 বাংলা</span><span class='pill'>English</span><span class='pill' onclick="showTab('trx',null)">✅ TrxID ভেরিফাই (0)</span><span class='pill'>👤 admin</span></div></div>
 
 <div id='tab-dash'>
 <div class='cards'>
-<div class='card green'><div class='icon'>⚡</div><small>রিচার্জ ও ড্রাইভ সেল</small><h2 id='statRecharge'>৳ 0.00</h2><div class='sub'><span id='statRechargeC'>আজকের বিক্রি (0 টি অর্ডার)</span><span>চলতি মাস: ৳ <span id='statRechargeM'>0</span></span></div></div>
-<div class='card blue'><div class='icon'>💰</div><small>ADD MONEY কালেকশন</small><h2 id='statAdd'>৳ 0.00</h2><div class='sub'><span id='statAddC'>আজকের লেনদেন (0 টি)</span><span>পেন্ডিং: <span id='statAddP'>0</span> টি</span></div></div>
-<div class='card cyan'><div class='icon'>🔄</div><small>MFS ও ব্যাংকিং ভলিউম</small><h2 id='statMfs'>৳ 0.00</h2><div class='sub'><span>MFS: 0 | Bank: 0</span><span>সার্ভিস চার্জ: ৳ 0.00</span></div></div>
-<div class='card yellow'><div class='icon'>🧾</div><small>PAY BILL পেমেন্ট</small><h2>৳ 0.00</h2><div class='sub'><span>আজকের পরিশোধ (0 টি)</span><span>লেট ফি: ৳ 0</span></div></div>
+<div class='card green'><small>রিচার্জ ও ড্রাইভ সেল</small><h2 id='statRecharge'>৳ 0.00</h2><div class='sub'><span id='statRechargeC'>আজকের বিক্রি (0 টি)</span><span>মাস: ৳ <span id='statRechargeM'>0</span></span></div></div>
+<div class='card blue'><small>ADD MONEY কালেকশন</small><h2 id='statAdd'>৳ 0.00</h2><div class='sub'><span id='statAddC'>আজকের লেনদেন (0 টি)</span><span>পেন্ডিং: <span id='statAddP'>0</span></span></div></div>
+<div class='card cyan'><small>MFS ও ব্যাংকিং ভলিউম</small><h2 id='statMfs'>৳ 0.00</h2><div class='sub'><span>MFS: 0 | Bank: 0</span><span>চার্জ: ৳ 0</span></div></div>
+<div class='card yellow'><small>PAY BILL পেমেন্ট</small><h2>৳ 0.00</h2><div class='sub'><span>আজকের পরিশোধ (0 টি)</span><span>লেট ফি: ৳ 0</span></div></div>
 </div>
-<div class='grid2'>
-<div class='box'><h3>📈 বিগত ৭ দিনের সেলস ও কালেকশন ট্রেন্ড <span class='pill'>সাপ্তাহিক লেনদেন গ্রাফ</span></h3><div style='padding:16px'><div style='display:flex;gap:14px;font-size:12px'><span>🟢 রিচার্জ সেলস (৳)</span><span>🔵 Add Money কালেকশন (৳)</span></div><div style='margin-top:14px;display:flex;align-items:end;gap:14px;height:120px;border-bottom:1px solid #e2e8f0;padding:0 8px' id='chartBars'></div><div style='display:flex;gap:14px;justify-content:space-between;padding:8px;font-size:11px;color:#64748b'><span>29 Aug</span><span>30 Aug</span><span>31 Aug</span><span>01 Sep</span><span>02 Sep</span><span>03 Sep</span><span>04 Sep</span></div></div></div>
-<div class='box'><h3>🍩 সার্ভিস ভলিউম ডিস্ট্রিবিউশন</h3><div class='donut'></div><div class='legend'><span><i class='dot' style='background:#f97316'></i> রিচার্জ</span><span><i class='dot' style='background:#16a34a'></i> অ্যাড মানি</span><span><i class='dot' style='background:#2563eb'></i> MFS ট্রান্সফার</span><span><i class='dot' style='background:#a855f7'></i> ব্যাংক ট্রান্সফার</span></div><div class='stat3'><div><b>রিচার্জ</b><br/>৳ <span id='donutRec'>0</span></div><div><b>অ্যাড মানি</b><br/>৳ <span id='donutAdd'>0</span></div><div><b>বিল পে</b><br/>৳ 0</div></div></div>
-</div>
+<div class='grid2'><div class='box'><h3>📈 বিগত ৭ দিনের সেলস ও কালেকশন ট্রেন্ড <span class='pill'>সাপ্তাহিক গ্রাফ</span></h3><div style='padding:14px'><div style='font-size:12px'>🟢 রিচার্জ | 🔵 Add Money</div><div style='margin-top:12px;display:flex;align-items:end;gap:12px;height:110px;border-bottom:1px solid #e2e8f0;padding:0 6px' id='chartBars'></div><div style='display:flex;justify-content:space-between;padding:8px;font-size:11px;color:#64748b'><span>29 Aug</span><span>30 Aug</span><span>31 Aug</span><span>01 Sep</span><span>02 Sep</span><span>03 Sep</span><span>04 Sep</span></div></div></div><div class='box'><h3>🍩 সার্ভিস ভলিউম ডিস্ট্রিবিউশন</h3><div class='donut'></div><div class='legend'><span>🟠 রিচার্জ</span><span>🟢 অ্যাড মানি</span><span>🔵 MFS</span><span>🟣 ব্যাংক</span></div><div class='stat3'><div><b>রিচার্জ</b><br/>৳ <span id='donutRec'>0</span></div><div><b>অ্যাড মানি</b><br/>৳ <span id='donutAdd'>0</span></div><div><b>বিল পে</b><br/>৳ 0</div></div></div></div>
 <div class='box'><h3>⏳ Pending Orders - দ্রুত Approve করুন</h3><div id='dashPending'>Loading...</div></div>
+<div class='box'><h3>📊 আমাদের ড্রাইভ রিচার্জ ও ড্রাইভ সেলস শেয়ার (GP, Robi, Airtel, BL, Teletalk)</h3><div style='padding:14px'><div style='display:flex;gap:10px;flex-wrap:wrap' id='operatorShare'></div><div style='margin-top:10px' id='operatorBars'></div></div></div>
 </div>
 
 <div id='tab-recharge' class='hidden'><div class='box'><h3>📱 Recharge & Drive Orders</h3><div id='listRecharge'>Loading...</div></div></div>
-<div id='tab-addmoney' class='hidden'><div class='stat3'><div><b>পেন্ডিং Add Money</b><h2 id='addPendC'>0 টি</h2></div><div><b>অপেক্ষমাণ মোট টাকা</b><h2 id='addPendAmt'>৳ 0</h2></div><div><b>সফল ট্রান্সফার</b><h2 id='addDoneC'>0 টি</h2></div></div><div class='box'><h3>💰 Add Money Requests (bKash / Nagad / Rocket)</h3><div id='listAdd'>Loading...</div></div></div>
-<div id='tab-bill' class='hidden'><div class='box'><h3>🧾 Bill Payments</h3><div style='padding:16px;color:#64748b'>কোনো বিল পেমেন্ট অর্ডার পাওয়া যায়নি। ইউজার অ্যাপ থেকে বিল দিলে এখানে আসবে।</div></div></div>
-<div id='tab-bank' class='hidden'><div class='stat3'><div><b>অপেক্ষমাণ ট্রান্সফার রিকোয়েস্ট</b><h2>0 টি</h2></div><div><b>অপেক্ষমাণ মোট টাকা</b><h2>৳ 0.00</h2></div><div><b>সফল ট্রান্সফার</b><h2>0 টি</h2></div></div><div class='box'><h3>🏦 ইন্টারনেট ব্যাংকিং ট্রান্সফার তালিকা</h3><div style='padding:16px;color:#64748b'>কোনো ব্যাংক ট্রান্সফার অর্ডার পাওয়া যায়নি।</div></div></div>
-<div id='tab-mfs' class='hidden'><div class='stat3'><div><b>পেন্ডিং MFS অর্ডার</b><h2>0 টি</h2></div><div><b>আজকের সম্পন্ন লেনদেন</b><h2>0 টি</h2></div><div><b>মোট সফল ভলিউম</b><h2>৳ 0.00</h2></div></div><div class='box'><h3>📲 মোবাইল ব্যাংকিং (bKash, Nagad, Rocket, Upay) অর্ডার</h3><div id='listMfs'>Loading...</div></div></div>
-<div id='tab-trans' class='hidden'><div class='box'><h3>🔄 সর্বমোট লেনদেন হিস্ট্রি ও স্টেটমেন্ট</h3><div id='listTrans'>Loading...</div></div></div>
-
-<div id='tab-users' class='hidden'><div class='box'><h3>👥 গ্রাহক একাউন্ট ও মাল্টি-ব্যালেন্স পরিচালনা <span class='pill' id='userCountPill'>মোট প্রাপ্ত গ্রাহক: 0 জন</span></h3><div style='padding:12px;display:flex;gap:8px'><input class='inp' id='searchUser' placeholder='গ্রাহকের নাম, মোবাইল নম্বর অথবা ইউজার ID দিয়ে খুঁজুন...' oninput='renderUsers()'/><button class='btn green'>+ নতুন গ্রাহক একাউন্ট তৈরি</button></div><div id='listUsers'>Loading...</div></div></div>
-
-<div id='tab-tiers' class='hidden'><div class='box'><h3>⭐ ইউজার লেভেল ও কমিশন কনফিগারেশন</h3><table><tr><th>ক্রম ও লেভেল নাম</th><th>অ্যাক্টিভেশন ফি</th><th>অ্যাড মানি কমিশন</th><th>রিচার্জ কমিশন</th><th>ব্যাংকিং কমিশন ও ফি</th><th>গ্রাহক সংখ্যা</th><th>অ্যাকশন</th></tr><tbody id='tiersBody'></tbody></table></div></div>
-
-<div id='tab-offers' class='hidden'><div class='box'><h3>🎁 Drive Offer যোগ করুন</h3><div style='padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='oTitle' placeholder='যেমন: বাংলালিংক 4GB ধামাকা'/><input class='inp' id='oPrice' type='number' placeholder='ড্রাইভ মূল্য: 69'/><select class='inp' id='oOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option><option>Teletalk</option><option>Banglalink</option></select><input class='inp' id='oValid' placeholder='মেয়াদ: 4 দিন'/></div><div style='padding:0 16px 16px'><button class='btn green' id='addOfferBtn'>+ নতুন অফার যোগ করুন</button></div></div><div class='box'><h3>🎁 ড্রাইভ অফার তালিকা</h3><div id='listOffers'>Loading...</div></div></div>
-
+<div id='tab-addmoney' class='hidden'><div class='stat3'><div><b>পেন্ডিং Add Money</b><h2 id='addPendC'>0 টি</h2></div><div><b>অপেক্ষমাণ মোট টাকা</b><h2 id='addPendAmt'>৳ 0</h2></div><div><b>সফল ট্রান্সফার</b><h2 id='addDoneC'>0 টি</h2></div></div><div class='box'><h3>💰 Add Money Requests</h3><div id='listAdd'>Loading...</div></div></div>
+<div id='tab-bill' class='hidden'><div class='box'><h3>🧾 Bill Payments</h3><div style='padding:16px;color:#64748b'>কোনো বিল পেমেন্ট নাই।</div></div></div>
+<div id='tab-bank' class='hidden'><div class='stat3'><div><b>অপেক্ষমাণ ট্রান্সফার</b><h2>0 টি</h2></div><div><b>অপেক্ষমাণ টাকা</b><h2>৳ 0</h2></div><div><b>সফল ট্রান্সফার</b><h2>0 টি</h2></div></div><div class='box'><h3>🏦 Bank Transfers</h3><div style='padding:16px;color:#64748b'>কোনো ব্যাংক ট্রান্সফার নাই।</div></div></div>
+<div id='tab-mfs' class='hidden'><div class='stat3'><div><b>পেন্ডিং MFS</b><h2>0 টি</h2></div><div><b>আজকের সম্পন্ন</b><h2>0 টি</h2></div><div><b>মোট ভলিউম</b><h2>৳ 0</h2></div></div><div class='box'><h3>📲 MFS Orders (bKash/Nagad/Rocket)</h3><div id='listMfs'>Loading...</div></div></div>
+<div id='tab-sms' class='hidden'><div class='box'><h3>💬 অটো SMS লগ - bKash/Nagad SMS আসলে অটো Add Money</h3><div style='padding:14px'><p style='font-size:13px;color:#64748b'>ইউজার যখন আপনার bKash নাম্বারে টাকা পাঠাবে, SMS টা এখানে লগ হবে। আপনি TrxID মিলিয়ে Approve করবেন।</p><div style='display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='smsTrx' placeholder='TrxID: 9A12345678'/><input class='inp' id='smsAmt' type='number' placeholder='Amount: 500'/></div><button class='btn green' style='margin-top:10px' onclick="addSmsLog()">+ SMS লগ যোগ করুন</button></div><div id='listSms' style='padding:0 14px 14px;color:#64748b'>কোনো SMS লগ নাই।</div></div></div>
+<div id='tab-trans' class='hidden'><div class='box'><h3>🔄 সর্বমোট লেনদেন হিস্ট্রি</h3><div id='listTrans'>Loading...</div></div></div>
+<div id='tab-users' class='hidden'><div class='box'><h3>👥 গ্রাহক একাউন্ট ও মাল্টি-ব্যালেন্স <span class='pill' id='userCountPill'>মোট: 0 জন</span></h3><div style='padding:12px;display:flex;gap:8px'><input class='inp' id='searchUser' placeholder='নাম / নাম্বার দিয়ে খুঁজুন...' oninput='renderUsers()'/><button class='btn green'>+ নতুন গ্রাহক</button></div><div id='listUsers'>Loading...</div></div></div>
+<div id='tab-tiers' class='hidden'><div class='box'><h3>⭐ ইউজার লেভেল ও কমিশন</h3><table><tr><th>লেভেল</th><th>ফি</th><th>অ্যাড মানি</th><th>রিচার্জ</th><th>ব্যাংকিং</th><th>গ্রাহক</th><th>অ্যাকশন</th></tr><tbody id='tiersBody'></tbody></table></div></div>
+<div id='tab-offers' class='hidden'><div class='box'><h3>🎁 Drive Offer যোগ করুন</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='oTitle' placeholder='যেমন: 40GB 30 Days'/><input class='inp' id='oPrice' type='number' placeholder='Price: 499'/><select class='inp' id='oOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option><option>Teletalk</option><option>Banglalink</option></select><input class='inp' id='oValid' placeholder='মেয়াদ: 30 Days'/></div><div style='padding:0 14px 14px'><button class='btn green' id='addOfferBtn'>+ নতুন অফার যোগ করুন</button></div></div><div class='box'><h3>🎁 ড্রাইভ অফার তালিকা</h3><div id='listOffers'>Loading...</div></div></div>
+<div id='tab-rechargeOffers' class='hidden'><div class='box'><h3>⚡ রিচার্জ অফার ম্যানেজার - মিনিট / SMS / MB প্যাক</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='roTitle' placeholder='যেমন: 100 Min + 10GB'/><input class='inp' id='roPrice' type='number' placeholder='Price: 149'/><select class='inp' id='roOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option><option>Teletalk</option></select><input class='inp' id='roValid' placeholder='মেয়াদ: 7 Days'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="addRechargeOffer()">+ রিচার্জ অফার যোগ করুন</button></div></div><div class='box'><h3>⚡ রিচার্জ অফার তালিকা</h3><div id='listRechargeOffers'>কোনো রিচার্জ অফার নাই। উপরে যোগ করেন।</div></div></div>
+<div id='tab-banner' class='hidden'><div class='box'><h3>🖼️ ব্যানার ম্যানেজার - ইউজার অ্যাপে উপরে দেখাবে</h3><div style='padding:14px'><input class='inp' id='bannerTitle' placeholder='ব্যানার টাইটেল: ঈদ ধামাকা অফার!'/><input class='inp' id='bannerImg' style='margin-top:10px' placeholder='ব্যানার ছবির লিংক (Image URL)'/><textarea class='inp' id='bannerDesc' style='margin-top:10px' placeholder='ব্যানার বর্ণনা...'></textarea><button class='btn green' style='margin-top:10px' onclick="saveBanner()">💾 ব্যানার সেভ করুন</button></div><div id='listBanners' style='padding:0 14px 14px'>কোনো ব্যানার নাই।</div></div></div>
+<div id='tab-notify' class='hidden'><div class='box'><h3>🔔 পুশ নোটিফিকেশন - সব ইউজারকে মেসেজ পাঠান</h3><div style='padding:14px'><input class='inp' id='notiTitle' placeholder='টাইটেল: নতুন অফার এসেছে!'/><textarea class='inp' id='notiMsg' style='margin-top:10px' placeholder='মেসেজ: আজকে 40GB মাত্র 499 টাকায়...'></textarea><button class='btn orange' style='margin-top:10px' onclick="sendNotify()">📣 সবাইকে পাঠান</button></div><div id='notiLog' style='padding:0 14px 14px;color:#64748b'>এখনো কোনো নোটিফিকেশন পাঠানো হয়নি।</div></div></div>
+<div id='tab-paynum' class='hidden'><div class='box'><h3>💳 পেমেন্ট নাম্বার / মেথড - ইউজার এই নাম্বারে টাকা পাঠাবে</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='payBkash' placeholder='bKash Personal: 01327710004'/><input class='inp' id='payNagad' placeholder='Nagad Personal: 01327710004'/><input class='inp' id='payRocket' placeholder='Rocket: 01327710004'/><input class='inp' id='payUpay' placeholder='Upay: 01327710004'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="savePayNum()">💾 পেমেন্ট নাম্বার সেভ করুন</button><p style='font-size:12px;color:#64748b;margin-top:8px'>ইউজার Add Money করার সময় এই নাম্বারগুলা দেখবে।</p></div></div></div>
+<div id='tab-bankacc' class='hidden'><div class='box'><h3>🏦 ব্যাংক একাউন্ট ডিটেইলস</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='bankName' placeholder='ব্যাংক নাম: DBBL / Islami Bank'/><input class='inp' id='bankAcc' placeholder='একাউন্ট নাম্বার'/><input class='inp' id='bankHolder' placeholder='একাউন্ট হোল্ডার: Nahid Hasan'/><input class='inp' id='bankBranch' placeholder='ব্রাঞ্চ: Rangpur'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="saveBankAcc()">💾 ব্যাংক একাউন্ট সেভ করুন</button></div></div></div>
+<div id='tab-trx' class='hidden'><div class='box'><h3>✅ TrxID ভেরিফাই</h3><div style='padding:14px'><input class='inp' id='trxInput' placeholder='TrxID লিখুন: 9A12345678'/><button class='btn' style='margin-top:10px' onclick="verifyTrx()">🔍 ভেরিফাই করুন</button><div id='trxResult' style='margin-top:12px;font-size:14px'></div></div></div></div>
+<div id='tab-settings' class='hidden'><div class='box'><h3>⚙️ সেটিংস - সার্ভিস চার্জ, মিনিমাম Add Money</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' value='10' placeholder='সার্ভিস চার্জ: 10 টাকা'/><input class='inp' value='50' placeholder='মিনিমাম Add Money: 50'/><input class='inp' value='10' placeholder='মিনিমাম Recharge: 10'/><input class='inp' value='2' placeholder='রিচার্জ কমিশন: 2%'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="alert('Settings Saved ✅')">💾 সেটিংস সেভ করুন</button></div></div></div>
 </div></div></div>
 <script type='module'>
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { getFirestore, doc, collection, onSnapshot, updateDoc, addDoc, deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const FIREBASE_CONFIG = { apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4", authDomain: "my-telecom-8da12.firebaseapp.com", projectId: "my-telecom-8da12", storageBucket: "my-telecom-8da12.firebasestorage.app", messagingSenderId: "474795326124", appId: "1:474795326124:web:9d80d760e4a495a8683d09" };
-const app = initializeApp(FIREBASE_CONFIG);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app = initializeApp(FIREBASE_CONFIG); const auth = getAuth(app); const db = getFirestore(app);
 let users=[], orders=[], offers=[];
 const ADMIN_EMAIL='01327710004@tel.app';
-const TIERS=[{name:'গ্রাহক (Customer)',code:'CUSTOMER',fee:'ফ্রি (৳0.00)',add:'৳ 0.00 / হাজারে',rec:'2.00%',bank:'কমিশন: ৳0.00 | চার্জ: ৳5.00',color:'#64748b'},{name:'রিটেইলার (Retailer)',code:'RETAILER',fee:'৳ 50.00',add:'৳ 25.00 / হাজারে',rec:'2.80%',bank:'কমিশন: ৳5.00 | চার্জ: ৳3.00',color:'#2563eb'},{name:'ডিলার (Dealer)',code:'DEALER',fee:'৳ 100.00',add:'৳ 30.00 / হাজারে',rec:'3.20%',bank:'কমিশন: ৳8.00 | চার্জ: ৳2.00',color:'#a855f7'},{name:'ডিজিএম (DGM)',code:'DGM',fee:'৳ 200.00',add:'৳ 35.00 / হাজারে',rec:'3.50%',bank:'কমিশন: ৳10.00 | চার্জ: ৳0.00',color:'#f97316'},{name:'হাউস (House)',code:'HOUSE',fee:'৳ 300.00',add:'৳ 40.00 / হাজারে',rec:'3.80%',bank:'কমিশন: ৳12.00 | চার্জ: ৳0.00',color:'#dc2626'},{name:'সাব-অ্যাডমিন (Sub-Admin)',code:'SUB_ADMIN',fee:'৳ 500.00',add:'৳ 45.00 / হাজারে',rec:'4.00%',bank:'কমিশন: ৳15.00 | চার্জ: ৳0.00',color:'#16a34a'}];
-window.showTab=(t,el)=>{ document.querySelectorAll('.side button').forEach(b=>b.classList.remove('on')); if(el) el.classList.add('on'); ['dash','recharge','addmoney','bill','bank','mfs','trans','users','tiers','offers'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden')); document.getElementById('tab-'+t).classList.remove('hidden'); const titles={dash:'📊 অ্যাডমিন কন্ট্রোল ও ড্যাশবোর্ড ওভারভিউ',recharge:'📱 Recharge & Drive',addmoney:'💰 Add Money Requests',bill:'🧾 Bill Payments',bank:'🏦 Bank Transfers',mfs:'📲 MFS Orders',trans:'🔄 All Transactions',users:'👥 গ্রাহক একাউন্ট ও মাল্টি-ব্যালেন্স',tiers:'⭐ ইউজার লেভেল ও কমিশন',offers:'🎁 Drive Offers'}; document.getElementById('pageTitle').innerText=titles[t]||'Dashboard'; };
-document.getElementById('logoutBtn').onclick=()=>signOut(auth);
-document.getElementById('loginBtn').onclick=async()=>{ const ph=document.getElementById('aPhone').value.trim(); const pw=document.getElementById('aPass').value; document.getElementById('aMsg').innerText='Login হচ্ছে...'; try{ await signInWithEmailAndPassword(auth, ph+'@tel.app', pw); }catch(e){ document.getElementById('aMsg').innerText='ভুল: '+e.message; } };
-onAuthStateChanged(auth,(u)=>{ if(!u){ document.getElementById('loginBox').classList.remove('hidden'); document.getElementById('adminBox').classList.add('hidden'); return; } if(u.email!==ADMIN_EMAIL){ document.getElementById('aMsg').innerText='আপনি Admin না - '+u.email; signOut(auth); return; } document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); loadAll(); renderTiers(); });
-function loadAll(){
-try{ onSnapshot(collection(db,'users'),(snap)=>{ users=[]; snap.forEach(d=>users.push({id:d.id,...d.data()})); renderUsers(); updateStats(); }); }catch(e){}
-try{ onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),(snap)=>{ orders=[]; snap.forEach(d=>orders.push({id:d.id,...d.data()})); renderOrders(); updateStats(); }); }catch(e){}
-try{ onSnapshot(collection(db,'offers'),(snap)=>{ offers=[]; snap.forEach(d=>offers.push({id:d.id,...d.data()})); renderOffers(); }); }catch(e){}
-}
-function updateStats(){ let rec=0, recC=0, add=0, addC=0, addP=0, addPAmt=0, bal=0; orders.forEach(o=>{ if(o.type=='addmoney'){ if(o.status=='pending'){addP++; addPAmt+=Number(o.amount||0);} if(o.status=='done'||o.status=='approved'){add+=Number(o.amount||0); addC++;} } else { if(o.status=='done'||o.status=='approved'){rec+=Number(o.amount||0); recC++;} } }); users.forEach(u=>bal+=Number(u.balance||0)); document.getElementById('statRecharge').innerText='৳ '+rec.toFixed(2); document.getElementById('statRechargeC').innerText='আজকের বিক্রি ('+recC+' টি অর্ডার)'; document.getElementById('statRechargeM').innerText=rec; document.getElementById('statAdd').innerText='৳ '+add.toFixed(2); document.getElementById('statAddC').innerText='আজকের লেনদেন ('+addC+' টি)'; document.getElementById('statAddP').innerText=addP; document.getElementById('statMfs').innerText='৳ '+add.toFixed(2); document.getElementById('topUsers').innerText=users.length; document.getElementById('donutRec').innerText=rec; document.getElementById('donutAdd').innerText=add; document.getElementById('addPendC').innerText=addP+' টি'; document.getElementById('addPendAmt').innerText='৳ '+addPAmt; document.getElementById('addDoneC').innerText=addC+' টি'; document.getElementById('userCountPill').innerText='মোট প্রাপ্ত গ্রাহক: '+users.length+' জন'; document.getElementById('chartBars').innerHTML=[0,0,0,0,0,0,rec].map(v=>`<div style='flex:1;text-align:center'><div style='height:${Math.min(100, v? 80:8)}px;background:${v?'#16a34a':'#e2e8f0'};border-radius:8px 8px 0 0'></div><div style='font-size:11px;margin-top:4px'>৳${v}</div></div>`).join(''); }
-function orderRow(o){ return `<div class='row'><div><b>${o.title||o.type}</b><br/><small>${o.phone||''} | To: ${o.number||''} | ${o.operator||''} | ${o.createdAt?new Date(o.createdAt.seconds*1000).toLocaleString():''}</small></div><div><b>৳ ${o.amount}</b><br/><span class='st ${o.status}'>${o.status}</span></div><div>${o.status=='pending'?`<button class='btn green' onclick="approveOrder('${o.id}')">Approve</button> <button class='btn red' onclick="rejectOrder('${o.id}')">Reject</button>`:''}</div></div>`; }
-function renderOrders(){ const pend=orders.filter(o=>o.status=='pending'); document.getElementById('dashPending').innerHTML=pend.length?pend.map(orderRow).join(''):'<div style="padding:16px;color:#64748b">কোনো Pending অর্ডার নাই - সব Approve করা</div>'; document.getElementById('listRecharge').innerHTML=orders.filter(o=>o.type!='addmoney').map(orderRow).join('')||'<div style="padding:16px;color:#64748b">কোনো অর্ডার নাই</div>'; document.getElementById('listAdd').innerHTML=orders.filter(o=>o.type=='addmoney').map(orderRow).join('')||'<div style="padding:16px;color:#64748b">কোনো রিকোয়েস্ট নাই</div>'; document.getElementById('listMfs').innerHTML=orders.filter(o=>o.type=='addmoney').map(orderRow).join('')||'<div style="padding:16px;color:#64748b">কোনো মোবাইল ব্যাংকিং অর্ডার পাওয়া যায়নি</div>'; document.getElementById('listTrans').innerHTML=orders.map(orderRow).join('')||'<div style="padding:16px;color:#64748b">কোনো লেনদেন রেকর্ড পাওয়া যায়নি।</div>'; }
-window.approveOrder=async(id)=>{ const o=orders.find(x=>x.id==id); if(!o) return; if(!confirm('Approve করবেন? ৳ '+o.amount)) return; await updateDoc(doc(db,'orders',id),{status:'done'}); if(o.type=='addmoney'){ const u=users.find(x=>x.id==o.userId); if(u){ await updateDoc(doc(db,'users',o.userId),{balance:Number(u.balance||0)+Number(o.amount||0)}); } } alert('Approved Done'); };
-window.rejectOrder=async(id)=>{ if(!confirm('Reject করবেন?')) return; await updateDoc(doc(db,'orders',id),{status:'rejected'}); };
-window.renderUsers=async()=>{ const q=(document.getElementById('searchUser')?.value||'').toLowerCase(); const f=users.filter(u=>(u.name||'').toLowerCase().includes(q)||(u.phone||'').includes(q)); document.getElementById('listUsers').innerHTML=`<table><tr><th>ID ও লেভেল</th><th>গ্রাহকের নাম ও ফোন</th><th>মেইন ব্যালেন্স (রিচার্জ)</th><th>ড্রাইভ ব্যালেন্স (অফার)</th><th>ব্যাংক ব্যালেন্স</th><th>মোট ব্যালেন্স</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>${f.map((u,i)=>`<tr><td>#${i+1}<br/><span class='st' style='background:#eef2ff;color:#1e293b'>${u.role||'Customer'}</span><br/><small>USER-${u.id.slice(0,4).toUpperCase()}</small></td><td><b>${u.name||'User'}</b><br/><small>${u.phone||''}</small></td><td>৳ ${(u.balance||0).toFixed(2)}<br/><small>মোবাইল রিচার্জ</small></td><td>৳ 0.00<br/><small>ড্রাইভ অফার</small></td><td>৳ 0.00<br/><small>ব্যাংকিং ও বিল পে</small></td><td><b>৳ ${(u.balance||0).toFixed(2)}</b></td><td><span class='st active'>সক্রিয়</span></td><td><button class='btn' onclick="changeBal('${u.id}',1)">💰 ব্যালেন্স / লেভেল</button> <button class='btn light' onclick="changeLevel('${u.id}')">✏️</button> <button class='btn red' onclick="changeBal('${u.id}',-1)">-</button></td></tr>`).join('')}</table>`||'কোনো ইউজার নাই'; };
-window.changeBal=async(id,sign)=>{ const amt=Number(prompt('কত টাকা? যেমন: 500')); if(!amt) return; const u=users.find(x=>x.id==id); await updateDoc(doc(db,'users',id),{balance:Number(u.balance||0)+(amt*sign)}); alert('Balance Updated - অ্যাডমিন এডজাস্টমেন্ট'); };
-window.changeLevel=async(id)=>{ const lvl=prompt('Level লিখুন: Customer / Retailer / Dealer / DGM / House / Sub-Admin'); if(!lvl) return; await updateDoc(doc(db,'users',id),{role:lvl}); alert('Level Updated'); };
-function renderTiers(){ document.getElementById('tiersBody').innerHTML=TIERS.map((t,i)=>`<tr><td><span class='st' style='background:${t.color};color:#fff'>${t.name}</span><br/><small>#${i+1} | ${t.code}</small></td><td>${t.fee}</td><td>${t.add}</td><td><span class='st' style='background:#dbeafe'>${t.rec}</span></td><td>${t.bank}</td><td>${i==0?users.length:0} জন</td><td><button class='btn light' onclick="alert('Edit: ${t.name} - Fee ${t.fee}, Recharge ${t.rec}')">✏️ এডিট</button></td></tr>`).join(''); }
-document.getElementById('addOfferBtn').onclick=async()=>{ const title=document.getElementById('oTitle').value; const price=Number(document.getElementById('oPrice').value); const op=document.getElementById('oOp').value; const val=document.getElementById('oValid').value; if(!title||!price) return alert('Title ও Price দিন'); await addDoc(collection(db,'offers'),{title,price,operator:op,validity:val}); alert('Offer Added'); };
-function renderOffers(){ document.getElementById('listOffers').innerHTML=`<table><tr><th>অপারেটর</th><th>অফারের বিবরণ</th><th>ভলিউম</th><th>মেয়াদ</th><th>ড্রাইভ মূল্য</th><th>রেগুলার মূল্য</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr>${offers.map(o=>`<tr><td><span class='st' style='background:#2563eb;color:#fff'>${o.operator}</span></td><td><b>${o.title}</b></td><td>—</td><td>${o.validity||''}</td><td><b>৳ ${o.price}</b></td><td>৳ ${o.price}</td><td><span class='st active'>সক্রিয়</span></td><td><button class='btn red' onclick="delOffer('${o.id}')">🗑️</button></td></tr>`).join('')}</table>`||'কোনো অফার নাই'; }
-window.delOffer=async(id)=>{ if(!confirm('Delete?')) return; await deleteDoc(doc(db,'offers',id)); };
-</script>
-</body></html>
+const TIERS=[{name:'গ্রাহক (Customer)',code:'CUSTOMER',fee:'ফ্রি (৳0.00)',add:'৳ 0.00 / হাজারে',rec:'2.00%',bank:'কমিশন: ৳0.00 | চার্জ: ৳5.00',color:'#64748b'},{name:'রিটেইলার (Retailer)',code:'RETAILER',fee:'৳ 50.00',add:'৳ 25.00 / হাজারে',rec:'2.80%',bank:'কমিশন: ৳5.00 | চার্জ: ৳3.00',color:'#2563eb'},{name:'ডিলার (Dealer)',code:'DEALER',fee:'৳ 100.00',add:'৳ 30.00 / হাজারে',rec:'3.20%',bank:'কমিশন: ৳8.00 | চার্জ: ৳2.00',color:'#a855f7'},{name:'ডিজিএম (DGM)',code:'DGM',fee:'৳ 200.00',add:'৳ 35.00 / হাজারে',rec:'3.50%',bank:'কমিশন: ৳10.00 | চার্জ: ৳0.00',color:'#f97316'},{name:'হাউস (House)',code:'HOUSE',
