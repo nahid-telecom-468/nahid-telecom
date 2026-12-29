@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nahid Telecom V30</title>
+<title>Nahid Telecom V35</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#f8fafc;padding-bottom:78px}
@@ -44,6 +44,8 @@ button{border:0;cursor:pointer}
 .fRow input{border:0;background:transparent;padding:10px 0;outline:none;width:100%}
 .histCard{display:flex;gap:10px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;margin-bottom:10px;background:#fff}
 .tag{background:#16a34a;color:#fff;padding:3px 8px;border-radius:6px;font-size:11px}
+.lvlBtn{width:100%;padding:13px;border-radius:12px;background:#eef2ff;color:#1e293b;font-weight:700;margin-bottom:10px;text-align:left}
+.lvlBtn.active{background:#16a34a;color:#fff}
 </style>
 </head>
 <body>
@@ -125,10 +127,10 @@ button{border:0;cursor:pointer}
 </div>
 <div id="page-home" class="page">
 <div class="balWrap">
-<div class="balCard blue"><span style="font-size:28px">▭</span><p>Main balance</p><h2>৳ <span id="balMain">***</span> <span onclick="toggleEye()" style="cursor:pointer" id="eyeBtn">🙈</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
-<div class="balCard yellow"><span style="font-size:28px">🏷️</span><p>Drive balance</p><h2>৳ <span id="balDrive">***</span> <span onclick="toggleEye()" style="cursor:pointer">👁️</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
-<div class="balCard sky"><span style="font-size:28px">🏦</span><p>Bank balance</p><h2>৳ <span id="balBank">***</span> <span onclick="toggleEye()" style="cursor:pointer">👁️</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
-<div class="balCard orange"><span style="font-size:28px">🛒</span><p>Shop balance</p><h2>৳ <span id="balShop">***</span> <span onclick="toggleEye()" style="cursor:pointer">👁️</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
+<div class="balCard blue"><span style="font-size:28px">▭</span><p>Main balance</p><h2>৳ <span id="balMain">***</span> <span onclick="toggleEye()" style="cursor:pointer" class="eyeIcon" id="eyeBtn">🙈</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
+<div class="balCard yellow"><span style="font-size:28px">🏷️</span><p>Drive balance</p><h2>৳ <span id="balDrive">***</span> <span onclick="toggleEye()" style="cursor:pointer" class="eyeIcon">🙈</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
+<div class="balCard sky"><span style="font-size:28px">🏦</span><p>Bank balance</p><h2>৳ <span id="balBank">***</span> <span onclick="toggleEye()" style="cursor:pointer" class="eyeIcon">🙈</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
+<div class="balCard orange"><span style="font-size:28px">🛒</span><p>Shop balance</p><h2>৳ <span id="balShop">***</span> <span onclick="toggleEye()" style="cursor:pointer" class="eyeIcon">🙈</span></h2><button class="addBal" onclick="show('addmoney')">Add balance</button><br><br><br><button class="trBtn" onclick="show('bank')">➤ Transfer</button><small style="float:right">Balance</small></div>
 </div>
 <p style="padding:0 12px"><b>Quick Link</b></p>
 <div class="grid">
@@ -213,8 +215,24 @@ button{border:0;cursor:pointer}
 <div class="box"><p id="kycNow">Status: চেক হচ্ছে...</p><label>পূর্ণ নাম</label><input class="inp" id="kycName" placeholder="Md Nahid Hasan"><br><br><label>NID</label><input class="inp" id="kycNid" placeholder="১০ / ১৭ ডিজিট"><br><br><button class="btn" onclick="submitKyc()">✅ KYC জমা দিন</button><br><br><button class="btn btn2" onclick="goBack()">← ব্যাক</button></div>
 </div>
 <div id="page-profile" class="page hidden">
-<div class="head"><button class="back" onclick="goBack()">←</button><b>👤 প্রোফাইল</b></div>
-<div class="box" style="text-align:center"><h2 id="pName">Md Nahid Hasan</h2><p id="pId">ID: NT-0000</p><p id="pPhone">01327710004</p><p id="pLevel">Diamond</p><button class="btn btn2" onclick="goBack()">← ব্যাক</button></div>
+<div class="head"><button class="back" onclick="goBack()">←</button><b>⭐ Membership</b></div>
+<div class="box" style="text-align:center;background:#16a34a;color:#fff">
+<h2 id="pName" style="margin:5px 0">Md Nahid Hasan</h2>
+<p id="pId" style="margin:2px">ID: NT-0000</p>
+<p id="pPhone" style="margin:2px">01327710004</p>
+<p id="pLevel" style="background:#fff;color:#16a34a;display:inline-block;padding:6px 18px;border-radius:99px;font-weight:800">Retailer</p>
+</div>
+<div class="box">
+<b>👤 নাম বদলান</b><br><br>
+<input class="inp" id="editName" placeholder="নতুন নাম লিখেন">
+<br><br>
+<button class="btn" onclick="saveName()">✅ নাম সেভ করেন</button>
+<br><br>
+<b>⭐ লেভেল বদলান - টোটাল ৯টা, যেইটাতে চাপ দিবেন ওইটাই হবে</b><br><br>
+<div id="levelList"></div>
+<br>
+<button class="btn btn2" onclick="goBack()">← ব্যাক</button>
+</div>
 </div>
 <div id="page-history" class="page hidden">
 <div class="head"><button class="back" onclick="goBack()">←</button><b>History</b></div>
@@ -280,170 +298,20 @@ button{border:0;cursor:pointer}
 </div>
 <script>
 var cur=null,uid=null,kyc="none",orders=[],showBal=false,realBal=0;
+var LEVELS=[['Royal',15000],['Uddokta',10000],['Power Club',5000],['Diamond',3000],['Gold',2000],['Agent',1000],['HOUSE',600],['Dealer',400],['Retailer',200]];
+function cleanLevel(l){if(!l)return 'Retailer';return String(l).split(' (')[0].split(' - ')[0].trim()}
 function getUsers(){try{return JSON.parse(localStorage.getItem('nt_users')||'{}')}catch(e){return{}}}
 function saveUsers(u){localStorage.setItem('nt_users',JSON.stringify(u))}
 function getOrders(){try{return JSON.parse(localStorage.getItem('nt_orders')||'[]')}catch(e){return[]}}
 function saveOrders(o){localStorage.setItem('nt_orders',JSON.stringify(o))}
 function toggleEye(){
 showBal=!showBal;
-var e=document.getElementById('eyeBtn');
-if(e)e.innerText=showBal?'👁️':'🙈';
+var all=document.querySelectorAll('.eyeIcon');
+for(var i=0;i<all.length;i++){all[i].innerText=showBal?'👁️':'🙈'}
 document.getElementById('balMain').innerText=showBal?realBal.toFixed(2):'***';
 document.getElementById('balDrive').innerText=showBal?'0.00':'***';
 document.getElementById('balBank').innerText=showBal?'0.00':'***';
 document.getElementById('balShop').innerText=showBal?'0.00':'***';
 }
 function showLogin(t){
-document.getElementById('loginBox').classList.toggle('hidden',t!=='login');
-document.getElementById('regBox').classList.toggle('hidden',t!=='reg');
-document.getElementById('bottomNav').style.display='none';
-}
-function show(p){
-var a=document.querySelectorAll('.page');
-for(var i=0;i<a.length;i++)a[i].classList.add('hidden');
-var el=document.getElementById('page-'+p);
-if(el)el.classList.remove('hidden');
-closeDrawer();
-window.scrollTo(0,0);
-}
-function goBack(){show('home')}
-function toggleDrawer(){
-var d=document.getElementById('drawer');
-var o=document.getElementById('ov');
-if(d.classList.contains('open')){d.classList.remove('open');o.classList.add('hidden')}
-else{d.classList.add('open');o.classList.remove('hidden')}
-}
-function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('ov').classList.add('hidden')}
-function setAmt(v){document.getElementById('recAmt').value=v}
-function doLogout(){localStorage.removeItem('nt_user');location.reload()}
-function autoOp(){
-var n=document.getElementById('recNum').value;
-var p=n.slice(0,3);
-var o='📱',t='অপারেটর অটো আসবে';
-if(p=='017'||p=='013'){o='🔵 GP';t='Grameenphone'}
-if(p=='018'){o='🔴 Robi';t='Robi'}
-if(p=='016'){o='🔴 Airtel';t='Airtel'}
-if(p=='019'){o='🟠 BL';t='Banglalink'}
-if(p=='014'){o='🧡 BL';t='Banglalink'}
-if(p=='015'){o='🟢 Teletalk';t='Teletalk'}
-document.getElementById('opLogo').innerText=o;
-document.getElementById('opName').innerText=t;
-}
-function setPay(m){
-var map={bKash:'01327710004',Nagad:'01700895417',Rocket:'01700895417',Upay:'01700895417'};
-document.getElementById('payBox').innerHTML=m+' নাম্বার: <b>'+map[m]+'</b><br><small>এই নাম্বারে Send Money করে TrxID দিন</small>';
-}
-function calcA(v){document.getElementById('calc').value+=v}
-function calcC(){document.getElementById('calc').value=''}
-function calcE(){try{document.getElementById('calc').value=eval(document.getElementById('calc').value)}catch(e){}}
-function doCmp(){var t=document.getElementById('cmpTxt').value;if(!t)return alert('মেসেজ লিখেন');alert('Complain পাঠানো হয়েছে ✅')}
-function renderHist(){
-orders=getOrders().filter(function(o){return o.userId==uid});
-var h=orders.map(function(o){return '<div class="histCard"><div style="font-size:22px">📦</div><div style="flex:1"><b>'+o.phone+'</b> <span style="float:right">৳'+o.amount+'</span><br><small>'+o.title+'</small> <span class="tag">Complete</span><br><small>Trnx: '+(o.trxId||'NT-'+o.amount)+'</small></div></div>'}).join('')||'কোনো লেনদেন নাই';
-document.getElementById('histList').innerHTML=h;
-document.getElementById('histList2').innerHTML=h;
-document.getElementById('offerHist').innerHTML=h;
-}
-function startApp(phone){
-uid=phone;
-var users=getUsers();
-cur=users[phone];
-if(!cur)return;
-localStorage.setItem('nt_user',phone);
-document.getElementById('loginBox').classList.add('hidden');
-document.getElementById('regBox').classList.add('hidden');
-document.getElementById('appBox').classList.remove('hidden');
-document.getElementById('bottomNav').style.display='grid';
-kyc=phone=='01327710004'?'approved':(cur.kycStatus||'none');
-var nm=cur.name||'User';
-var lv=cur.level||'Diamond';
-document.getElementById('uName').innerText=cur.phone;
-document.getElementById('uLevel').innerText=lv;
-document.getElementById('avL').innerText=nm.charAt(0);
-document.getElementById('dName').innerText=nm;
-document.getElementById('dPhone').innerText=cur.phone;
-document.getElementById('dLevel').innerText=lv;
-document.getElementById('pName').innerText=nm;
-document.getElementById('pLevel').innerText=lv;
-document.getElementById('pId').innerText='ID: NT-'+phone.slice(-4);
-document.getElementById('pPhone').innerText=cur.phone;
-document.getElementById('refLink').innerText='https://nahid-telecom-468.github.io/nahid-telecom/refer/'+phone.slice(-6);
-realBal=Number(cur.balance||0);
-document.getElementById('balMain').innerText=showBal?realBal.toFixed(2):'***';
-document.getElementById('dBal').innerText=realBal.toFixed(0);
-document.getElementById('kycNow').innerText='Status: '+(kyc=='approved'?'✅ KYC Approved':kyc=='pending'?'⏳ KYC Pending':'❌ KYC হয় নাই');
-renderHist();
-}
-function doReg(){
-var ph=(document.getElementById('rPhone').value||'').trim();
-var pw=document.getElementById('rPass').value;
-var nm=document.getElementById('rName').value.trim()||'User '+ph.slice(-4);
-var lv=document.getElementById('rLevel').value;
-if(ph.length<11){alert('নাম্বার ১১ ডিজিট হতে হবে');return}
-if(pw.length<4){alert('পাসওয়ার্ড ৪+ হতে হবে');return}
-var users=getUsers();
-users[ph]={phone:ph,name:nm,level:lv,password:pw,pin:document.getElementById('rPin').value,balance:0,kycStatus:ph=='01327710004'?'approved':'none',nid:document.getElementById('rNid').value};
-saveUsers(users);
-alert('একাউন্ট তৈরি ✅ এখন ঢুকতেছে...');
-startApp(ph);
-}
-function doLogin(){
-var ph=document.getElementById('uPhone').value.trim();
-var pw=document.getElementById('uPass').value;
-if(ph.length<11||!pw){document.getElementById('uMsg').innerText='নাম্বার + পাসওয়ার্ড দিন';return}
-var users=getUsers();
-var u=users[ph];
-if(!u){document.getElementById('uMsg').innerText='এই নাম্বারে একাউন্ট নাই - নিচে Sign Up করেন';return}
-if(u.password!==pw){document.getElementById('uMsg').innerText='পাসওয়ার্ড ভুল - Sign Up এ গিয়ে একই নাম্বার দিয়ে নতুন পাসওয়ার্ড দেন';return}
-document.getElementById('uMsg').innerText='';
-startApp(ph);
-}
-function checkKyc(){if(kyc!=='approved'){alert('❌ আগে KYC করেন!');show('kyc');return false}return true}
-window.onload=function(){
-var saved=localStorage.getItem('nt_user');
-if(saved&&getUsers()[saved]){startApp(saved)}
-else{document.getElementById('bottomNav').style.display='none'}
-};
-function addOrder(title,amt,trx){
-var o=getOrders();
-o.push({userId:uid,phone:cur.phone,title:title,amount:amt,trxId:trx||'',type:'recharge',status:'pending'});
-saveOrders(o);
-renderHist();
-}
-function buyOffer(){alert('অর্ডার পাঠানো হয়েছে ✅')}
-function doRecharge(){
-if(!checkKyc())return;
-var amt=Number(document.getElementById('recAmt').value);
-if(!amt)return alert('পরিমাণ দিন');
-addOrder('Mobile Recharge',amt);
-alert('রিচার্জ পাঠানো হয়েছে ✅');
-show('home');
-}
-function doAddMoney(){
-if(!checkKyc())return;
-var amt=Number(document.getElementById('trxAmt').value);
-var trx=document.getElementById('trxId').value;
-if(!amt||!trx)return alert('TrxID ও পরিমাণ দিন');
-addOrder('Add Money',amt,trx);
-alert('Add Money পাঠানো হয়েছে ✅');
-}
-function doBank(){
-if(!checkKyc())return;
-var amt=Number(document.getElementById('bankAmt').value);
-if(!amt)return alert('পরিমাণ দিন');
-addOrder('Bank Transfer',amt);
-alert('ব্যাংক পাঠানো হয়েছে ✅');
-}
-function submitKyc(){
-var n=document.getElementById('kycName').value.trim();
-var nid=document.getElementById('kycNid').value.trim();
-if(!n||nid.length<10)return alert('নাম + NID নাম্বার দিন');
-var users=getUsers();
-users[uid].name=n;users[uid].nid=nid;users[uid].kycStatus='pending';
-saveUsers(users);
-alert('✅ KYC জমা হয়েছে!');
-show('home');
-}
-</script>
-</body>
-</html>
+document.getElementById('login
