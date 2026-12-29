@@ -26,15 +26,14 @@ button{border:0;cursor:pointer}input,select{outline:none}
 </style></head><body>
 <div class='app'>
 <div id='loginBox' style='max-width:420px;margin:60px auto;background:#fff;padding:22px;border-radius:18px'>
-<h2 style='margin:0'>MFS Admin</h2><p style='color:#64748b'>Nahid Telecom Admin Panel</p>
+<h2 style='margin:0'>MFS Admin V3</h2><p style='color:#64748b'>Nahid Telecom Admin Panel</p>
 <div class='field'><label>Admin Mobile</label><input class='inp' id='aPhone' style='width:100%' placeholder='01XXXXXXXXX'/></div>
 <div class='field'><label>Password</label><input class='inp' id='aPass' type='password' style='width:100%' placeholder='******'/></div>
-<button class='btn' style='width:100%;padding:13px' onclick='adminLogin()'>Login Admin</button>
+<button class='btn' id='loginBtn' style='width:100%;padding:13px'>Login Admin</button>
 <p id='aMsg' style='color:red;font-size:13px;text-align:center'></p>
-<p style='font-size:12px;color:#64748b;text-align:center'>Firestore এ users এ গিয়ে আপনার ডকুমেন্টে role = admin লিখতে হবে।</p>
 </div>
 <div id='adminBox' class='hidden'>
-<div class='top'><div><b>MFS Admin</b><br/><small>Telecom & Banking Hub</small></div><div><span id='adminName'>admin</span> <button class='btn red' onclick='logout()'>Logout</button></div></div>
+<div class='top'><div><b>MFS Admin</b><br/><small>Telecom & Banking Hub</small></div><div><span id='adminName'>admin</span> <button class='btn red' id='logoutBtn'>Logout</button></div></div>
 <div class='menu'>
 <button class='on' onclick="showTab('dash',this)">Dashboard</button>
 <button onclick="showTab('recharge',this)">Recharge & Drive</button>
@@ -53,39 +52,39 @@ button{border:0;cursor:pointer}input,select{outline:none}
 <div class='box'><h3>Pending Orders</h3><div id='dashPending'>Loading...</div></div>
 </div>
 <div id='tab-recharge' class='hidden'><div class='box'><h3>Recharge & Drive Orders</h3><div id='listRecharge'>Loading...</div></div></div>
-<div id='tab-addmoney' class='hidden'><div class='box'><h3>Add Money Requests (bKash / Nagad / Rocket)</h3><div id='listAdd'>Loading...</div></div></div>
+<div id='tab-addmoney' class='hidden'><div class='box'><h3>Add Money Requests</h3><div id='listAdd'>Loading...</div></div></div>
 <div id='tab-users' class='hidden'><div class='box'><h3>Users & Balance</h3><div style='padding:12px'><input class='inp' id='searchUser' placeholder='নাম / নাম্বার দিয়ে খুঁজুন' oninput='renderUsers()'/></div><div id='listUsers'>Loading...</div></div></div>
-<div id='tab-offers' class='hidden'><div class='box'><h3>Drive Offer যোগ করুন</h3><div style='padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='oTitle' placeholder='Offer Title: 40GB 30 Days'/><input class='inp' id='oPrice' type='number' placeholder='Price: 499'/><select class='inp' id='oOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option><option>Teletalk</option></select><input class='inp' id='oValid' placeholder='Validity: 30 Days'/></div><div style='padding:0 16px 16px'><button class='btn green' onclick='addOffer()'>Add Offer</button></div></div><div class='box'><h3>সব অফার</h3><div id='listOffers'>Loading...</div></div></div>
+<div id='tab-offers' class='hidden'><div class='box'><h3>Drive Offer যোগ করুন</h3><div style='padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='oTitle' placeholder='Offer Title: 40GB 30 Days'/><input class='inp' id='oPrice' type='number' placeholder='Price: 499'/><select class='inp' id='oOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option><option>Teletalk</option></select><input class='inp' id='oValid' placeholder='Validity: 30 Days'/></div><div style='padding:0 16px 16px'><button class='btn green' id='addOfferBtn'>Add Offer</button></div></div><div class='box'><h3>সব অফার</h3><div id='listOffers'>Loading...</div></div></div>
 <div id='tab-trans' class='hidden'><div class='box'><h3>সব লেনদেন হিস্ট্রি</h3><div id='listTrans'>Loading...</div></div></div>
 </div>
 </div>
 <script type='module'>
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import { getFirestore, doc, collection, onSnapshot, getDoc, updateDoc, addDoc, deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import { getFirestore, doc, collection, onSnapshot, updateDoc, addDoc, deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 const FIREBASE_CONFIG = { apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4", authDomain: "my-telecom-8da12.firebaseapp.com", projectId: "my-telecom-8da12", storageBucket: "my-telecom-8da12.firebasestorage.app", messagingSenderId: "474795326124", appId: "1:474795326124:web:9d80d760e4a495a8683d09" };
 const app = initializeApp(FIREBASE_CONFIG);
 const auth = getAuth(app);
 const db = getFirestore(app);
-let me=null, users=[], orders=[], offers=[];
+let users=[], orders=[], offers=[];
+const ADMIN_EMAIL='01327710004@tel.app';
 window.showTab=(t,el)=>{ document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('on')); el.classList.add('on'); ['dash','recharge','addmoney','users','offers','trans'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden')); document.getElementById('tab-'+t).classList.remove('hidden'); };
-window.logout=()=>signOut(auth);
-window.adminLogin=async()=>{ const ph=document.getElementById('aPhone').value.trim(); const pw=document.getElementById('aPass').value; try{ await signInWithEmailAndPassword(auth, ph+'@tel.app', pw); }catch(e){ document.getElementById('aMsg').innerText=e.message; } };
-onAuthStateChanged(auth, async(u)=>{ if(!u){ document.getElementById('loginBox').classList.remove('hidden'); document.getElementById('adminBox').classList.add('hidden'); return; } const s=await getDoc(doc(db,'users',u.uid)).if(u.email !== '01327710004@tel.app'){ document.getElementById('aMsg').innerText='আপনি Admin না। Firestore এ users এ গিয়ে role = admin লিখুন'; await signOut(auth); return; } me=s.data(); document.getElementById('adminName').innerText=me.name||'admin'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); loadAll(); });
+document.getElementById('logoutBtn').onclick=()=>signOut(auth);
+document.getElementById('loginBtn').onclick=async()=>{ const ph=document.getElementById('aPhone').value.trim(); const pw=document.getElementById('aPass').value; document.getElementById('aMsg').innerText='Login হচ্ছে...'; try{ await signInWithEmailAndPassword(auth, ph+'@tel.app', pw); }catch(e){ document.getElementById('aMsg').innerText='ভুল: '+e.message; } };
+onAuthStateChanged(auth,(u)=>{ if(!u){ document.getElementById('loginBox').classList.remove('hidden'); document.getElementById('adminBox').classList.add('hidden'); return; } if(u.email!==ADMIN_EMAIL){ document.getElementById('aMsg').innerText='আপনি Admin না - '+u.email; signOut(auth); return; } document.getElementById('adminName').innerText='Nahid - Admin'; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); loadAll(); });
 function loadAll(){
-onSnapshot(collection(db,'users'),(snap)=>{ users=[]; snap.forEach(d=>users.push({id:d.id,...d.data()})); renderUsers(); updateStats(); });
-onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),(snap)=>{ orders=[]; snap.forEach(d=>orders.push({id:d.id,...d.data()})); renderOrders(); updateStats(); });
-onSnapshot(collection(db,'offers'),(snap)=>{ offers=[]; snap.forEach(d=>offers.push({id:d.id,...d.data()})); renderOffers(); });
+try{ onSnapshot(collection(db,'users'),(snap)=>{ users=[]; snap.forEach(d=>users.push({id:d.id,...d.data()})); renderUsers(); updateStats(); }); }catch(e){}
+try{ onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),(snap)=>{ orders=[]; snap.forEach(d=>orders.push({id:d.id,...d.data()})); renderOrders(); updateStats(); }); }catch(e){}
+try{ onSnapshot(collection(db,'offers'),(snap)=>{ offers=[]; snap.forEach(d=>offers.push({id:d.id,...d.data()})); renderOffers(); }); }catch(e){}
 }
 function updateStats(){ let rec=0, recC=0, add=0, addC=0, bal=0; orders.forEach(o=>{ if(o.status=='done'||o.status=='approved'){ if(o.type=='addmoney') add+=Number(o.amount||0), addC++; else rec+=Number(o.amount||0), recC++; } }); users.forEach(u=>bal+=Number(u.balance||0)); document.getElementById('statRecharge').innerText='Tk '+rec; document.getElementById('statRechargeC').innerText=recC+' orders'; document.getElementById('statAdd').innerText='Tk '+add; document.getElementById('statAddC').innerText=addC+' transactions'; document.getElementById('statMfs').innerText='Tk '+add; document.getElementById('statUsers').innerText=users.length; document.getElementById('statBal').innerText='Tk '+bal; }
-function orderRow(o){ return `<div class='row'><div><b>${o.title||o.type}</b><small>${o.phone||''} | To: ${o.number||''} | ${o.operator||''}</small><small>${o.createdAt?new Date(o.createdAt.seconds*1000).toLocaleString():''}</small></div><div style='text-align:right'><b>Tk ${o.amount}</b><br/><span class='st ${o.status}'>${o.status}</span></div><div>${o.status=='pending'?`<button class='btn green' onclick="approveOrder('${o.id}')">Approve</button> <button class='btn red' onclick="rejectOrder('${o.id}')">Reject</button>`:''}</div></div>`; }
+function orderRow(o){ return `<div class='row'><div><b>${o.title||o.type}</b><small>${o.phone||''} | To: ${o.number||''} | ${o.operator||''}</small></div><div style='text-align:right'><b>Tk ${o.amount}</b><br/><span class='st ${o.status}'>${o.status}</span></div><div>${o.status=='pending'?`<button class='btn green' onclick="approveOrder('${o.id}')">Approve</button> <button class='btn red' onclick="rejectOrder('${o.id}')">Reject</button>`:''}</div></div>`; }
 function renderOrders(){ const pend=orders.filter(o=>o.status=='pending'); document.getElementById('dashPending').innerHTML=pend.length?pend.map(orderRow).join(''):'<div style="padding:16px;color:#64748b">কোনো Pending অর্ডার নাই</div>'; document.getElementById('listRecharge').innerHTML=orders.filter(o=>o.type!='addmoney').map(orderRow).join('')||'কোনো অর্ডার নাই'; document.getElementById('listAdd').innerHTML=orders.filter(o=>o.type=='addmoney').map(orderRow).join('')||'কোনো রিকোয়েস্ট নাই'; document.getElementById('listTrans').innerHTML=orders.map(orderRow).join('')||'কোনো লেনদেন নাই'; }
 window.approveOrder=async(id)=>{ const o=orders.find(x=>x.id==id); if(!o) return; if(!confirm('Approve করবেন? Tk '+o.amount)) return; await updateDoc(doc(db,'orders',id),{status:'done'}); if(o.type=='addmoney'){ const u=users.find(x=>x.id==o.userId); if(u){ await updateDoc(doc(db,'users',o.userId),{balance:Number(u.balance||0)+Number(o.amount||0)}); } } alert('Approved Done'); };
 window.rejectOrder=async(id)=>{ if(!confirm('Reject করবেন?')) return; await updateDoc(doc(db,'orders',id),{status:'rejected'}); };
-window.renderUsers=async()=>{ const q=(document.getElementById('searchUser')?.value||'').toLowerCase(); const f=users.filter(u=>(u.name||'').toLowerCase().includes(q)||(u.phone||'').includes(q)); document.getElementById('listUsers').innerHTML=f.map(u=>`<div class='row'><div><b>${u.name||'User'}</b><small>${u.phone||''} | ${u.role||'Customer'} | ID: ${u.id.slice(0,6)}</small></div><div><b>Balance: Tk ${u.balance||0}</b></div><div><button class='btn green' onclick="changeBal('${u.id}',1)">+ Add</button> <button class='btn red' onclick="changeBal('${u.id}',-1)">- Cut</button> <button class='btn dark' onclick="changeLevel('${u.id}')">Level</button></div></div>`).join('')||'কোনো ইউজার নাই'; };
+window.renderUsers=async()=>{ const q=(document.getElementById('searchUser')?.value||'').toLowerCase(); const f=users.filter(u=>(u.name||'').toLowerCase().includes(q)||(u.phone||'').includes(q)); document.getElementById('listUsers').innerHTML=f.map(u=>`<div class='row'><div><b>${u.name||'User'}</b><small>${u.phone||''} | ${u.role||'Customer'}</small></div><div><b>Balance: Tk ${u.balance||0}</b></div><div><button class='btn green' onclick="changeBal('${u.id}',1)">+ Add</button> <button class='btn red' onclick="changeBal('${u.id}',-1)">- Cut</button></div></div>`).join('')||'কোনো ইউজার নাই'; };
 window.changeBal=async(id,sign)=>{ const amt=Number(prompt('কত টাকা? যেমন: 500')); if(!amt) return; const u=users.find(x=>x.id==id); await updateDoc(doc(db,'users',id),{balance:Number(u.balance||0)+(amt*sign)}); alert('Balance Updated'); };
-window.changeLevel=async(id)=>{ const lvl=prompt('Level লিখুন: Customer / Retailer / Dealer / DGM / House / Sub-Admin'); if(!lvl) return; await updateDoc(doc(db,'users',id),{role:lvl}); alert('Level Updated'); };
-window.addOffer=async()=>{ const title=document.getElementById('oTitle').value; const price=Number(document.getElementById('oPrice').value); const op=document.getElementById('oOp').value; const val=document.getElementById('oValid').value; if(!title||!price) return alert('Title ও Price দিন'); await addDoc(collection(db,'offers'),{title,price,operator:op,validity:val}); alert('Offer Added'); };
+document.getElementById('addOfferBtn').onclick=async()=>{ const title=document.getElementById('oTitle').value; const price=Number(document.getElementById('oPrice').value); const op=document.getElementById('oOp').value; const val=document.getElementById('oValid').value; if(!title||!price) return alert('Title ও Price দিন'); await addDoc(collection(db,'offers'),{title,price,operator:op,validity:val}); alert('Offer Added'); };
 function renderOffers(){ document.getElementById('listOffers').innerHTML=offers.map(o=>`<div class='row'><div><b>${o.title}</b><small>${o.operator} - ${o.validity||''}</small></div><div><b>Tk ${o.price}</b></div><div><button class='btn red' onclick="delOffer('${o.id}')">Delete</button></div></div>`).join('')||'কোনো অফার নাই'; }
 window.delOffer=async(id)=>{ if(!confirm('Delete?')) return; await deleteDoc(doc(db,'offers',id)); };
 </script>
