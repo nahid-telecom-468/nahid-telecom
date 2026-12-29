@@ -1,27 +1,29 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MFS Admin V7</title>
-<script>
-// বাটন Firebase ছাড়াই আগে থেকে তৈরি - এইজন্য ক্লিক মিস হবে না
-function doLogin(){
-  var m=document.getElementById('aMsg');
-  m.innerText='Login হচ্ছে... দাঁড়ান...';
-  m.style.color='blue';
-  alert('বাটন কাজ করতেছে ✅ এখন Login হচ্ছে...');
-  try{
-    var ph=document.getElementById('aPhone').value.trim();
-    var pw=document.getElementById('aPass').value;
-    if(!ph||!pw){ m.innerText='নাম্বার আর পাসওয়ার্ড দিন'; return; }
-    if(typeof firebase==='undefined'){ m.innerText='Firebase লোড হয় নাই! নেট চেক করেন, আবার Refresh দেন'; alert('Firebase লোড হয় নাই - নেট / Chrome সমস্যা'); return; }
-    firebase.auth().signInWithEmailAndPassword(ph+'@tel.app', pw).then(function(){ m.innerText='Login সফল!'; }).catch(function(e){ m.innerText='ভুল: '+e.message; alert('Login ভুল: '+e.message); });
-  }catch(e){ m.innerText='Error: '+e.message; alert('Error: '+e.message); }
-}
-function doLogout(){ try{ firebase.auth().signOut(); }catch(e){} }
-window.onerror=function(msg){ var m=document.getElementById('aMsg'); if(m){ m.innerText='JS Error: '+msg; } };
-</script>
+<title>MFS Admin V8</title>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+var FIREBASE_CONFIG = { apiKey: "AIzaSyDtrrYuJeDsQrC4-9hIGb7U0O42Uc7CQy4", authDomain: "my-telecom-8da12.firebaseapp.com", projectId: "my-telecom-8da12", storageBucket: "my-telecom-8da12.firebasestorage.app", messagingSenderId: "474795326124", appId: "1:474795326124:web:9d80d760e4a495a8683d09" };
+function ensureApp(){
+  try{
+    if(typeof firebase==='undefined'){ alert('Firebase লোড হয় নাই - নেট চেক করে Refresh দেন'); return false; }
+    if(!firebase.apps || firebase.apps.length===0){ firebase.initializeApp(FIREBASE_CONFIG); }
+    return true;
+  }catch(e){ alert('Firebase Init Error: '+e.message); return false; }
+}
+function doLogin(){
+  var m=document.getElementById('aMsg');
+  m.innerText='Login হচ্ছে... দাঁড়ান...'; m.style.color='blue';
+  var ph=document.getElementById('aPhone').value.trim();
+  var pw=document.getElementById('aPass').value;
+  if(!ph||!pw){ m.innerText='নাম্বার আর পাসওয়ার্ড দিন'; return; }
+  if(!ensureApp()){ m.innerText='Firebase চালু হয় নাই, আবার চেষ্টা করেন'; return; }
+  firebase.auth().signInWithEmailAndPassword(ph+'@tel.app', pw).then(function(){ m.innerText='Login সফল! ড্যাশবোর্ড খুলতেছে...'; }).catch(function(e){ m.innerText='ভুল: '+e.message; alert('Login ভুল: '+e.message); });
+}
+function doLogout(){ if(ensureApp()){ firebase.auth().signOut(); } }
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
 button{border:0;cursor:pointer}input,select,textarea{outline:none}
@@ -52,7 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padd
 .login{max-width:420px;margin:60px auto;background:#fff;padding:22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
 @media(max-width:900px){.side{width:100%;position:relative}.main{margin-left:0}.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.layout{flex-direction:column}}
 </style></head><body>
-<div id='loginBox' class='login'><h2 style='margin:0'>💳 MFS Admin V7</h2><p style='color:#64748b'>Nahid Telecom - Full Admin</p><label style='font-size:13px;color:#64748b'>Admin Mobile</label><input class='inp' id='aPhone' style='margin:6px 0 12px' value='01327710004'/><label style='font-size:13px;color:#64748b'>Password</label><input class='inp' id='aPass' type='password' style='margin:6px 0 12px' placeholder='******'/><button class='btn' onclick="doLogin()" style='width:100%;padding:13px'>Login Admin</button><p id='aMsg' style='color:red;font-size:13px;text-align:center;min-height:20px'></p><button class='btn light' onclick="alert('টেস্ট: বাটন কাজ করতেছে ✅')" style='width:100%;margin-top:6px'>🔍 বাটন টেস্ট করেন - ক্লিক দেন</button></div>
+<div id='loginBox' class='login'><h2 style='margin:0'>💳 MFS Admin V8</h2><p style='color:#64748b'>Nahid Telecom - Full Admin</p><label style='font-size:13px;color:#64748b'>Admin Mobile</label><input class='inp' id='aPhone' style='margin:6px 0 12px' value='01327710004'/><label style='font-size:13px;color:#64748b'>Password</label><input class='inp' id='aPass' type='password' style='margin:6px 0 12px' placeholder='******'/><button class='btn' onclick="doLogin()" style='width:100%;padding:13px'>Login Admin</button><p id='aMsg' style='color:red;font-size:13px;text-align:center;min-height:20px'></p></div>
 <div id='adminBox' class='hidden'><div class='layout'>
 <div class='side'><div class='logo'><div style='font-size:26px'>💳</div><div><b>MFS Admin</b><br/><small style='color:#94a3b8'>Telecom & Banking Hub</small></div></div>
 <h6>MAIN MENU</h6><button class='on' onclick="showTab('dash',this)"><span>📊</span> ড্যাশবোর্ড</button>
@@ -100,4 +102,18 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;padd
 <div id='tab-tiers' class='hidden'><div class='box'><h3>⭐ ইউজার লেভেল ও কমিশন</h3><table><tr><th>লেভেল</th><th>ফি</th><th>অ্যাড মানি</th><th>রিচার্জ</th><th>ব্যাংকিং</th><th>গ্রাহক</th></tr><tbody id='tiersBody'></tbody></table></div></div>
 <div id='tab-offers' class='hidden'><div class='box'><h3>🎁 Drive Offer যোগ করুন</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='oTitle' placeholder='যেমন: 40GB 30 Days'/><input class='inp' id='oPrice' type='number' placeholder='Price: 499'/><select class='inp' id='oOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option><option>Teletalk</option></select><input class='inp' id='oValid' placeholder='মেয়াদ: 30 Days'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="addOffer()">+ নতুন অফার যোগ করুন</button></div></div><div class='box'><h3>🎁 ড্রাইভ অফার তালিকা</h3><div id='listOffers'>Loading...</div></div></div>
 <div id='tab-rechargeOffers' class='hidden'><div class='box'><h3>⚡ রিচার্জ অফার ম্যানেজার</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='roTitle' placeholder='যেমন: 100 Min'/><input class='inp' id='roPrice' type='number' placeholder='Price: 149'/><select class='inp' id='roOp'><option>GP</option><option>Robi</option><option>Airtel</option><option>BL</option></select><input class='inp' id='roValid' placeholder='মেয়াদ'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="addRechargeOffer()">+ যোগ করুন</button></div></div><div class='box'><h3>⚡ তালিকা</h3><div id='listRechargeOffers'>কোনো অফার নাই।</div></div></div>
-<div id='tab-banner' class='hidden'><div class='box'><h3>🖼️ ব্যানার ম্যানেজার</h3><div style='padding:14px
+<div id='tab-banner' class='hidden'><div class='box'><h3>🖼️ ব্যানার ম্যানেজার</h3><div style='padding:14px'><input class='inp' id='bannerTitle' placeholder='ব্যানার টাইটেল'/><input class='inp' id='bannerImg' style='margin-top:10px' placeholder='ছবির লিংক'/><textarea class='inp' id='bannerDesc' style='margin-top:10px' placeholder='বর্ণনা'></textarea><button class='btn green' style='margin-top:10px' onclick="saveBanner()">💾 সেভ করুন</button></div><div id='listBanners' style='padding:0 14px 14px'>কোনো ব্যানার নাই।</div></div></div>
+<div id='tab-notify' class='hidden'><div class='box'><h3>🔔 পুশ নোটিফিকেশন</h3><div style='padding:14px'><input class='inp' id='notiTitle' placeholder='টাইটেল'/><textarea class='inp' id='notiMsg' style='margin-top:10px' placeholder='মেসেজ'></textarea><button class='btn orange' style='margin-top:10px' onclick="sendNotify()">📣 সবাইকে পাঠান</button></div><div id='notiLog' style='padding:0 14px 14px;color:#64748b'>এখনো পাঠানো হয়নি।</div></div></div>
+<div id='tab-paynum' class='hidden'><div class='box'><h3>💳 পেমেন্ট নাম্বার</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='payBkash' placeholder='bKash: 01327710004'/><input class='inp' id='payNagad' placeholder='Nagad'/><input class='inp' id='payRocket' placeholder='Rocket'/><input class='inp' id='payUpay' placeholder='Upay'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="savePayNum()">💾 সেভ করুন</button></div></div></div>
+<div id='tab-bankacc' class='hidden'><div class='box'><h3>🏦 ব্যাংক একাউন্ট</h3><div style='padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px'><input class='inp' id='bankName' placeholder='ব্যাংক নাম'/><input class='inp' id='bankAcc' placeholder='একাউন্ট নাম্বার'/><input class='inp' id='bankHolder' placeholder='হোল্ডার'/><input class='inp' id='bankBranch' placeholder='ব্রাঞ্চ'/></div><div style='padding:0 14px 14px'><button class='btn green' onclick="saveBankAcc()">💾 সেভ করুন</button></div></div></div>
+<div id='tab-trx' class='hidden'><div class='box'><h3>✅ TrxID ভেরিফাই</h3><div style='padding:14px'><input class='inp' id='trxInput' placeholder='TrxID'/><button class='btn' style='margin-top:10px' onclick="verifyTrx()">🔍 ভেরিফাই করুন</button><div id='trxResult' style='margin-top:12px'></div></div></div></div>
+<div id='tab-settings' class='hidden'><div class='box'><h3>⚙️ সেটিংস</h3><div style='padding:14px'><button class='btn green' onclick="alert('Settings Saved ✅')">💾 সেভ করুন</button></div></div></div>
+</div></div></div>
+<script>
+ensureApp();
+var auth = firebase.auth();
+var db = firebase.firestore();
+var users=[], orders=[], offers=[];
+var ADMIN_EMAIL='01327710004@tel.app';
+var TIERS=[{name:'গ্রাহক',code:'CUSTOMER',fee:'ফ্রি',add:'৳ 0',rec:'2.00%',bank:'৳5',color:'#64748b'},{name:'রিটেইলার',code:'RETAILER',fee:'৳ 50',add:'৳ 25',rec:'2.80%',bank:'৳3',color:'#2563eb'},{name:'ডিলার',code:'DEALER',fee:'৳ 100',add:'৳ 30',rec:'3.20%',bank:'৳2',color:'#a855f7'},{name:'ডিজিএম',code:'DGM',fee:'৳ 200',add:'৳ 35',rec:'3.50%',bank:'৳0',color:'#f97316'},{name:'হাউস',code:'HOUSE',fee:'৳ 300',add:'৳ 40',rec:'3.80%',bank:'৳0',color:'#dc2626'},{name:'সাব-অ্যাডমিন',code:'SUB_ADMIN',fee:'৳ 500',add:'৳ 45',rec:'4.00%',bank:'৳0',color:'#16a34a'}];
+function showTab(t,el){ document.querySelectorAll('.side button').forEach(function(b){b.classList.remove('on')}); if(el) el.classList.add('on'); ['dash','recharge','addmoney','bill','bank','mfs','sms
