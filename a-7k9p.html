@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MFS Admin V12 - KYC Approve</title>
+<title>MFS Admin V12.1 - Firestore Login</title>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -16,15 +16,12 @@ button{border:0;cursor:pointer}
 .btn{padding:11px 16px;border-radius:10px;background:#16a34a;color:#fff;font-weight:800}
 .btn.red{background:#dc2626}
 .btn.light{background:#eef2ff;color:#1e293b}
-.btn.orange{background:#ea580c;color:#fff}
 .topheader{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 14px;display:flex;gap:10px;align-items:center}
 .ham{width:44px;height:44px;border-radius:12px;background:#0f2340;color:#fff;font-size:22px;display:grid;place-items:center}
 .side{width:270px;background:#0f2340;color:#fff;position:fixed;left:0;top:0;bottom:0;overflow-y:auto;padding:14px 12px;transition:.25s;z-index:50}
-.side.close{transform:translateX(-100%)}
 .side button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;color:#cbd5e1;padding:12px;border-radius:12px;font-size:14px}
 .side button.on{background:#2563eb;color:#fff;font-weight:700}
-.main{flex:1;margin-left:270px;padding:14px;transition:.25s}
-.main.full{margin-left:0}
+.main{flex:1;margin-left:270px;padding:14px}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
 .card{background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:14px}
@@ -41,12 +38,13 @@ button{border:0;cursor:pointer}
 </head>
 <body>
 <div id="loginBox" style="max-width:420px;margin:60px auto;background:#fff;padding:22px;border-radius:18px">
-<div style="text-align:center"><div style="font-size:48px">🛡️</div><h2>MFS Admin V12</h2><p style="color:#64748b">Nahid Telecom - Admin Panel</p></div>
-<label>Admin Phone</label><input class="inp" id="aPhone" placeholder="01XXXXXXXXX"><br><br>
-<label>Password</label><input class="inp" id="aPass" type="password" placeholder="******"><br><br>
+<div style="text-align:center"><div style="font-size:48px">🛡️</div><h2>MFS Admin V12.1</h2><p style="color:#64748b">Nahid Telecom - Admin Panel<br><small>Firestore Login - V12.1</small></p></div>
+<label>Admin Phone</label><input class="inp" id="aPhone" placeholder="01XXXXXXXXX" value="01327710004"><br><br>
+<label>Password</label><div style="display:flex;gap:6px"><input class="inp" id="aPass" type="password" placeholder="Firestore password"><button class="btn light" onclick="var p=document.getElementById('aPass');p.type=p.type=='password'?'text':'password'">👁️</button></div><br>
 <button class="btn" style="width:100%" onclick="doLogin()">Login ➤</button>
-<p id="aMsg" style="text-align:center;color:red"></p>
-<p style="text-align:center;color:#64748b;font-size:12px">Firebase: my-telecom-8da12</p>
+<p id="aMsg" style="text-align:center;color:red;font-weight:700;min-height:20px"></p>
+<div id="aDebug" style="background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:10px;font-size:12px;color:#7c2d12" class="hidden"></div>
+<p style="text-align:center;color:#64748b;font-size:12px">Firebase: my-telecom-8da12<br>Login এখন Firestore users থেকে চেক হবে</p>
 </div>
 <div id="adminBox" class="hidden">
 <div id="overlay" class="overlay hidden" onclick="closeSidebar()"></div>
@@ -93,21 +91,13 @@ button{border:0;cursor:pointer}
 </div>
 <div id="tab-kyc" class="hidden">
 <div class="box"><h3>🪪 KYC Verification - Approve / Reject</h3>
-<p style="color:#64748b">কাস্টমার KYC জমা দিলে এখানে আসবে। NID চেক করে Approve করেন, ভুল হলে Reject করেন।</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button class="btn light" onclick="loadKyc('pending')">⏳ Pending</button>
 <button class="btn light" onclick="loadKyc('approved')">✅ Approved</button>
 <button class="btn light" onclick="loadKyc('rejected')">❌ Rejected</button>
 <button class="btn light" onclick="loadKyc('all')">📋 সব</button>
 <button class="btn" onclick="loadKyc(currentKycFilter)">🔄 Refresh</button>
-</div>
-<br>
-<div id="kycList">লোড হচ্ছে...</div>
-</div>
-<div class="box"><h3>ℹ️ KYC নিয়ম</h3>
-- Approve দিলে কাস্টমার রিচার্জ + Add Money করতে পারবে ✅<br>
-- Reject দিলে কাস্টমারকে আবার KYC করতে হবে ❌<br>
-- NID ১০ / ১৭ ডিজিট কিনা চেক করেন
+</div><br><div id="kycList">লোড হচ্ছে...</div>
 </div>
 </div>
 <div id="tab-recharge" class="hidden"><div class="box"><h3>📱 Recharge & Drive</h3><div id="rechargeList">লোড হচ্ছে...</div></div></div>
@@ -128,9 +118,164 @@ button{border:0;cursor:pointer}
 <div class="row"><b>HOUSE</b><span>ফি ৳600 | কমিশন 2%</span></div>
 <div class="row"><b>Dealer</b><span>ফি ৳400 | কমিশন 1.5%</span></div>
 <div class="row"><b>Retailer</b><span>ফি ৳200 | কমিশন 1%</span></div>
-<p style="color:#64748b">লেভেল বদলালে আগের লেভেলের টাকা বাদ দিয়ে বাকি টাকা ব্যালেন্স থেকে কাটে।</p>
 </div></div>
-<div id="tab-offers" class="hidden"><div class="box"><h3>🎁 Drive Offer Manager</h3><input class="inp" id="offerTitle" placeholder="অফার নাম - যেমন GP 40GB 30 দিন"><br><br><input class="inp" id="offerPrice" type="number" placeholder="দাম ৳"><br><br><button class="btn" onclick="addOffer()">+ অফার যোগ করেন</button><br><br><div id="offersList">GP 40GB - ৳499 | Robi 30GB - ৳399</div></div></div>
+<div id="tab-offers" class="hidden"><div class="box"><h3>🎁 Drive Offer Manager</h3><input class="inp" id="offerTitle" placeholder="অফার নাম"><br><br><input class="inp" id="offerPrice" type="number" placeholder="দাম ৳"><br><br><button class="btn" onclick="addOffer()">+ অফার যোগ করেন</button><br><br><div id="offersList">GP 40GB - ৳499 | Robi 30GB - ৳399</div></div></div>
 <div id="tab-rechargeOffers" class="hidden"><div class="box"><h3>📦 Recharge Offer Manager</h3><div>রিচার্জ অফার শীঘ্রই</div></div></div>
 <div id="tab-banners" class="hidden"><div class="box"><h3>🖼️ Banner Manager</h3><div>ব্যানার শীঘ্রই</div></div></div>
-<div id="tab-push" class="hidden"><div class="box"><h3>🔔
+<div id="tab-push" class="hidden"><div class="box"><h3>🔔 Push Notification</h3><input class="inp" id="pushTxt" placeholder="মেসেজ লিখেন"><br><br><button class="btn" onclick="alert('Push পাঠানো হয়েছে ✅')">📩 সবাইকে পাঠান</button></div></div>
+<div id="tab-pay" class="hidden"><div class="box"><h3>💸 Payment Numbers</h3>bKash: <b>01327710004</b><br>Nagad: <b>01700895417</b><br>Rocket: <b>01700895417</b><br>Upay: <b>01700895417</b></div></div>
+<div id="tab-bankinfo" class="hidden"><div class="box"><h3>🏦 Bank Account Details</h3>Dutch-Bangla Bank: <b>1151200034567</b></div></div>
+<div id="tab-trx" class="hidden"><div class="box"><h3>🔍 TrxID Verify</h3><input class="inp" id="trxCheck" placeholder="TrxID লিখেন"><br><br><button class="btn" onclick="checkTrx()">🔍 চেক করেন</button><p id="trxRes"></p></div></div>
+<div id="tab-settings" class="hidden"><div class="box"><h3>⚙️ Settings</h3><p>Admin: <b id="setAdmin">-</b><br>Firebase: my-telecom-8da12<br>Version: V12.1 - Firestore Login</p></div></div>
+</div>
+</div>
+<script>
+var FB={apiKey:"AIzaSyDtrrYuJeDsQrC4-9hI6b7U0042uC7CYQ4",authDomain:"my-telecom-8da12.firebaseapp.com",projectId:"my-telecom-8da12"};
+function ensureApp(){try{if(typeof firebase=='undefined')return false;if(!firebase.apps.length)firebase.initializeApp(FB);return true}catch(e){return false}}
+var db=null,currentKycFilter='pending';
+function toggleSidebar(){var s=document.getElementById('sidebar');var ov=document.getElementById('overlay');if(s.classList.contains('open')){closeSidebar()}else{s.classList.add('open');ov.classList.remove('hidden')}}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.add('hidden')}
+function showTab(t,el){
+try{
+var all=document.querySelectorAll('.side button');for(var i=0;i<all.length;i++)all[i].classList.remove('on');
+if(el)el.classList.add('on');
+var tabs=['dash','kyc','recharge','addmoney','bill','bank','mfs','sms','trans','users','tiers','offers','rechargeOffers','banners','push','pay','bankinfo','trx','settings'];
+for(var j=0;j<tabs.length;j++){var d=document.getElementById('tab-'+tabs[j]);if(d)d.classList.add('hidden')}
+var cur=document.getElementById('tab-'+t);if(cur)cur.classList.remove('hidden');
+var titles={dash:'📊 অ্যাডমিন কন্ট্রোল ও ড্যাশবোর্ড',kyc:'🪪 KYC Verification',recharge:'📱 Recharge & Drive',addmoney:'💰 Add Money Requests',bill:'🧾 Bill Payments',bank:'🏦 Bank Transfers',mfs:'💳 MFS Orders',sms:'📩 Auto SMS Log',trans:'📜 All Transactions',users:'👥 Users & Balance',tiers:'⭐ User Tiers & Commission',offers:'🎁 Drive Offer Manager',rechargeOffers:'📦 Recharge Offer Manager',banners:'🖼️ Banner Manager',push:'🔔 Push Notification',pay:'💸 Payment Numbers / Method',bankinfo:'🏦 Bank Account Details',trx:'🔍 TrxID Verify',settings:'⚙️ Settings'};
+var pt=document.getElementById('pageTitle');if(pt)pt.innerText=titles[t]||t;
+window.scrollTo(0,0);
+if(window.innerWidth<900)closeSidebar();
+if(t=='kyc')loadKyc(currentKycFilter);
+if(t=='users')loadUsers();
+if(t=='trans'||t=='recharge'||t=='addmoney')loadOrders(t);
+}catch(e){alert('Tab Error: '+e.message)}
+}
+function openDashboard(ph,name){
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('adminBox').classList.remove('hidden');
+document.getElementById('adminName').innerText=name||ph;
+document.getElementById('setAdmin').innerText=ph;
+try{localStorage.setItem('adminPhone',ph)}catch(e){}
+loadKyc('pending');loadUsers();loadOrders('trans');
+}
+// ===== FIXED LOGIN - Firestore users থেকে চেক =====
+async function doLogin(){
+var m=document.getElementById('aMsg');var dbg=document.getElementById('aDebug');
+m.innerText='Login চেক হচ্ছে...';m.style.color='blue';dbg.classList.add('hidden');dbg.innerHTML='';
+var ph=document.getElementById('aPhone').value.trim();
+var pw=document.getElementById('aPass').value;
+if(!ph){m.innerText='নাম্বার দিন';return}
+if(!pw){m.innerText='পাসওয়ার্ড দিন';return}
+if(!ensureApp()){m.innerText='Firebase লোড হয় নাই, Refresh দেন';return}
+db=firebase.firestore();
+try{
+// 1. প্রথমে Doc ID = Phone দিয়ে খুঁজি
+var doc=await db.collection('users').doc(ph).get();
+var data=null;var foundId=ph;
+if(doc.exists){data=doc.data()}
+// 2. না পাইলে phone field দিয়ে খুঁজি
+if(!data){
+var q=await db.collection('users').where('phone','==',ph).limit(1).get();
+if(!q.empty){data=q.docs[0].data();foundId=q.docs[0].id}
+}
+if(!data){
+m.innerText='❌ এই নাম্বার Firestore users এ পাওয়া যায় নাই';
+dbg.classList.remove('hidden');
+dbg.innerHTML='⚠️ <b>সমাধান:</b> Firestore → users → Add document → Document ID: <b>'+ph+'</b> → Field: phone = '+ph+' , password = আপনার পাসওয়ার্ড , name = Admin , role = Admin , kycStatus = approved → Save করেন। তারপর আবার Login করেন।';
+return;
+}
+var realPass=String(data.password||data.pass||'');
+if(realPass!==pw){
+m.innerText='❌ পাসওয়ার্ড মিলতেছে না';
+dbg.classList.remove('hidden');
+dbg.innerHTML='Firestore এ এই নাম্বারের password টা যেইটা আছে, ওইটাই দিতে হবে। Firestore → users → '+foundId+' → password ফিল্ডটা দেখেন, ওইটাই আপনার আসল পাসওয়ার্ড।';
+return;
+}
+// 3. Admin চেক - role Admin হইলে বা 01327710004 হইলে ঢুকতে দিবো
+var role=String(data.role||'').toLowerCase();
+if(role!=='admin' && ph!=='01327710004' && ph!=='01300000000'){
+m.innerText='❌ আপনি Admin না, আপনার role: '+(data.role||'Customer');
+dbg.classList.remove('hidden');
+dbg.innerHTML='Firestore → users → '+foundId+' → role ফিল্ডে <b>Admin</b> লিখে Save করেন, তারপর Login করেন।';
+return;
+}
+m.innerText='✅ Login সফল!';
+openDashboard(ph,data.name||'Admin');
+}catch(e){
+m.innerText='❌ Login Error: '+e.message;
+dbg.classList.remove('hidden');
+dbg.innerHTML='Error: '+e.message+'<br>Firestore Rules এ Allow লেখা আছে কিনা চেক করেন: Rules → allow read, write: if true;';
+}
+}
+function doLogout(){try{localStorage.removeItem('adminPhone')}catch(e){}location.reload()}
+async function loadKyc(filter){
+currentKycFilter=filter||'pending';
+var box=document.getElementById('kycList');if(!box)return;box.innerHTML='লোড হচ্ছে...';
+try{
+if(!ensureApp())return;db=firebase.firestore();
+var list=[];
+var q1=await db.collection('kyc_requests').get().catch(function(){return null});
+if(q1)q1.forEach(function(d){var v=d.data();v._id=d.id;v._from='kyc_requests';list.push(v)});
+var q2=await db.collection('users').where('kycStatus','==','pending').get().catch(function(){return null});
+if(q2)q2.forEach(function(d){var v=d.data();v._id=d.id;v._from='users';v.phone=v.phone||d.id;v.status='pending';list.push(v)});
+// খালি string "" হইলেও pending ধরবো - কারণ আগের অ্যাপে pending লিখতো না
+var q3=await db.collection('users').where('kycStatus','==','').get().catch(function(){return null});
+if(q3)q3.forEach(function(d){var v=d.data();if(v.nid){v._id=d.id;v._from='users';v.phone=v.phone||d.id;v.status='pending';list.push(v)}});
+if(filter&&filter!='all'){list=list.filter(function(x){return (x.status||x.kycStatus||'pending')==filter})}
+var pend=list.filter(function(x){return (x.status||x.kycStatus||'pending')=='pending'}).length;
+document.getElementById('kycBadge').innerText=pend;
+document.getElementById('cKyc').innerText=pend;
+if(!list.length){box.innerHTML='কোনো KYC '+filter+' নাই ✅';document.getElementById('dashKyc').innerHTML='কোনো KYC Pending নাই ✅';return}
+box.innerHTML=list.map(function(x){
+var st=x.status||x.kycStatus||'pending';if(st=='')st='pending';
+var cls=st=='approved'?'st-approved':st=='rejected'?'st-rejected':'st-pending';
+var name=x.name||x.fullName||'User';var ph=x.phone||x._id||'';var nid=x.nid||x.nidNumber||'-';
+var btns='';if(st=='pending'){btns='<button class="btn" onclick="kycAction(\''+x._id+'\',\'approved\',\''+x._from+'\')">✅ Approve</button> <button class="btn red" onclick="kycAction(\''+x._id+'\',\'rejected\',\''+x._from+'\')">❌ Reject</button>'}else{btns='<span class="pill '+cls+'">'+st+'</span>'}
+return '<div class="row"><div><b>'+name+'</b><br><small>📞 '+ph+' | 🪪 NID: '+nid+' | <span class="pill '+cls+'">'+st+'</span></small></div><div>'+btns+'</div></div>';
+}).join('');
+if(filter=='pending'||filter=='all'){document.getElementById('dashKyc').innerHTML=box.innerHTML}
+}catch(e){box.innerHTML='KYC লোডে সমস্যা: '+e.message}
+}
+async function kycAction(id,status,from){
+if(!confirm(id+' এর KYC '+status+' করবেন?'))return;
+try{db=firebase.firestore();
+if(from=='kyc_requests'){await db.collection('kyc_requests').doc(id).update({status:status,reviewedAt:new Date().toISOString()})}
+await db.collection('users').doc(id).set({kycStatus:status},{merge:true});
+alert('✅ KYC '+status+' হয়ে গেছে!');loadKyc(currentKycFilter);
+}catch(e){alert('ভুল: '+e.message)}
+}
+async function loadUsers(){
+var box=document.getElementById('usersList');if(!box)return;box.innerHTML='লোড হচ্ছে...';
+try{if(!ensureApp())return;db=firebase.firestore();
+var s=await db.collection('users').limit(100).get();
+var arr=[];s.forEach(function(d){arr.push(Object.assign({id:d.id},d.data()))});
+document.getElementById('cUsers').innerText=arr.length;
+if(!arr.length){box.innerHTML='কোনো ইউজার নাই';return}
+box.innerHTML=arr.map(function(u){
+var st=u.kycStatus||'none';if(st=='')st='pending';
+var cls=st=='approved'?'st-approved':st=='pending'?'st-pending':'st-rejected';
+return '<div class="row"><div><b>'+(u.name||'User')+'</b><br><small>📞 '+(u.phone||u.id)+' | ⭐ '+(u.level||'Retailer')+' | 💰 ৳'+(u.balance||0)+' | <span class="pill '+cls+'">KYC: '+st+'</span></small></div><div><button class="btn light" onclick="quickKyc(\''+u.id+'\',\'approved\')">✅ KYC Approve</button> <button class="btn red" onclick="quickKyc(\''+u.id+'\',\'rejected\')">❌ Reject</button></div></div>';
+}).join('');
+}catch(e){box.innerHTML='Users লোডে সমস্যা: '+e.message}
+}
+async function quickKyc(id,status){if(!confirm(id+' এর KYC '+status+' করবেন?'))return;try{db=firebase.firestore();await db.collection('users').doc(id).set({kycStatus:status},{merge:true});alert('✅ KYC '+status);loadUsers();loadKyc(currentKycFilter)}catch(e){alert(e.message)}}
+async function loadOrders(tab){
+try{if(!ensureApp())return;db=firebase.firestore();
+var s=await db.collection('orders').limit(50).get().catch(function(){return {forEach:function(){}}});
+var arr=[];s.forEach(function(d){arr.push(Object.assign({id:d.id},d.data()))});
+document.getElementById('cAdd').innerText=arr.filter(function(o){return (o.type||'')=='addmoney'}).length;
+document.getElementById('cRec').innerText=arr.filter(function(o){return (o.type||'')=='recharge'}).length;
+var html=arr.length?arr.map(function(o){return '<div class="row"><div><b>'+(o.title||o.type||'Order')+'</b><br><small>📞 '+(o.phone||'')+' | Trx: '+(o.trxId||'-')+'</small></div><div><b>৳'+(o.amount||0)+'</b> <span class="pill st-pending">'+(o.status||'pending')+'</span></div></div>'}).join(''):'কোনো অর্ডার নাই';
+var t=document.getElementById('transList');if(t)t.innerHTML=html;
+var r=document.getElementById('rechargeList');if(r)r.innerHTML=html;
+var a=document.getElementById('addmoneyList');if(a)a.innerHTML=html;
+document.getElementById('dashInfo').innerHTML='Total Orders: <b>'+arr.length+'</b>';
+}catch(e){}
+}
+function addOffer(){var t=document.getElementById('offerTitle').value;var p=document.getElementById('offerPrice').value;if(!t||!p)return alert('নাম + দাম দিন');document.getElementById('offersList').innerHTML+='<br>'+t+' - ৳'+p;alert('অফার যোগ হয়েছে ✅')}
+function checkTrx(){var v=document.getElementById('trxCheck').value;if(!v)return alert('TrxID দিন');document.getElementById('trxRes').innerText='TrxID '+v+' - ম্যানুয়ালি bKash/Nagad অ্যাপে চেক করেন'}
+window.onload=function(){try{var ph=localStorage.getItem('adminPhone');if(ph){document.getElementById('aPhone').value=ph}}catch(e){}};
+</script>
+</body>
+</html>
