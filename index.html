@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nahid Telecom V35</title>
+<title>Nahid Telecom V38</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#f8fafc;padding-bottom:78px}
@@ -46,6 +46,8 @@ button{border:0;cursor:pointer}
 .tag{background:#16a34a;color:#fff;padding:3px 8px;border-radius:6px;font-size:11px}
 .lvlBtn{width:100%;padding:13px;border-radius:12px;background:#eef2ff;color:#1e293b;font-weight:700;margin-bottom:10px;text-align:left}
 .lvlBtn.active{background:#16a34a;color:#fff}
+.otpBox{display:flex;gap:8px;justify-content:center}
+.otpBox input{width:48px;height:52px;text-align:center;font-size:22px;font-weight:800;border:1.5px solid #e2e8f0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -61,7 +63,7 @@ button{border:0;cursor:pointer}
 <br>
 <label>Password</label>
 <div class="fRow"><span>🔒</span><input id="uPass" type="password" placeholder="******"></div>
-<p style="text-align:right;color:#16a34a" onclick="alert('Sign Up এ গিয়ে একই নাম্বার দিয়ে নতুন পাসওয়ার্ড দেন')">Forgot password/pin?</p>
+<p style="text-align:right;color:#16a34a" onclick="showForgot()">Forgot password/pin?</p>
 <button class="btn" style="background:#fff;color:#16a34a;border:2px solid #16a34a" onclick="doLogin()">Login</button>
 <br><br>
 <button class="btn" onclick="showLogin('reg')">Sign Up - নতুন একাউন্ট</button>
@@ -72,6 +74,51 @@ button{border:0;cursor:pointer}
 <div class="box" style="margin:0;padding:10px" onclick="alert('Facebook')">📘<br>Facebook</div>
 <div class="box" style="margin:0;padding:10px" onclick="alert('Helpline: 01327710004')">🎧<br>Helpline</div>
 </div>
+</div>
+</div>
+<div id="forgotBox" class="hidden">
+<div class="head"><button class="back" onclick="showLogin('login')">←</button><b>Forgot Password</b></div>
+<div class="box" style="text-align:center">
+<div style="font-size:48px">📲</div>
+<h3 style="margin:8px 0">পাসওয়ার্ড রিকভারি</h3>
+<p style="color:#64748b">আপনার রেজিস্টার করা মোবাইল নাম্বার দেন, SMS এ OTP যাবে</p>
+<div id="forgotStep1">
+<label style="text-align:left;display:block">Mobile number</label>
+<div class="fRow"><span>📞</span><input id="fPhone" placeholder="01XXXXXXXXX"></div>
+<br>
+<button class="btn" onclick="sendOtp()">📩 OTP পাঠান</button>
+<p id="fMsg" style="color:red"></p>
+</div>
+<div id="forgotStep2" class="hidden">
+<p>OTP গেছে <b id="fPhoneShow"></b> নাম্বারে<br><small style="color:#64748b">SMS না আসলে নিচে Demo OTP দেখেন</small></p>
+<div class="otpBox">
+<input id="otp1" maxlength="1" oninput="moveOtp(this,'otp2')">
+<input id="otp2" maxlength="1" oninput="moveOtp(this,'otp3')">
+<input id="otp3" maxlength="1" oninput="moveOtp(this,'otp4')">
+<input id="otp4" maxlength="1" oninput="moveOtp(this,'otp5')">
+<input id="otp5" maxlength="1" oninput="moveOtp(this,'otp6')">
+<input id="otp6" maxlength="1">
+</div>
+<br>
+<p id="demoOtp" style="background:#fef9c3;padding:10px;border-radius:10px"></p>
+<button class="btn" onclick="verifyOtp()">✅ OTP যাচাই করেন</button>
+<br><br>
+<button class="btn btn2" onclick="sendOtp()">🔁 আবার OTP পাঠান</button>
+<p id="fMsg2" style="color:red"></p>
+</div>
+<div id="forgotStep3" class="hidden">
+<p style="color:#16a34a;font-weight:800">✅ OTP ঠিক আছে! এখন নতুন পাসওয়ার্ড দেন</p>
+<label style="text-align:left;display:block">নতুন Password</label>
+<div class="fRow"><span>🔒</span><input id="fNewPass" type="password" placeholder="নতুন পাসওয়ার্ড"></div>
+<br>
+<label style="text-align:left;display:block">আবার নতুন Password</label>
+<div class="fRow"><span>🔒</span><input id="fNewPass2" type="password" placeholder="আবার নতুন পাসওয়ার্ড"></div>
+<br>
+<button class="btn" onclick="resetWithOtp()">✅ পাসওয়ার্ড বদলান</button>
+<p id="fMsg3" style="color:red"></p>
+</div>
+<br>
+<button class="btn btn2" onclick="showLogin('login')">← Login এ ফিরুন</button>
 </div>
 </div>
 <div id="regBox" class="hidden">
@@ -297,7 +344,7 @@ button{border:0;cursor:pointer}
 <button onclick="toggleDrawer()"><b>☰</b>মেনু</button>
 </div>
 <script>
-var cur=null,uid=null,kyc="none",orders=[],showBal=false,realBal=0;
+var cur=null,uid=null,kyc="none",orders=[],showBal=false,realBal=0,curOtp='',forgotPhone='';
 var LEVELS=[['Royal',15000],['Uddokta',10000],['Power Club',5000],['Diamond',3000],['Gold',2000],['Agent',1000],['HOUSE',600],['Dealer',400],['Retailer',200]];
 function cleanLevel(l){if(!l)return 'Retailer';return String(l).split(' (')[0].split(' - ')[0].trim()}
 function getUsers(){try{return JSON.parse(localStorage.getItem('nt_users')||'{}')}catch(e){return{}}}
@@ -314,4 +361,249 @@ document.getElementById('balBank').innerText=showBal?'0.00':'***';
 document.getElementById('balShop').innerText=showBal?'0.00':'***';
 }
 function showLogin(t){
-document.getElementById('login
+document.getElementById('loginBox').classList.toggle('hidden',t!=='login');
+document.getElementById('regBox').classList.toggle('hidden',t!=='reg');
+document.getElementById('forgotBox').classList.add('hidden');
+document.getElementById('bottomNav').style.display='none';
+if(t=='login'){document.getElementById('loginBox').classList.remove('hidden')}
+}
+function showForgot(){
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('regBox').classList.add('hidden');
+document.getElementById('forgotBox').classList.remove('hidden');
+document.getElementById('forgotStep1').classList.remove('hidden');
+document.getElementById('forgotStep2').classList.add('hidden');
+document.getElementById('forgotStep3').classList.add('hidden');
+document.getElementById('fPhone').value=document.getElementById('uPhone').value||'';
+document.getElementById('bottomNav').style.display='none';
+}
+function moveOtp(el,next){if(el.value.length==1&&next)document.getElementById(next).focus()}
+function sendOtp(){
+var ph=document.getElementById('fPhone').value.trim();
+if(ph.length<11){document.getElementById('fMsg').innerText='নাম্বার ১১ ডিজিট দিন';return}
+var users=getUsers();
+if(!users[ph]){document.getElementById('fMsg').innerText='এই নাম্বারে অ্যাকাউন্ট নাই - আগে Sign Up করে অ্যাকাউন্ট তৈরি করেন';return}
+forgotPhone=ph;
+curOtp=String(Math.floor(100000+Math.random()*900000));
+document.getElementById('fMsg').innerText='';
+document.getElementById('fPhoneShow').innerText=ph;
+document.getElementById('forgotStep1').classList.add('hidden');
+document.getElementById('forgotStep2').classList.remove('hidden');
+document.getElementById('forgotStep3').classList.add('hidden');
+// আসল SMS এর জায়গা - এখানে SMS API বসবে
+// উদাহরণ: fetch('https://api.bulksmsbd.com/send?number='+ph+'&msg=Your OTP is '+curOtp)
+// এখন ডেমোতে OTP স্ক্রিনেই দেখায়ে দিচ্ছি, SMS API Key পাইলে এই লাইনটা বাদ দিয়ে SMS যাবে
+document.getElementById('demoOtp').innerText='Demo OTP (SMS API লাগানোর আগ পর্যন্ত এখানে দেখাবে): '+curOtp;
+alert('OTP পাঠানো হয়েছে ✅ '+ph+' নাম্বারে\nDemo OTP: '+curOtp);
+document.getElementById('otp1').focus();
+}
+function verifyOtp(){
+var code=document.getElementById('otp1').value+document.getElementById('otp2').value+document.getElementById('otp3').value+document.getElementById('otp4').value+document.getElementById('otp5').value+document.getElementById('otp6').value;
+if(code!==curOtp){document.getElementById('fMsg2').innerText='OTP ভুল - আবার চেক করেন';return}
+document.getElementById('fMsg2').innerText='';
+document.getElementById('forgotStep2').classList.add('hidden');
+document.getElementById('forgotStep3').classList.remove('hidden');
+}
+function resetWithOtp(){
+var p1=document.getElementById('fNewPass').value;
+var p2=document.getElementById('fNewPass2').value;
+if(p1.length<4){document.getElementById('fMsg3').innerText='পাসওয়ার্ড ৪+ হতে হবে';return}
+if(p1!==p2){document.getElementById('fMsg3').innerText='২টা পাসওয়ার্ড মিলে নাই';return}
+var users=getUsers();
+users[forgotPhone].password=p1;
+saveUsers(users);
+alert('পাসওয়ার্ড বদলে গেছে ✅ এখন Login করেন');
+document.getElementById('uPhone').value=forgotPhone;
+document.getElementById('uPass').value=p1;
+showLogin('login');
+}
+function resetPass(){showForgot()}
+function show(p){
+var a=document.querySelectorAll('.page');
+for(var i=0;i<a.length;i++)a[i].classList.add('hidden');
+var el=document.getElementById('page-'+p);
+if(el)el.classList.remove('hidden');
+if(p=='profile'){renderLevels()}
+closeDrawer();
+window.scrollTo(0,0);
+}
+function goBack(){show('home')}
+function toggleDrawer(){
+var d=document.getElementById('drawer');
+var o=document.getElementById('ov');
+if(d.classList.contains('open')){d.classList.remove('open');o.classList.add('hidden')}
+else{d.classList.add('open');o.classList.remove('hidden')}
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('ov').classList.add('hidden')}
+function setAmt(v){document.getElementById('recAmt').value=v}
+function doLogout(){localStorage.removeItem('nt_user');location.reload()}
+function autoOp(){
+var n=document.getElementById('recNum').value;
+var p=n.slice(0,3);
+var o='📱',t='অপারেটর অটো আসবে';
+if(p=='017'||p=='013'){o='🔵 GP';t='Grameenphone'}
+if(p=='018'){o='🔴 Robi';t='Robi'}
+if(p=='016'){o='🔴 Airtel';t='Airtel'}
+if(p=='019'){o='🟠 BL';t='Banglalink'}
+if(p=='014'){o='🧡 BL';t='Banglalink'}
+if(p=='015'){o='🟢 Teletalk';t='Teletalk'}
+document.getElementById('opLogo').innerText=o;
+document.getElementById('opName').innerText=t;
+}
+function setPay(m){
+var map={bKash:'01327710004',Nagad:'01700895417',Rocket:'01700895417',Upay:'01700895417'};
+document.getElementById('payBox').innerHTML=m+' নাম্বার: <b>'+map[m]+'</b><br><small>এই নাম্বারে Send Money করে TrxID দিন</small>';
+}
+function calcA(v){document.getElementById('calc').value+=v}
+function calcC(){document.getElementById('calc').value=''}
+function calcE(){try{document.getElementById('calc').value=eval(document.getElementById('calc').value)}catch(e){}}
+function doCmp(){var t=document.getElementById('cmpTxt').value;if(!t)return alert('মেসেজ লিখেন');alert('Complain পাঠানো হয়েছে ✅')}
+function renderHist(){
+orders=getOrders().filter(function(o){return o.userId==uid});
+var h=orders.map(function(o){return '<div class="histCard"><div style="font-size:22px">📦</div><div style="flex:1"><b>'+o.phone+'</b> <span style="float:right">৳'+o.amount+'</span><br><small>'+o.title+'</small> <span class="tag">Complete</span><br><small>Trnx: '+(o.trxId||'NT-'+o.amount)+'</small></div></div>'}).join('')||'কোনো লেনদেন নাই';
+document.getElementById('histList').innerHTML=h;
+document.getElementById('histList2').innerHTML=h;
+document.getElementById('offerHist').innerHTML=h;
+}
+function renderLevels(){
+var lv=cleanLevel(cur?cur.level:'Retailer');
+var h='';
+for(var i=0;i<LEVELS.length;i++){
+var n=LEVELS[i][0],fee=LEVELS[i][1];
+var act=(n==lv)?' active':'';
+h+='<button class="lvlBtn'+act+'" onclick="changeLevel(\''+n+'\')">⭐ '+n+' - ৳'+fee+(n==lv?' ✅ আপনার লেভেল':'')+'</button>';
+}
+document.getElementById('levelList').innerHTML=h;
+}
+function changeLevel(n){
+var users=getUsers();
+if(!users[uid])return alert('আগে Login করেন');
+users[uid].level=n;
+saveUsers(users);
+cur=users[uid];
+alert(n+' লেভেল হয়ে গেছে ✅');
+startApp(uid);
+renderLevels();
+show('profile');
+}
+function saveName(){
+var n=document.getElementById('editName').value.trim();
+if(!n)return alert('নাম লিখেন');
+var users=getUsers();
+users[uid].name=n;
+saveUsers(users);
+alert('নাম ঠিক হয়ে গেছে ✅');
+startApp(uid);
+show('profile');
+}
+function startApp(phone){
+uid=phone;
+var users=getUsers();
+cur=users[phone];
+if(!cur)return;
+cur.level=cleanLevel(cur.level);
+users[phone]=cur;
+saveUsers(users);
+localStorage.setItem('nt_user',phone);
+document.getElementById('loginBox').classList.add('hidden');
+document.getElementById('regBox').classList.add('hidden');
+document.getElementById('forgotBox').classList.add('hidden');
+document.getElementById('appBox').classList.remove('hidden');
+document.getElementById('bottomNav').style.display='grid';
+kyc=phone=='01327710004'?'approved':(cur.kycStatus||'none');
+var nm=cur.name||'User';
+var lv=cleanLevel(cur.level);
+document.getElementById('uName').innerText=cur.phone;
+document.getElementById('uLevel').innerText=lv;
+document.getElementById('avL').innerText=nm.charAt(0);
+document.getElementById('dName').innerText=nm;
+document.getElementById('dPhone').innerText=cur.phone;
+document.getElementById('dLevel').innerText=lv;
+document.getElementById('pName').innerText=nm;
+document.getElementById('pLevel').innerText=lv;
+var myId='NT-'+phone.slice(2,6)+phone.slice(-2);
+document.getElementById('pId').innerText='ID: '+myId;
+document.getElementById('pPhone').innerText=cur.phone;
+document.getElementById('refLink').innerText='https://nahid-telecom-468.github.io/nahid-telecom/refer/'+phone.slice(-6);
+realBal=Number(cur.balance||0);
+document.getElementById('balMain').innerText=showBal?realBal.toFixed(2):'***';
+document.getElementById('dBal').innerText=realBal.toFixed(0);
+document.getElementById('kycNow').innerText='Status: '+(kyc=='approved'?'✅ KYC Approved':kyc=='pending'?'⏳ KYC Pending':'❌ KYC হয় নাই');
+renderHist();
+renderLevels();
+}
+function doReg(){
+var ph=(document.getElementById('rPhone').value||'').trim();
+var pw=document.getElementById('rPass').value;
+var nm=document.getElementById('rName').value.trim()||'User '+ph.slice(-4);
+var lv=cleanLevel(document.getElementById('rLevel').value);
+if(ph.length<11){alert('নাম্বার ১১ ডিজিট হতে হবে');return}
+if(pw.length<4){alert('পাসওয়ার্ড ৪+ হতে হবে');return}
+if(lv=='Select a level'||!lv){alert('লেভেল সিলেক্ট করেন - ৯টা থেকে একটা');return}
+var users=getUsers();
+if(users[ph]){alert('এই নাম্বারে অ্যাকাউন্ট already আছে - Login করেন');showLogin('login');return}
+users[ph]={phone:ph,name:nm,level:lv,password:pw,pin:document.getElementById('rPin').value,balance:0,kycStatus:ph=='01327710004'?'approved':'none',nid:document.getElementById('rNid').value};
+saveUsers(users);
+alert('অ্যাকাউন্ট তৈরি ✅ এখন ঢুকতেছে...');
+startApp(ph);
+}
+function doLogin(){
+var ph=document.getElementById('uPhone').value.trim();
+var pw=document.getElementById('uPass').value;
+if(ph.length<11){document.getElementById('uMsg').innerText='নাম্বার ১১ ডিজিট দিন';return}
+if(!pw){document.getElementById('uMsg').innerText='পাসওয়ার্ড দিন';return}
+var users=getUsers();
+var u=users[ph];
+if(!u){document.getElementById('uMsg').innerText='এই নাম্বারে অ্যাকাউন্ট নাই - নিচে Sign Up করে অ্যাকাউন্ট তৈরি করেন';return}
+if(u.password!==pw){document.getElementById('uMsg').innerText='পাসওয়ার্ড ভুল - Forgot এ চাপ দিয়ে নতুন পাসওয়ার্ড দেন';return}
+document.getElementById('uMsg').innerText='';
+startApp(ph);
+}
+function checkKyc(){if(kyc!=='approved'){alert('❌ আগে KYC করেন!');show('kyc');return false}return true}
+window.onload=function(){
+var saved=localStorage.getItem('nt_user');
+if(saved&&getUsers()[saved]){startApp(saved)}
+else{document.getElementById('bottomNav').style.display='none'}
+};
+function addOrder(title,amt,trx){
+var o=getOrders();
+o.push({userId:uid,phone:cur.phone,title:title,amount:amt,trxId:trx||'',type:'recharge',status:'pending'});
+saveOrders(o);
+renderHist();
+}
+function doRecharge(){
+if(!checkKyc())return;
+var amt=Number(document.getElementById('recAmt').value);
+if(!amt)return alert('পরিমাণ দিন');
+addOrder('Mobile Recharge',amt);
+alert('রিচার্জ পাঠানো হয়েছে ✅');
+show('home');
+}
+function doAddMoney(){
+if(!checkKyc())return;
+var amt=Number(document.getElementById('trxAmt').value);
+var trx=document.getElementById('trxId').value;
+if(!amt||!trx)return alert('TrxID ও পরিমাণ দিন');
+addOrder('Add Money',amt,trx);
+alert('Add Money পাঠানো হয়েছে ✅');
+}
+function doBank(){
+if(!checkKyc())return;
+var amt=Number(document.getElementById('bankAmt').value);
+if(!amt)return alert('পরিমাণ দিন');
+addOrder('Bank Transfer',amt);
+alert('ব্যাংক পাঠানো হয়েছে ✅');
+}
+function submitKyc(){
+var n=document.getElementById('kycName').value.trim();
+var nid=document.getElementById('kycNid').value.trim();
+if(!n||nid.length<10)return alert('নাম + NID নাম্বার দিন');
+var users=getUsers();
+users[uid].name=n;users[uid].nid=nid;users[uid].kycStatus='pending';
+saveUsers(users);
+alert('✅ KYC জমা হয়েছে!');
+show('home');
+}
+</script>
+</body>
+</html>
