@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nahid Telecom V38</title>
+<title>Nahid Telecom V39</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui;background:#f8fafc;padding-bottom:78px}
@@ -46,6 +46,7 @@ button{border:0;cursor:pointer}
 .tag{background:#16a34a;color:#fff;padding:3px 8px;border-radius:6px;font-size:11px}
 .lvlBtn{width:100%;padding:13px;border-radius:12px;background:#eef2ff;color:#1e293b;font-weight:700;margin-bottom:10px;text-align:left}
 .lvlBtn.active{background:#16a34a;color:#fff}
+.lvlBtn.disabled{opacity:.6}
 .otpBox{display:flex;gap:8px;justify-content:center}
 .otpBox input{width:48px;height:52px;text-align:center;font-size:22px;font-weight:800;border:1.5px solid #e2e8f0;border-radius:12px}
 </style>
@@ -268,6 +269,8 @@ button{border:0;cursor:pointer}
 <p id="pId" style="margin:2px">ID: NT-0000</p>
 <p id="pPhone" style="margin:2px">01327710004</p>
 <p id="pLevel" style="background:#fff;color:#16a34a;display:inline-block;padding:6px 18px;border-radius:99px;font-weight:800">Retailer</p>
+<br><br>
+<div style="background:rgba(255,255,255,.2);border-radius:12px;padding:10px">💰 আপনার ব্যালেন্স: ৳ <span id="pBal">0.00</span><br><small>লেভেলের টাকা এই ব্যালেন্স থেকে কাটবে</small></div>
 </div>
 <div class="box">
 <b>👤 নাম বদলান</b><br><br>
@@ -275,7 +278,7 @@ button{border:0;cursor:pointer}
 <br><br>
 <button class="btn" onclick="saveName()">✅ নাম সেভ করেন</button>
 <br><br>
-<b>⭐ লেভেল বদলান - টোটাল ৯টা, যেইটাতে চাপ দিবেন ওইটাই হবে</b><br><br>
+<b>⭐ লেভেল বদলান - টোটাল ৯টা, টাকা ব্যালেন্স থেকে কাটবে</b><br><br>
 <div id="levelList"></div>
 <br>
 <button class="btn btn2" onclick="goBack()">← ব্যাক</button>
@@ -347,6 +350,7 @@ button{border:0;cursor:pointer}
 var cur=null,uid=null,kyc="none",orders=[],showBal=false,realBal=0,curOtp='',forgotPhone='';
 var LEVELS=[['Royal',15000],['Uddokta',10000],['Power Club',5000],['Diamond',3000],['Gold',2000],['Agent',1000],['HOUSE',600],['Dealer',400],['Retailer',200]];
 function cleanLevel(l){if(!l)return 'Retailer';return String(l).split(' (')[0].split(' - ')[0].trim()}
+function levelFee(name){for(var i=0;i<LEVELS.length;i++){if(LEVELS[i][0]==name)return LEVELS[i][1]}return 0}
 function getUsers(){try{return JSON.parse(localStorage.getItem('nt_users')||'{}')}catch(e){return{}}}
 function saveUsers(u){localStorage.setItem('nt_users',JSON.stringify(u))}
 function getOrders(){try{return JSON.parse(localStorage.getItem('nt_orders')||'[]')}catch(e){return[]}}
@@ -390,9 +394,6 @@ document.getElementById('fPhoneShow').innerText=ph;
 document.getElementById('forgotStep1').classList.add('hidden');
 document.getElementById('forgotStep2').classList.remove('hidden');
 document.getElementById('forgotStep3').classList.add('hidden');
-// আসল SMS এর জায়গা - এখানে SMS API বসবে
-// উদাহরণ: fetch('https://api.bulksmsbd.com/send?number='+ph+'&msg=Your OTP is '+curOtp)
-// এখন ডেমোতে OTP স্ক্রিনেই দেখায়ে দিচ্ছি, SMS API Key পাইলে এই লাইনটা বাদ দিয়ে SMS যাবে
 document.getElementById('demoOtp').innerText='Demo OTP (SMS API লাগানোর আগ পর্যন্ত এখানে দেখাবে): '+curOtp;
 alert('OTP পাঠানো হয়েছে ✅ '+ph+' নাম্বারে\nDemo OTP: '+curOtp);
 document.getElementById('otp1').focus();
@@ -467,21 +468,60 @@ document.getElementById('offerHist').innerHTML=h;
 }
 function renderLevels(){
 var lv=cleanLevel(cur?cur.level:'Retailer');
+var curFee=levelFee(lv);
+var bal=Number(cur?cur.balance||0:0);
 var h='';
 for(var i=0;i<LEVELS.length;i++){
 var n=LEVELS[i][0],fee=LEVELS[i][1];
+var diff=fee-curFee;
 var act=(n==lv)?' active':'';
-h+='<button class="lvlBtn'+act+'" onclick="changeLevel(\''+n+'\')">⭐ '+n+' - ৳'+fee+(n==lv?' ✅ আপনার লেভেল':'')+'</button>';
+var note='';
+if(n==lv)note=' ✅ আপনার লেভেল';
+else if(diff>0)note=' - ব্যালেন্স থেকে কাটবে ৳'+diff;
+else if(diff<0)note=' - ডাউনগ্রেড, টাকা কাটবে না';
+else note=' - ফ্রি';
+h+='<button class="lvlBtn'+act+'" onclick="changeLevel(\''+n+'\')">⭐ '+n+' - ফি ৳'+fee+note+'</button>';
 }
 document.getElementById('levelList').innerHTML=h;
+document.getElementById('pBal').innerText=bal.toFixed(2);
 }
 function changeLevel(n){
 var users=getUsers();
 if(!users[uid])return alert('আগে Login করেন');
+var oldLv=cleanLevel(cur.level);
+if(n==oldLv){alert('আপনি already '+n+' লেভেলে আছেন');return}
+var oldFee=levelFee(oldLv);
+var newFee=levelFee(n);
+var diff=newFee-oldFee;
+if(diff<=0){
+if(!confirm(oldLv+' থেকে '+n+' এ যাবেন? টাকা কাটবে না।'))return;
 users[uid].level=n;
 saveUsers(users);
 cur=users[uid];
-alert(n+' লেভেল হয়ে গেছে ✅');
+alert(n+' লেভেল হয়ে গেছে ✅ টাকা কাটে নাই');
+startApp(uid);
+renderLevels();
+show('profile');
+return;
+}
+var bal=Number(cur.balance||0);
+if(bal<diff){
+alert('❌ ব্যালেন্স কম!\nআপনার ব্যালেন্স: ৳'+bal.toFixed(2)+'\nলাগবে: ৳'+diff+'\n\nআগে Add Money করেন');
+show('addmoney');
+return;
+}
+if(!confirm(oldLv+' (৳'+oldFee+') থেকে '+n+' (৳'+newFee+') এ যাবেন?\n\nব্যালেন্স থেকে কাটবে: ৳'+diff+'\nবর্তমান ব্যালেন্স: ৳'+bal.toFixed(2))){
+return;
+}
+users[uid].level=n;
+users[uid].balance=bal-diff;
+saveUsers(users);
+cur=users[uid];
+realBal=cur.balance;
+var o=getOrders();
+o.push({userId:uid,phone:cur.phone,title:'Level Upgrade: '+oldLv+' → '+n,amount:diff,trxId:'LVL-'+Date.now(),type:'level',status:'complete'});
+saveOrders(o);
+alert('✅ '+n+' লেভেল হয়ে গেছে!\nব্যালেন্স থেকে কাটছে: ৳'+diff+'\nনতুন ব্যালেন্স: ৳'+(bal-diff).toFixed(2));
 startApp(uid);
 renderLevels();
 show('profile');
